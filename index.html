@@ -187,6 +187,54 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
 @media (max-height:520px){#hud .tray{display:none}#spin{width:52px;height:52px}}
 .btn.gold .cp{color:#2a1b00;text-shadow:none}.btn.gold .cp i{border-color:#6b4a00}
 
+/* ===== аватари ботів, рейтинг, горизонтальний режим ===== */
+.avatar.bot{border-color:rgba(255,255,255,.35);background:#223}
+.avatar.bot svg{width:100%;height:100%;display:block}
+.avatar.ua{border-color:#ffd700;box-shadow:0 0 0 2px #0057b7,0 0 10px #0057b788}
+.ratingBadge{display:inline-block;background:#0a1822;border:1px solid var(--line);color:var(--gold);padding:3px 12px;border-radius:14px;font-weight:700;font-size:13px;margin:4px 0}
+.ratingBadge b.up{color:var(--green)}.ratingBadge b.down{color:var(--red)}
+.mut{color:var(--mut)}
+.seg.small.wide{max-width:none;margin:0 0 10px}.seg.small.wide button{flex:1}
+.ratHead{background:#0a1822;border:1px solid var(--line);padding:10px 12px;border-radius:12px;margin-bottom:8px;color:var(--mut)}.ratHead b{color:var(--gold)}
+#ratingBox{max-width:520px;margin:0 auto}
+.rrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;margin-bottom:6px;border-radius:14px;background:linear-gradient(var(--card2),var(--card));border:1px solid var(--line)}
+button.rrow:active{transform:scale(.99)}
+.rrow.me{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.rrow.dim{opacity:.55}
+.rk{width:24px;text-align:center;font-weight:800;color:var(--mut)}
+.ri{flex:1;min-width:0;display:flex;flex-direction:column}.ri b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ri small{color:var(--mut);font-size:12px}
+.rv{font-weight:800;color:var(--gold);font-size:16px}.tg{width:22px;text-align:center}
+#gtoast{position:fixed;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:#000d;padding:9px 16px;border-radius:14px;opacity:0;transition:.25s;z-index:80;pointer-events:none;max-width:86%;text-align:center}
+#gtoast.show{opacity:1;transform:translate(-50%,0)}
+.pl.link{cursor:pointer}.pl.link .pi b::after{content:' ✈️';font-size:10px}
+#rotateHint{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:#000d;border:1px solid var(--gold);padding:12px 18px;border-radius:16px;font-weight:700;z-index:9;text-align:center;opacity:0;pointer-events:none;transition:.3s;max-width:80%}
+#rotateHint.show{opacity:1;pointer-events:auto}
+#screen-game{padding-top:calc(var(--sa-top,0px) + env(safe-area-inset-top))}
+
+/* Горизонтальний телефон: компактне табло, стіл майже на весь екран */
+@media (orientation:landscape) and (max-height:600px){
+  #screen-game{padding-left:max(var(--sa-left,0px),env(safe-area-inset-left));padding-right:max(var(--sa-right,0px),env(safe-area-inset-right))}
+  #hud{padding:2px 6px;gap:4px}
+  .pl{padding:2px 6px;gap:6px}
+  .pl .avatar{width:28px!important;height:28px!important;border-width:1.5px}
+  .pi{flex-direction:row;align-items:center;gap:6px;flex-wrap:nowrap}
+  .pi b{font-size:12px;max-width:110px}.pi>span{font-size:10px}
+  .pl.right .pi{flex-direction:row-reverse}
+  .tray{flex-wrap:nowrap;min-height:0}.tray em{display:none}
+  #hud .tray{display:flex}
+  .mid{flex-direction:row;gap:8px;align-items:center}
+  .mid .ic{margin:0}
+  #turnBar{height:3px}#turnTxt{display:none}
+  #screen-game.nine #nineRow{position:absolute;top:42px;left:50%;transform:translateX(-50%);z-index:5;background:#0a1822aa;border-radius:10px;padding:2px 6px}
+  #fine{left:10px;transform:none;bottom:auto;top:50%;margin-top:-52px;flex-direction:column;gap:10px}
+  #fine button{width:42px;height:42px}
+  #spinWrap{left:8px;bottom:6px}
+  #spin{width:58px;height:58px}
+  #powerWrap{right:6px;height:min(80%,300px)}
+  .gtog{right:8px;bottom:4px}
+  #toast{top:14%}
+}
+
 </style>
 </head>
 <body>
@@ -215,7 +263,10 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
       <button class="big" id="mShop">🏆 Магазин київ</button>
       <button class="big" id="mProfile">👤 Профіль</button>
     </div>
-    <button class="big ghost" id="mRules">📖 Правила гри</button>
+    <div class="row2">
+      <button class="big" id="mRating">🏅 Рейтинг</button>
+      <button class="big ghost" id="mRules">📖 Правила</button>
+    </div>
   </div>
   <p class="ver" id="verLine"></p>
 </section>
@@ -239,6 +290,13 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
   <div class="profile" id="profileBox"></div>
 </section>
 
+<!-- РЕЙТИНГ -->
+<section class="screen" id="screen-rating">
+  <div class="head"><button class="back" data-back>‹</button><h2>Рейтинг</h2></div>
+  <div class="seg small wide" id="ratTabs"><button data-t="p" class="on">Гравці</button><button data-t="b">Боти</button></div>
+  <div id="ratingBox"></div>
+</section>
+
 <!-- ГРА З ДРУГОМ -->
 <section class="screen" id="screen-friend">
   <div class="head"><button class="back" data-back id="friendBack">‹</button><h2>Гра з другом</h2></div>
@@ -256,6 +314,7 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
   <div id="turnBar"><div id="tbar"></div><span id="turnTxt"></span></div>
   <div id="stage"><canvas id="cv"></canvas></div>
   <div id="toast"></div>
+  <div id="rotateHint">📱↻ Поверніть телефон горизонтально — стіл буде більшим</div>
 
   <div id="spinWrap"><canvas id="spin"></canvas><small>підкрутка</small></div>
   <div id="fine"><button id="fineL" aria-label="Повернути ліворуч">⟲</button><button id="fineR" aria-label="Повернути праворуч">⟳</button></div>
@@ -286,29 +345,32 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
     PEER_CDN: 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',
     TURN_SECONDS: 60,
     BONUS_AMOUNT: 25,          // безкоштовний бонус, якщо фішок не вистачає навіть на найдешевший стіл
-    BONUS_COOLDOWN_H: 8
+    BONUS_COOLDOWN_H: 8,
+    START_RATING: 500,        // стартовий рейтинг гравця (шкала як у ботів)
+    ELO_K: 32
   };
 
   /* ---------------- Киї (рівні 1–10) ----------------
-     aimLen  – довжина прицільної лінії (одиниць столу, стіл = 1000)
+     aimLen  – довжина прогнозу ПІСЛЯ контакту (траєкторії куль); основна лінія завжди йде до першого контакту
      maxPower– максимальна швидкість биття
      spin    – максимальний радіус підкрутки (0..1)
      err     – випадкова похибка удару, градуси
-     predict – 0: лише лінія; 1: напрям биткового шару; 2: + відхилення битка; 3: + відскок від борту */
+     predict – 1: траєкторія прицільної кулі; 2: + відхилення битка; 3: + відскок від борту */
   B.CUES = [
-    { lv: 1,  name: 'Новачок',      price: 0,     aimLen: 260,  maxPower: 3000, spin: 0.20, err: 0.60, predict: 0, c: ['#c58a4a', '#e8c89a', '#7a4a1e', '#f5f0e0'] },
-    { lv: 2,  name: 'Клен',         price: 500,   aimLen: 340,  maxPower: 3250, spin: 0.32, err: 0.45, predict: 0, c: ['#b8763a', '#f0d8a8', '#8a5524', '#ffffff'] },
-    { lv: 3,  name: 'Ясен',         price: 1000,  aimLen: 430,  maxPower: 3500, spin: 0.44, err: 0.30, predict: 1, c: ['#9c6b3c', '#ecd9b0', '#3b6ea5', '#ffffff'] },
-    { lv: 4,  name: 'Горіх',        price: 1500,  aimLen: 530,  maxPower: 3750, spin: 0.56, err: 0.20, predict: 1, c: ['#5a3a22', '#e6cfa0', '#c0392b', '#f1c40f'] },
+    { lv: 1,  name: 'Новачок',      price: 0,     aimLen: 260,  maxPower: 3000, spin: 0.20, err: 0.60, predict: 1, c: ['#c58a4a', '#e8c89a', '#7a4a1e', '#f5f0e0'] },
+    { lv: 2,  name: 'Клен',         price: 500,   aimLen: 340,  maxPower: 3250, spin: 0.32, err: 0.45, predict: 1, c: ['#b8763a', '#f0d8a8', '#8a5524', '#ffffff'] },
+    { lv: 3,  name: 'Ясен',         price: 1000,  aimLen: 430,  maxPower: 3500, spin: 0.44, err: 0.30, predict: 2, c: ['#9c6b3c', '#ecd9b0', '#3b6ea5', '#ffffff'] },
+    { lv: 4,  name: 'Горіх',        price: 1500,  aimLen: 530,  maxPower: 3750, spin: 0.56, err: 0.20, predict: 2, c: ['#5a3a22', '#e6cfa0', '#c0392b', '#f1c40f'] },
     { lv: 5,  name: 'Ебен',         price: 2000,  aimLen: 640,  maxPower: 4000, spin: 0.68, err: 0.10, predict: 2, c: ['#1f1a17', '#e3c9a0', '#b8892e', '#f7e7b0'] },
-    { lv: 6,  name: 'Карбон',       price: 2500,  aimLen: 760,  maxPower: 4250, spin: 0.78, err: 0.05, predict: 2, c: ['#222831', '#8fa3b5', '#2ecc71', '#d6ffe8'] },
-    { lv: 7,  name: 'Золотий',      price: 3000,  aimLen: 880,  maxPower: 4500, spin: 0.86, err: 0.0,  predict: 2, c: ['#3a2a14', '#f2d98a', '#e0a82e', '#fff3c4'] },
+    { lv: 6,  name: 'Карбон',       price: 2500,  aimLen: 760,  maxPower: 4250, spin: 0.78, err: 0.05, predict: 3, c: ['#222831', '#8fa3b5', '#2ecc71', '#d6ffe8'] },
+    { lv: 7,  name: 'Золотий',      price: 3000,  aimLen: 880,  maxPower: 4500, spin: 0.86, err: 0.0,  predict: 3, c: ['#3a2a14', '#f2d98a', '#e0a82e', '#fff3c4'] },
     { lv: 8,  name: 'Рубіновий',    price: 4000,  aimLen: 1000, maxPower: 4750, spin: 0.92, err: 0.0,  predict: 3, c: ['#4a0f1a', '#f0d0c0', '#e0194a', '#ffc2d1'] },
     { lv: 9,  name: 'Діамантовий',  price: 5000,  aimLen: 1150, maxPower: 5000, spin: 0.97, err: 0.0,  predict: 3, c: ['#0f2a44', '#dff3ff', '#4cc9f0', '#ffffff'] },
     { lv: 10, name: 'Легенда',      price: 10000, aimLen: 1400, maxPower: 5300, spin: 1.0,  err: 0.0,  predict: 3, c: ['#2a0f3f', '#fff1c1', '#ffd700', '#ff7bff'] }
   ];
 
   /* ---------------- Локації ---------------- */
+  const FEMALE = new Set(['Петра Свободова', 'Ельке Марксер', 'Ліна Келлер', 'Інеш Феррейра', 'Гайке Фогель', 'Шарлотта Блейк', 'Камілла Дюбуа', 'Меґан Холлоуей', 'Ґрейс Салліван', 'Чень Мейлін', 'Прія Шарма']);
   const WINS = [0, 10, 25, 45, 70, 100, 140, 190, 250, 320, 400, 500];
 
   const LOC = [
@@ -345,6 +407,8 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
       name: o[0], rating: o[1], stake: o[2], reward: o[2] * 2,
       cueLevel: Math.min(10, Math.max(1, Math.round(o[1] / 900) + 1)),
       ua: i === 0 && k === 0,
+      female: FEMALE.has(o[0]),
+      loc: l.id, locIndex: i, idx: k,
       key: l.id + '_' + k
     }));
   });
@@ -373,7 +437,9 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
     escrow: 0,          // фішки, «заморожені» у поточній грі з другом
     lastBonus: 0,
     mode: '8',
-    beaten: {}          // ключ суперника -> кількість перемог
+    beaten: {},         // ключ суперника -> кількість перемог
+    rating: B.CFG.START_RATING,
+    met: {}             // зіграні друзі: ключ -> {name, username, id, photo, rating, w, l, last}
   });
 
   let S = defaults();
@@ -404,6 +470,22 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
     bonusReady() {
       return S.chips < 5 && Date.now() - S.lastBonus > B.CFG.BONUS_COOLDOWN_H * 3600e3;
     },
+    /* Рейтинг Elo: oppRating — рейтинг суперника; повертає зміну */
+    elo(oppRating, win) {
+      const me = S.rating, exp = 1 / (1 + Math.pow(10, (oppRating - me) / 400));
+      const d = Math.round(B.CFG.ELO_K * ((win ? 1 : 0) - exp));
+      S.rating = Math.max(100, me + d); save();
+      return S.rating - me;
+    },
+    /* Запам'ятати друга (для списку рейтингу) */
+    meet(p, win) {
+      const key = B.peerKey(p); if (!key) return;
+      const m = S.met[key] || { w: 0, l: 0 };
+      Object.assign(m, { name: p.name, username: p.username || '', id: p.id || 0, photo: p.photo || '', rating: p.rating || m.rating || 0, last: Date.now() });
+      win ? m.w++ : m.l++; S.met[key] = m;
+      const keys = Object.keys(S.met); if (keys.length > 60) { keys.sort((a, b) => S.met[a].last - S.met[b].last); delete S.met[keys[0]]; }
+      save();
+    },
     claimBonus() {
       if (!this.bonusReady()) return false;
       S.lastBonus = Date.now(); S.chips += B.CFG.BONUS_AMOUNT; save(); return true;
@@ -429,8 +511,25 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
   B.startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) ||
     new URLSearchParams(location.search).get('room') || '';
 
+  /* Безпечні дані про гравця з мережі та посилання на його профіль у Telegram */
+  B.cleanPeer = (m) => ({
+    name: String(m.name || 'Гравець').slice(0, 40),
+    username: /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(m.username || '') ? m.username : '',
+    id: Number.isFinite(+m.id) && +m.id > 0 ? Math.floor(+m.id) : 0,
+    photo: typeof m.photo === 'string' ? m.photo.slice(0, 300) : '',
+    rating: Math.max(0, Math.min(99999, +m.rating || 0)) | 0
+  });
+  B.peerKey = (p) => (p.username ? '@' + p.username.toLowerCase() : (p.id ? 'id' + p.id : ''));
+  B.profileLink = (p) => (p.username ? 'https://t.me/' + p.username : (p.id ? 'tg://user?id=' + p.id : ''));
+  B.openProfile = (p) => {
+    const l = B.profileLink(p);
+    if (!l) { B.ui && B.ui.toast && B.ui.toast('У цього гравця немає публічного @username'); return; }
+    B.openLink(l);
+  };
+
   B.openLink = (url) => {
-    if (tg && /^https:\/\/t\.me\//.test(url) && tg.openTelegramLink) tg.openTelegramLink(url);
+    if (/^tg:\/\//.test(url)) { try { window.open(url, '_blank'); } catch (e) { location.href = url; } }
+    else if (tg && /^https:\/\/t\.me\//.test(url) && tg.openTelegramLink) tg.openTelegramLink(url);
     else if (tg && tg.openLink) tg.openLink(url);
     else window.open(url, '_blank');
   };
@@ -660,10 +759,10 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
 (function () {
   const B = (window.B = window.B || {});
 
-  const W = 2000, H = 1000, R = 24;
+  const W = 2000, H = 1000, R = 27;
   const POCKETS = [
-    { x: 0, y: 0, r: 54 }, { x: W, y: 0, r: 54 }, { x: 0, y: H, r: 54 }, { x: W, y: H, r: 54 },
-    { x: W / 2, y: -6, r: 46 }, { x: W / 2, y: H + 6, r: 46 }
+    { x: 0, y: 0, r: 60 }, { x: W, y: 0, r: 60 }, { x: 0, y: H, r: 60 }, { x: W, y: H, r: 60 },
+    { x: W / 2, y: -6, r: 52 }, { x: W / 2, y: H + 6, r: 52 }
   ];
   const DT = 1 / 240;
   const ROLL_DECEL = 150;      // стала втрата швидкості, од/с²
@@ -1157,12 +1256,169 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
 
 </script>
 <script>
+/* Процедурні SVG-аватари ботів: унікальне обличчя, зачіска, одяг і аксесуари під кожну локацію */
+(function () {
+  const B = (window.B = window.B || {});
+
+  const hash = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const mk = (seed) => { let a = seed; return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
+  const dk = (hex, k) => { const n = parseInt(hex.slice(1), 16); const f = (v) => Math.max(0, Math.min(255, Math.round(v * k))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
+
+  const SKIN = {
+    light: ['#f8dcc4', '#f1c9a5', '#e6b48a', '#d9a273'],
+    east: ['#f5d9b0', '#ecc99a', '#e0b883'],
+    south: ['#c98b5a', '#b57a4b', '#9d6638', '#8b5a32'],
+    mixed: ['#f1c9a5', '#d9a273', '#b57a4b', '#8b5a32']
+  };
+  const SKINSET = { beijing: 'east', delhi: 'south', miami: 'mixed', melbourne: 'mixed', london: 'mixed' };
+  const HAIR = ['#20150e', '#3b2314', '#5c3a1c', '#8a5a2b', '#c99a4a', '#e0c070', '#1b1b1b', '#9c3d1b', '#8f8f8f'];
+  const SHIRT = ['#2d6cdf', '#d04a4a', '#2fa36b', '#8a4fd0', '#e08a2d', '#2f3e52', '#c9b037', '#1b8a9a', '#a33a6a'];
+
+  const ACC = {   // колір акценту головного убору/одягу за локацією
+    lviv: '#0057b7', prague: '#9b2d30', vaduz: '#2c6e49', zurich: '#c0392b', stuttgart: '#d4202a', porto: '#3b5b8a',
+    london: '#2b2f3a', paris: '#2c3e8a', miami: '#ff5fa2', melbourne: '#a67c3b', beijing: '#c4161c', delhi: '#e8741a'
+  };
+
+  B.botSVG = (o) => {
+    const r = mk(hash(o.key + o.name));
+    const f = !!o.female, loc = o.loc, acc = ACC[loc] || '#2d6cdf';
+    const L = B.LOC[o.locIndex], bg = L ? L.bg : ['#234', '#468'];
+    const skin = pick(r, SKIN[SKINSET[loc] || 'light']), skinD = dk(skin, 0.82);
+    const hair = pick(r, HAIR), hairD = dk(hair, 0.75);
+    let shirt = pick(r, SHIRT); if (o.ua) shirt = '#f4f1e8';
+    const eye = pick(r, ['#3a2a1a', '#2e5a88', '#3d7a4a', '#5a3a2a', '#222']);
+    const style = Math.floor(r() * (f ? 4 : 5));
+    const beard = !f && r() < 0.38 ? Math.floor(r() * 3) : -1;       // 0 щетина, 1 борода, 2 вуса
+    const specs = r() < 0.28;
+    const smile = Math.floor(r() * 3);
+    const hat = hatFor(loc, o, f, r);
+    let s = `<defs><linearGradient id="bg${o.key}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg[1]}"/><stop offset="1" stop-color="${bg[0]}"/></linearGradient></defs>`;
+    s += `<rect width="100" height="100" fill="url(#bg${o.key})"/><circle cx="50" cy="100" r="56" fill="rgba(255,255,255,.10)"/>`;
+
+    // волосся ззаду (довге)
+    if (f && (style === 1 || style === 2)) s += `<path d="M27 46 Q22 86 34 92 L66 92 Q78 86 73 46 Q50 6 27 46Z" fill="${hair}"/>`;
+    if (!f && style === 4) s += `<path d="M30 40 Q28 62 34 66 L66 66 Q72 62 70 40Z" fill="${hair}"/>`;
+
+    // тулуб + одяг
+    s += `<path d="M10 100 Q14 74 36 70 L64 70 Q86 74 90 100Z" fill="${shirt}"/>`;
+    s += `<rect x="43" y="58" width="14" height="16" rx="5" fill="${skinD}"/>`;
+    s += clothes(loc, o, f, acc, skin, r);
+
+    // голова
+    s += `<ellipse cx="31" cy="48" rx="3.6" ry="5.2" fill="${skin}"/><ellipse cx="69" cy="48" rx="3.6" ry="5.2" fill="${skin}"/>`;
+    s += `<ellipse cx="50" cy="46" rx="19.5" ry="22.5" fill="${skin}"/>`;
+    s += `<ellipse cx="50" cy="52" rx="19.5" ry="17" fill="${skinD}" opacity=".08"/>`;
+    if (f) s += `<circle cx="31" cy="53" r="1.4" fill="${acc}"/><circle cx="69" cy="53" r="1.4" fill="${acc}"/>`;
+
+    // борода/щетина (під обличчям)
+    if (beard === 1) s += `<path d="M31 50 Q32 76 50 77 Q68 76 69 50 Q62 64 50 64 Q38 64 31 50Z" fill="${hairD}"/>`;
+    if (beard === 0) s += `<path d="M32 52 Q34 70 50 71 Q66 70 68 52 Q60 62 50 62 Q40 62 32 52Z" fill="${hairD}" opacity=".45"/>`;
+
+    // очі, брови, ніс, рот
+    const ey = 46;
+    [[41.5, -1], [58.5, 1]].forEach(([x, d]) => {
+      s += `<ellipse cx="${x}" cy="${ey}" rx="3.6" ry="3" fill="#fff"/><circle cx="${x + d * 0.4}" cy="${ey + 0.2}" r="1.9" fill="${eye}"/><circle cx="${x + d * 0.4 - 0.6}" cy="${ey - 0.6}" r=".6" fill="#fff"/>`;
+      s += `<path d="M${x - 4.6} ${ey - 6.4} Q${x} ${ey - 8.6 - (d < 0 ? 0 : 0)} ${x + 4.6} ${ey - 6}" stroke="${f ? hairD : hair}" stroke-width="${f ? 1.3 : 2}" fill="none" stroke-linecap="round"/>`;
+      if (f) s += `<path d="M${x - 3.8} ${ey - 1.8} Q${x} ${ey - 4.2} ${x + 3.8} ${ey - 1.8}" stroke="#2a1a14" stroke-width="1" fill="none"/>`;
+    });
+    s += `<path d="M50 47 Q47.5 54 50 56 Q51.8 56 52.5 55.2" stroke="${skinD}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+    const my = 62, lip = f ? '#b83a4a' : '#7a3a30';
+    if (smile === 0) s += `<path d="M43 ${my} Q50 ${my + 6.5} 57 ${my}" stroke="${lip}" stroke-width="1.8" fill="${f ? lip : '#fff'}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    else if (smile === 1) s += `<path d="M44 ${my + 1} Q50 ${my + 4} 56 ${my + 1}" stroke="${lip}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+    else s += `<path d="M44 ${my + 1} Q50 ${my + 2.5} 56 ${my - 0.5}" stroke="${lip}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+    if (beard === 2 || beard === 1) s += `<path d="M39 58 Q50 54 61 58 Q55 61 50 59.6 Q45 61 39 58Z" fill="${hairD}"/>`;
+    if (beard === 1) s += `<path d="M44 ${my + 1} Q50 ${my + 4} 56 ${my + 1}" stroke="#4a2a22" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+
+    // зачіска (спереду)
+    if (!hat || !hat.hidesHair) s += hairFront(f, style, hair, hairD);
+
+    // окуляри
+    if (hat && hat.sunglasses) s += `<rect x="34" y="41" width="14" height="9" rx="3.5" fill="#101018"/><rect x="52" y="41" width="14" height="9" rx="3.5" fill="#101018"/><path d="M48 44 L52 44" stroke="#101018" stroke-width="1.5"/><path d="M36 43 L41 43" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/><path d="M54 43 L59 43" stroke="rgba(255,255,255,.5)" stroke-width="1.2"/>`;
+    else if (specs) s += `<circle cx="41.5" cy="46" r="6.4" fill="rgba(255,255,255,.12)" stroke="#2a2a30" stroke-width="1.5"/><circle cx="58.5" cy="46" r="6.4" fill="rgba(255,255,255,.12)" stroke="#2a2a30" stroke-width="1.5"/><path d="M47.9 45.5 Q50 44 52.1 45.5" stroke="#2a2a30" stroke-width="1.5" fill="none"/>`;
+
+    if (hat) s += hat.svg;
+    return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}</svg>`;
+  };
+
+  function hairFront(f, st, c, cd) {
+    if (f) {
+      if (st === 0) return `<path d="M29 46 Q24 22 50 20 Q76 22 71 46 Q68 34 50 32 Q34 34 29 46Z" fill="${c}"/><path d="M29 44 Q26 62 32 64 L33 46Z M71 44 Q74 62 68 64 L67 46Z" fill="${c}"/>`;
+      if (st === 1) return `<path d="M29 48 Q22 20 50 18 Q78 20 71 48 Q66 30 56 28 Q46 34 38 30 Q32 34 29 48Z" fill="${c}"/>`;
+      if (st === 2) return `<path d="M29 46 Q24 22 50 19 Q76 22 71 46 Q64 30 50 31 Q36 30 29 46Z" fill="${c}"/><circle cx="50" cy="14" r="8" fill="${c}"/><circle cx="50" cy="14" r="8" fill="none" stroke="${cd}" stroke-width="1"/>`;
+      return `<path d="M26 50 Q18 18 50 16 Q82 18 74 50 Q70 30 50 30 Q30 30 26 50Z" fill="${c}"/><circle cx="26" cy="46" r="6" fill="${c}"/><circle cx="74" cy="46" r="6" fill="${c}"/><circle cx="32" cy="26" r="6" fill="${c}"/><circle cx="68" cy="26" r="6" fill="${c}"/>`;
+    }
+    if (st === 0) return `<path d="M30 44 Q26 20 50 19 Q74 20 70 44 Q66 30 50 30 Q34 30 30 44Z" fill="${c}"/>`;
+    if (st === 1) return `<path d="M30 44 Q24 18 52 18 Q76 20 70 44 Q64 28 44 27 Q34 30 30 44Z" fill="${c}"/>`;
+    if (st === 2) return `<path d="M30 42 Q30 24 50 23 Q70 24 70 42 Q62 32 50 32 Q38 32 30 42Z" fill="${c}"/>`;
+    if (st === 3) return `<path d="M30 40 Q30 33 36 30 Q50 38 64 30 Q70 33 70 40 Q62 34 50 34 Q38 34 30 40Z" fill="${c}"/><path d="M31 46 Q29 54 32 56 L33 44Z M69 46 Q71 54 68 56 L67 44Z" fill="${c}"/>`;
+    return `<path d="M30 44 Q22 16 50 15 Q78 16 70 44 Q64 26 50 27 Q36 26 30 44Z" fill="${c}"/>`;
+  }
+
+  function clothes(loc, o, f, acc, skin, r) {
+    let s = '';
+    if (o.ua) { // вишиванка: синьо-жовтий орнамент на комірі
+      s += `<path d="M38 70 L50 82 L62 70 L58 69 L50 76 L42 69Z" fill="#0057b7"/><path d="M40 70 L50 79 L60 70" stroke="#ffd700" stroke-width="1.4" fill="none"/>`;
+      for (let i = 0; i < 4; i++) s += `<path d="M${46 + i * 2.7} 84 l1.3 -2 l1.3 2 l-1.3 2z" fill="${i % 2 ? '#ffd700' : '#0057b7'}"/>`;
+    } else if (loc === 'beijing') { // комір-стійка, золоті ґудзики
+      s += `<path d="M10 100 Q14 74 36 70 L64 70 Q86 74 90 100Z" fill="${acc}"/><path d="M42 70 L58 70 L58 76 L42 76Z" fill="#8f0f14"/><circle cx="50" cy="82" r="1.8" fill="#ffd24a"/><circle cx="50" cy="90" r="1.8" fill="#ffd24a"/>`;
+    } else if (loc === 'zurich' || loc === 'london' || loc === 'paris' || loc === 'vaduz') { // піджак і краватка / метелик
+      const jc = loc === 'london' ? '#2b2f3a' : loc === 'paris' ? '#3a2a5a' : loc === 'vaduz' ? '#3d4f3a' : '#23303f';
+      s += `<path d="M10 100 Q14 74 36 70 L50 90 L64 70 Q86 74 90 100Z" fill="${jc}"/><path d="M40 70 L50 90 L60 70 L56 69 L50 78 L44 69Z" fill="#f4f1e8"/>`;
+      if (loc === 'paris' && !f) s += `<path d="M44 74 L50 77 L56 74 L56 80 L50 77 L44 80Z" fill="#c0392b"/>`;
+      else s += `<path d="M48 74 L52 74 L53 90 L50 93 L47 90Z" fill="${acc === '#2b2f3a' ? '#9b2d30' : acc}"/>`;
+    } else if (loc === 'miami') { // тропічна сорочка
+      s += `<path d="M10 100 Q14 74 36 70 L50 86 L64 70 Q86 74 90 100Z" fill="#ff7a59"/>`;
+      for (let i = 0; i < 6; i++) s += `<circle cx="${20 + (i * 13 % 60)}" cy="${84 + (i * 7 % 14)}" r="2.6" fill="${i % 2 ? '#ffe45c' : '#35d0c4'}"/>`;
+    } else if (loc === 'stuttgart') { // спортивна куртка з смугою
+      s += `<path d="M10 100 Q14 74 36 70 L64 70 Q86 74 90 100Z" fill="#22262d"/><path d="M36 70 L64 70 L62 74 L38 74Z" fill="${acc}"/><rect x="48.5" y="74" width="3" height="26" fill="${acc}"/>`;
+    } else if (loc === 'delhi') { // курта з золотою оздобою
+      s += `<path d="M10 100 Q14 74 36 70 L64 70 Q86 74 90 100Z" fill="#f4efe2"/><path d="M42 70 L50 80 L58 70" stroke="#d99a1a" stroke-width="2" fill="none"/><circle cx="50" cy="86" r="1.5" fill="#d99a1a"/><circle cx="50" cy="93" r="1.5" fill="#d99a1a"/>`;
+    } else { // звичайний V-виріз
+      s += `<path d="M40 70 L50 82 L60 70 L56 69 L50 76 L44 69Z" fill="${dk(skin, 0.95)}"/>`;
+    }
+    return s;
+  }
+
+  function hatFor(loc, o, f, r) {
+    const acc = ACC[loc], roll = r();
+    if (loc === 'miami') return { sunglasses: roll < 0.7, svg: !f && roll < 0.35 ? cap(acc) : '' , hidesHair: false };
+    if (f) return loc === 'paris' ? { svg: beret(acc), hidesHair: false } : null;
+    switch (loc) {
+      case 'paris': return roll < 0.8 ? { svg: beret(acc) } : null;
+      case 'london': return roll < 0.8 ? { svg: bowler() , hidesHair: false } : null;
+      case 'porto': return roll < 0.75 ? { svg: flatCap(acc) } : null;
+      case 'stuttgart': return roll < 0.7 ? { svg: cap(acc) } : null;
+      case 'vaduz': return roll < 0.65 ? { svg: alpine() } : null;
+      case 'melbourne': return roll < 0.6 ? { svg: bush() } : null;
+      case 'delhi': return roll < 0.8 ? { svg: turban(), hidesHair: true } : null;
+      case 'lviv': return o.ua ? null : (roll < 0.25 ? { svg: cap(acc) } : null);
+      case 'prague': return roll < 0.25 ? { svg: flatCap('#5a4636') } : null;
+      case 'zurich': return null;
+      case 'beijing': return roll < 0.3 ? { svg: `<path d="M30 30 Q50 6 70 30 Q50 22 30 30Z" fill="#1d1d1d"/><circle cx="50" cy="10" r="2.5" fill="#c4161c"/>`, hidesHair: false } : null;
+      default: return null;
+    }
+  }
+  const cap = (c) => `<path d="M30 36 Q30 14 50 14 Q70 14 70 36 Q50 30 30 36Z" fill="${c}"/><path d="M52 32 Q72 30 82 38 Q68 38 52 36Z" fill="${dk(c, 0.7)}"/><circle cx="50" cy="13" r="2" fill="${dk(c, 0.7)}"/>`;
+  const flatCap = (c) => `<path d="M28 36 Q30 18 52 16 Q74 18 72 36 Q50 30 28 36Z" fill="${c}"/><path d="M60 30 Q80 30 82 36 Q70 38 56 34Z" fill="${dk(c, 0.72)}"/>`;
+  const bowler = () => `<path d="M33 34 Q33 12 50 12 Q67 12 67 34Z" fill="#23262e"/><ellipse cx="50" cy="34" rx="25" ry="4.5" fill="#1a1c22"/><path d="M33 31 L67 31" stroke="#9b2d30" stroke-width="3"/>`;
+  const beret = (c) => `<ellipse cx="46" cy="25" rx="26" ry="10" fill="${c}" transform="rotate(-8 46 25)"/><circle cx="44" cy="14" r="2.4" fill="${dk(c, 0.7)}"/>`;
+  const alpine = () => `<path d="M33 34 L38 12 Q50 8 62 12 L67 34Z" fill="#4a6b3a"/><ellipse cx="50" cy="34" rx="22" ry="4" fill="#3b5a2c"/><path d="M60 14 Q74 4 78 -2 Q72 14 62 22Z" fill="#e8d9b0"/><path d="M34 31 L66 31" stroke="#8a6a2a" stroke-width="2.4"/>`;
+  const bush = () => `<ellipse cx="50" cy="32" rx="34" ry="6" fill="#a67c3b"/><path d="M34 32 Q34 12 50 12 Q66 12 66 32Z" fill="#b88a45"/><path d="M34 29 L66 29" stroke="#5a3a18" stroke-width="2.4"/>`;
+  const turban = () => `<path d="M28 40 Q26 12 50 11 Q74 12 72 40 Q62 28 50 28 Q38 28 28 40Z" fill="#e8741a"/><path d="M30 34 Q50 22 70 34" stroke="#c15a0c" stroke-width="2" fill="none"/><path d="M29 28 Q50 16 71 28" stroke="#f59a4a" stroke-width="2" fill="none"/><circle cx="50" cy="26" r="2.6" fill="#ffd24a"/>`;
+
+  /* HTML-обгортка: кругле аватар-коло */
+  B.botAvatar = (o, size, extra) => `<span class="avatar bot ${o.ua ? 'ua ' : ''}${extra || ''}" style="width:${size}px;height:${size}px">${B.botSVG(o)}</span>`;
+})();
+
+</script>
+<script>
 /* Малювання: стіл, кулі, кий (спільна функція для гри та магазину), прицільна лінія */
 (function () {
   const B = (window.B = window.B || {});
   const P = B.Physics;
   const { W, H, R, POCKETS } = P;
-  const RAIL = 78;                  // ширина борту в одиницях столу
+  const RAIL = 58;                  // ширина борту в одиницях столу
   const COLORS = ['#f2f2ec', '#f5c518', '#1f4fd8', '#d62828', '#6a2c91', '#f77f00', '#1b8a3a', '#7b1e1e', '#141414'];
   const colorOf = (id) => COLORS[id === 0 ? 0 : ((id - 1) % 8) + 1];
   B.ballColor = colorOf;
@@ -1261,10 +1517,14 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
     cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
     cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
     V.rot = ch > cw * 1.05;
-    const M = RAIL + 6;
+    // поля під елементи керування: у ландшафті — зліва підкрутка, справа шкала сили; стіл займає майже весь екран
+    const land = !V.rot;
+    const pL = land ? 74 : 0, pR = land ? 70 : 56, pT = land ? 2 : 2, pB = land ? 2 : 74;
+    const M = RAIL + 3;
     const tw = (V.rot ? H : W) + 2 * M, th = (V.rot ? W : H) + 2 * M;
-    V.s = Math.min(cw / tw, ch / th);
-    V.ox = (cw - (V.rot ? H : W) * V.s) / 2; V.oy = (ch - (V.rot ? W : H) * V.s) / 2;
+    const aw = cw - pL - pR, ah = ch - pT - pB;
+    V.s = Math.min(aw / tw, ah / th);
+    V.ox = pL + (aw - (V.rot ? H : W) * V.s) / 2; V.oy = pT + (ah - (V.rot ? W : H) * V.s) / 2;
     sprites = {}; tableCache = null;
   };
 
@@ -1322,7 +1582,7 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
     function dot(c2, p) { c2.beginPath(); c2.arc(p.x, p.y, Math.max(1.5, 4 * V.s), 0, 7); c2.fill(); }
     // лузи
     POCKETS.forEach((p, i) => {
-      const s = Rn.toScreen(p.x, p.y), pr = (i < 4 ? 50 : 44) * V.s;
+      const s = Rn.toScreen(p.x, p.y), pr = (i < 4 ? 56 : 48) * V.s;
       x.fillStyle = '#050505'; x.beginPath(); x.arc(s.x, s.y, pr, 0, 7); x.fill();
       x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = 2; x.stroke();
     });
@@ -1397,34 +1657,33 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
   function drawAim(g) {
     const c = g.balls[0], a = g.aim, cueDef = g.cueDef || B.CUES[0];
     const dx = Math.cos(a.angle), dy = Math.sin(a.angle);
-    const hit = P.cast(g.balls, c.x, c.y, dx, dy, 3000);
-    const len = Math.min(hit.t, cueDef.aimLen);
-    const s0 = Rn.toScreen(c.x, c.y), s1 = Rn.toScreen(c.x + dx * len, c.y + dy * len);
-    const rad = R * V.s;
-    ctx.save();
-    ctx.setLineDash([Math.max(6, rad * 0.7), Math.max(5, rad * 0.5)]); ctx.lineWidth = Math.max(1.6, rad * 0.14);
-    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.moveTo(s0.x, s0.y); ctx.lineTo(s1.x, s1.y); ctx.stroke();
-    ctx.setLineDash([]);
-    if (hit.t <= cueDef.aimLen) {
-      // «примарний» шар (ghost ball)
-      const gs = Rn.toScreen(hit.gx, hit.gy);
-      ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = Math.max(1.5, rad * 0.12);
-      ctx.beginPath(); ctx.arc(gs.x, gs.y, rad, 0, 7); ctx.stroke();
-      if (hit.ball && cueDef.predict >= 1) {
-        const ox = hit.ball.x - hit.gx, oy = hit.ball.y - hit.gy, ol = Math.hypot(ox, oy) || 1, ux = ox / ol, uy = oy / ol;
-        const L = cueDef.predict >= 2 ? 330 : 220;
-        const p1 = Rn.toScreen(hit.ball.x, hit.ball.y), p2 = Rn.toScreen(hit.ball.x + ux * L, hit.ball.y + uy * L);
-        ctx.strokeStyle = 'rgba(255,230,120,.95)'; ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
-        if (cueDef.predict >= 2) { // напрям биткового шару після удару (по дотичній)
-          const tx = -uy, ty = ux, sgn = (dx * tx + dy * ty) >= 0 ? 1 : -1;
-          const q2 = Rn.toScreen(hit.gx + tx * sgn * 180, hit.gy + ty * sgn * 180);
-          ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.moveTo(gs.x, gs.y); ctx.lineTo(q2.x, q2.y); ctx.stroke();
-        }
-      } else if (!hit.ball && cueDef.predict >= 3) { // відскок від борту
-        const rx = hit.wall === 'x' ? -dx : dx, ry = hit.wall === 'y' ? -dy : dy;
-        const q2 = Rn.toScreen(hit.gx + rx * 260, hit.gy + ry * 260);
-        ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.moveTo(gs.x, gs.y); ctx.lineTo(q2.x, q2.y); ctx.stroke();
+    const hit = P.cast(g.balls, c.x, c.y, dx, dy, 4000);
+    const rad = R * V.s, lw = Math.max(1.6, rad * 0.13), post = cueDef.aimLen * 0.6;
+    const S = (x, y) => Rn.toScreen(x, y);
+    const line = (x1, y1, x2, y2, col, dash) => {
+      const p = S(x1, y1), q = S(x2, y2);
+      ctx.strokeStyle = col; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+    };
+    ctx.save(); ctx.lineWidth = lw; ctx.lineCap = 'round';
+    // основна лінія — завжди до першого контакту (як у 8 Ball Pool)
+    line(c.x, c.y, hit.gx, hit.gy, 'rgba(255,255,255,.92)');
+    const gs = S(hit.gx, hit.gy);
+    ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(gs.x, gs.y, rad, 0, 7); ctx.stroke();
+    const pred = cueDef.predict;
+    if (hit.ball && pred >= 1) {
+      const ox = hit.ball.x - hit.gx, oy = hit.ball.y - hit.gy, ol = Math.hypot(ox, oy) || 1, ux = ox / ol, uy = oy / ol;
+      // траєкторія прицільної кулі (до борту або наступної кулі)
+      const r2 = P.cast(g.balls.filter((b) => b !== hit.ball && b.id !== 0), hit.ball.x, hit.ball.y, ux, uy, post);
+      line(hit.ball.x, hit.ball.y, hit.ball.x + ux * Math.min(r2.t, post), hit.ball.y + uy * Math.min(r2.t, post), 'rgba(255,215,90,.95)');
+      if (pred >= 2) { // відхилення биткового шару (по дотичній)
+        const tx = -uy, ty = ux, sgn = (dx * tx + dy * ty) >= 0 ? 1 : -1, L = post * 0.7;
+        line(hit.gx, hit.gy, hit.gx + tx * sgn * L, hit.gy + ty * sgn * L, 'rgba(255,255,255,.55)', [6, 5]);
       }
+    } else if (!hit.ball && pred >= 3) { // відскок битка від борту
+      const rx = hit.wall === 'x' ? -dx : dx, ry = hit.wall === 'y' ? -dy : dy;
+      const r2 = P.cast(g.balls, hit.gx, hit.gy, rx, ry, post);
+      line(hit.gx, hit.gy, hit.gx + rx * Math.min(r2.t, post), hit.gy + ry * Math.min(r2.t, post), 'rgba(255,255,255,.55)', [6, 5]);
     }
     ctx.restore();
   }
@@ -1472,6 +1731,7 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
     cfg = c; players = c.players; me = c.me;
     G.balls = P.rack(c.mode, c.seed);
     G.state = Rl.newState(c.mode, c.first);
+    enterLandscape();
     G.running = true; G.phase = 'idle'; authority = false; pendingResult = null; power = 0; spin = [0, 0];
     G.cueDef = B.CUES[players[G.state.turn].cueLv - 1];
     Rn.setLocation(c.loc || null);
@@ -1480,6 +1740,7 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
     requestAnimationFrame(() => { Rn.resize(); lastTime = performance.now(); loop(lastTime); beginTurn(true); });
   };
   G.stop = () => {
+    leaveLandscape();
     G.running = false; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = []; G.phase = 'idle'; G.aimVisible = G.cueVisible = false;
   };
   G.resign = () => { if (G.phase === 'over') return; if (cfg.net) cfg.net.send({ t: 'leave' }); finish(1 - me, 'Ви здалися'); };
@@ -1743,9 +2004,12 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
   function setupHUD() {
     [0, 1].forEach((i) => {
       const p = players[i];
-      $('p' + i + 'av').innerHTML = B.avatarHTML(p.name, p.photo, 38);
+      $('p' + i + 'av').innerHTML = p.opp ? B.botAvatar(p.opp, 40) : B.avatarHTML(p.name, p.photo, 40);
       $('p' + i + 'name').textContent = p.name + (i === me ? ' (ви)' : '');
-      $('p' + i + 'sub').textContent = p.rating ? 'Рейтинг ' + p.rating : (p.isMe ? 'Telegram' : '');
+      $('p' + i + 'sub').textContent = p.rating ? '🏅 ' + B.fmt(p.rating) : '';
+      const card = $('pl' + i), canOpen = !p.isBot && !p.isMe && B.profileLink(p);
+      card.classList.toggle('link', !!canOpen);
+      card.onclick = () => { if (p.isBot) return; if (p.isMe) B.openProfile(B.user); else B.openProfile(p); };
     });
     $('modeTag').textContent = cfg.mode === '8' ? '8 Ball' : '9 Ball';
     $('stakeTag').innerHTML = cfg.stake ? '🪙 ' + B.fmt(cfg.stake) : '';
@@ -1785,6 +2049,37 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
   }
   G.toast = toast;
 
+  /* ---------------- Горизонтальний режим ---------------- */
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  function applySafe() {
+    const tg = B.tg, r = document.documentElement.style; if (!tg) return;
+    const s = tg.safeAreaInset || {}, c = tg.contentSafeAreaInset || {};
+    ['top', 'bottom', 'left', 'right'].forEach((k) => r.setProperty('--sa-' + k, ((s[k] || 0) + (c[k] || 0)) + 'px'));
+  }
+  function enterLandscape() {
+    if (!mobile) return;
+    try {
+      const tg = B.tg;
+      if (tg && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && tg.requestFullscreen && !tg.isFullscreen) tg.requestFullscreen();
+      if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+    } catch (e) {}
+    applySafe(); showRotateHint();
+  }
+  function leaveLandscape() {
+    if (!mobile) return;
+    try {
+      const tg = B.tg;
+      if (tg && tg.isFullscreen && tg.exitFullscreen) tg.exitFullscreen();
+      if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+    } catch (e) {}
+    const h = $('rotateHint'); h && h.classList.remove('show');
+  }
+  function showRotateHint() {
+    const h = $('rotateHint'); if (!h) return;
+    if (window.innerHeight > window.innerWidth) { h.classList.add('show'); clearTimeout(h._t); h._t = setTimeout(() => h.classList.remove('show'), 6000); }
+  }
+  if (B.tg && B.tg.onEvent) ['safeAreaChanged', 'contentSafeAreaChanged', 'fullscreenChanged'].forEach((e) => B.tg.onEvent(e, () => { applySafe(); if (G.running) setTimeout(() => Rn.resize(), 50); }));
+
   /* ---------------- Прив'язка подій ---------------- */
   G.bind = () => {
     const cv = $('cv');
@@ -1803,7 +2098,9 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
       b.addEventListener('pointerdown', (e) => { e.preventDefault(); fineStart(d); });
       ['pointerup', 'pointerleave', 'pointercancel'].forEach((n) => b.addEventListener(n, fineStop));
     });
-    window.addEventListener('resize', () => { if (G.running) Rn.resize(); });
+    window.addEventListener('resize', () => { if (G.running) { Rn.resize(); if (window.innerWidth > window.innerHeight) { const h = $('rotateHint'); h && h.classList.remove('show'); } } });
+    window.addEventListener('orientationchange', () => setTimeout(() => G.running && Rn.resize(), 200));
+    $('rotateHint').onclick = () => $('rotateHint').classList.remove('show');
     Rn.init(cv);
   };
 })();
@@ -1818,10 +2115,15 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
   function loadLib() {
     if (window.Peer) return Promise.resolve();
     if (loading) return loading;
-    loading = new Promise((res, rej) => {
-      const s = document.createElement('script'); s.src = B.CFG.PEER_CDN; s.onload = res;
-      s.onerror = () => rej(new Error('Не вдалося завантажити мережевий модуль. Перевірте інтернет.')); document.head.appendChild(s);
+    const urls = [B.CFG.PEER_CDN, 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js'];
+    const tryLoad = (i) => new Promise((res, rej) => {
+      if (i >= urls.length) return rej(new Error('Не вдалося завантажити мережевий модуль. Перевірте інтернет.'));
+      const s = document.createElement('script'); s.src = urls[i];
+      s.onload = () => (window.Peer ? res() : tryLoad(i + 1).then(res, rej));
+      s.onerror = () => { s.remove(); tryLoad(i + 1).then(res, rej); };
+      document.head.appendChild(s);
     });
+    loading = tryLoad(0).catch((e) => { loading = null; throw e; });
     return loading;
   }
   const rand = (n) => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < n; i++) s += a[Math.floor(Math.random() * a.length)]; return s; };
@@ -1908,6 +2210,7 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
     if (id === 'screen-locs') renderLocs();
     if (id === 'screen-shop') renderShop();
     if (id === 'screen-profile') renderProfile();
+    if (id === 'screen-rating') renderRating();
     if (id === 'screen-menu') renderMenu();
   };
   UI.back = () => {
@@ -1916,6 +2219,11 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
     if (!stack.length) stack.push('screen-menu');
   };
   UI.home = () => { stack.length = 0; stack.push('screen-menu'); UI.show('screen-menu', false); };
+
+  UI.toast = (t) => {
+    let n = $('gtoast'); if (!n) { n = document.createElement('div'); n.id = 'gtoast'; document.body.appendChild(n); }
+    n.textContent = t; n.classList.add('show'); clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove('show'), 2200);
+  };
 
   /* ---------------- Модальні ---------------- */
   UI.modal = (html, onClose) => {
@@ -1986,7 +2294,7 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
     UI.modal(`<h3>${loc.emoji} ${loc.name} <small>· ${mode === '8' ? 'Вісімка' : 'Дев\'ятка'}</small></h3>
       <div class="opps">${loc.opponents.map((o, i) => `
         <div class="opp">
-          ${B.avatarHTML(o.name, '', 46)}
+          ${B.botAvatar(o, 50)}
           <div class="oi"><b>${esc(o.name)}</b><small>Рейтинг ${o.rating}</small>
             <small>Внесок ${chipHTML(o.stake, o.ua)} → нагорода ${chipHTML(o.reward, o.ua)}</small></div>
           <button class="btn ${S().chips >= o.stake ? 'primary' : ''}" data-i="${i}" ${S().chips >= o.stake ? '' : 'disabled'}>${S().chips >= o.stake ? 'Грати' : 'Мало 🪙'}</button>
@@ -2005,16 +2313,16 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
       const btn = eq ? '<button class="btn" disabled>✔ Обрано</button>'
         : owned ? `<button class="btn primary" data-act="eq" data-lv="${c.lv}">Обрати</button>`
         : `<button class="btn ${st.chips >= c.price ? 'gold' : ''}" data-act="buy" data-lv="${c.lv}">${chipHTML(c.price)} Купити</button>`;
-      const pr = ['лише лінія', '+ напрям шару', '+ відхилення битка', '+ відскок від борту'][c.predict];
+      const pr = ['', 'траєкторія прицільної кулі', '+ відхилення битка', '+ відскок битка від борту'][c.predict];
       return `<div class="cue ${eq ? 'eq' : ''}">
         <div class="ch"><b>Рівень ${c.lv} · ${c.name}</b>${btn}</div>
         <canvas class="cp" data-lv="${c.lv}"></canvas>
         <div class="stats">
-          <div><label>Лінія прицілу</label>${bar(c.aimLen, 1400)}</div>
+          <div><label>Довжина прогнозу</label>${bar(c.aimLen, 1400)}</div>
           <div><label>Сила удару</label>${bar(c.maxPower, 5300)}</div>
           <div><label>Підкрутка</label>${bar(c.spin, 1)}</div>
           <div><label>Точність</label>${bar(1 - c.err / 0.7, 1)}</div>
-        </div><small class="pr">Прогноз: ${pr}</small>
+        </div><small class="pr">Підказка: ${pr}</small>
       </div>`;
     }).join('');
     $('cueList').querySelectorAll('canvas.cp').forEach((cv) => B.renderCuePreview(cv, B.CUES[+cv.dataset.lv - 1]));
@@ -2034,6 +2342,7 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
       <div class="pcard">
         ${B.avatarHTML(u.name, u.photo, 84)}
         <h3>${esc(u.name)}</h3>
+        <div class="ratingBadge">🏅 Рейтинг ${B.fmt(st.rating)}</div>
         <div class="handle">${u.username ? '@' + esc(u.username) : (u.inTelegram ? 'username не вказано' : 'Гість (поза Telegram)')}</div>
         <div class="prow">
           <button class="btn primary" id="pOpen" ${u.link ? '' : 'disabled'}>Профіль у Telegram</button>
@@ -2057,6 +2366,37 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
       if (!u.link) return;
       B.openLink('https://t.me/share/url?url=' + encodeURIComponent(u.link) + '&text=' + encodeURIComponent('Мій профіль — грай зі мною в більярд! 🎱'));
     };
+  }
+
+  /* ---------------- Рейтинг ---------------- */
+  let ratTab = 'p';
+  function renderRating() {
+    const st = S(), u = B.user;
+    $('ratTabs').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.t === ratTab));
+    const rows = [{ me: true, name: u.name, username: u.username, id: u.id, photo: u.photo, rating: st.rating, w: st.wins, l: st.losses }];
+    Object.values(st.met).forEach((m) => rows.push(m));
+    if (ratTab === 'p') {
+      rows.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+      const place = rows.findIndex((r) => r.me) + 1;
+      let h = `<div class="ratHead">Ваш рейтинг <b>${B.fmt(st.rating)}</b> · місце <b>${place}</b> із ${rows.length}</div>`;
+      h += rows.map((r, i) => {
+        const link = B.profileLink(r), sub = r.username ? '@' + esc(r.username) : (r.id ? 'профіль Telegram' : 'без @username');
+        return `<button class="rrow ${r.me ? 'me' : ''}" data-i="${i}" ${link ? '' : 'data-nolink="1"'}>
+          <span class="rk">${i + 1}</span>${B.avatarHTML(r.name, r.photo, 40)}
+          <span class="ri"><b>${esc(r.name)}${r.me ? ' (ви)' : ''}</b><small>${sub}${r.me ? '' : ' · рахунок ' + r.w + ':' + r.l}</small></span>
+          <span class="rv">${B.fmt(r.rating || 0)}</span><span class="tg">${link ? '✈️' : ''}</span></button>`;
+      }).join('');
+      if (rows.length === 1) h += '<p class="c small mut">Тут з\'являться друзі, з якими ви зіграєте. Натисніть на гравця — відкриється його профіль у Telegram.</p>';
+      $('ratingBox').innerHTML = h;
+      $('ratingBox').querySelectorAll('.rrow').forEach((b) => (b.onclick = () => { const r = rows[+b.dataset.i]; B.audio.click(); B.openProfile(r); }));
+    } else {
+      const bots = []; B.LOC.forEach((l) => l.opponents.forEach((o) => bots.push({ o, l })));
+      bots.push({ me: true, o: { name: u.name, rating: st.rating } });
+      bots.sort((a, b) => b.o.rating - a.o.rating);
+      $('ratingBox').innerHTML = bots.map((r, i) => `<div class="rrow ${r.me ? 'me' : ''} ${!r.me && !B.store.isUnlocked(r.l) ? 'dim' : ''}">
+        <span class="rk">${i + 1}</span>${r.me ? B.avatarHTML(u.name, u.photo, 40) : B.botAvatar(r.o, 40)}
+        <span class="ri"><b>${esc(r.o.name)}${r.me ? ' (ви)' : ''}</b><small>${r.me ? 'ваш рейтинг' : r.l.emoji + ' ' + r.l.name}</small></span><span class="rv">${B.fmt(r.o.rating)}</span></div>`).join('');
+    }
   }
 
   /* ---------------- Правила ---------------- */
@@ -2088,7 +2428,7 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
       <li><b>Сила:</b> потягніть повзунок праворуч вниз і відпустіть.</li>
       <li><b>Підкрутка:</b> червона точка на білому колі (накат/відтяжка, бокова). Подвійний тап — скинути.</li>
       <li><b>Куля в руках:</b> перетягніть биток у зручне місце.</li>
-      <li>Кращі киї — довша лінія, сильніший удар, більше підкрутки, точніший удар.</li></ul>`;
+      <li>Кращі киї — довший прогноз траєкторії куль, сильніший удар, більше підкрутки, точніший удар. Лінія прицілу до першого контакту доступна з усіма киями.</li></ul>`;
     const tabs = [['8', 'Вісімка', t8], ['9', 'Дев\'ятка', t9], ['e', 'Нагороди та керування', reward]];
     const cur = tab || S().mode;
     UI.modal(`<h3>📖 Правила гри</h3>
@@ -2124,6 +2464,8 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
     $('mShop').onclick = () => { B.audio.click(); UI.show('screen-shop'); };
     $('mProfile').onclick = () => { B.audio.click(); UI.show('screen-profile'); };
     $('mRules').onclick = () => { B.audio.click(); UI.openRules(); };
+    $('mRating').onclick = () => { B.audio.click(); UI.show('screen-rating'); };
+    $('ratTabs').querySelectorAll('button').forEach((b) => (b.onclick = () => { ratTab = b.dataset.t; renderRating(); }));
     $('modal').addEventListener('pointerdown', (e) => { if (e.target === $('modal')) UI.closeModal(); });
     $('gmMenu').onclick = () => {
       UI.modal(`<h3>Пауза</h3><p class="c">Вийти з партії? Це буде зараховано як поразка, ставку буде втрачено.</p>
@@ -2159,7 +2501,7 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
   let last = null;          // параметри останнього матчу (для реваншу)
   let friend = null;        // стан кімнати друга
 
-  const me = () => ({ name: B.user.name, photo: B.user.photo, isMe: true, cueLv: S().cue, rating: 0 });
+  const me = () => ({ name: B.user.name, photo: B.user.photo, username: B.user.username, id: B.user.id, isMe: true, cueLv: S().cue, rating: S().rating });
 
   /* ---------------- Бот ---------------- */
   M.startBot = (loc, opp, modeOverride) => {
@@ -2170,17 +2512,18 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
     B.ui.show('screen-game');
     B.Game.start({
       mode, loc, seed: (Math.random() * 1e9) | 0, first, me: 0, stake: opp.stake,
-      players: [me(), { name: opp.name, photo: '', isBot: true, rating: opp.rating, cueLv: opp.cueLevel }],
+      players: [me(), { name: opp.name, photo: '', isBot: true, opp, rating: opp.rating, cueLv: opp.cueLevel }],
       onEnd: (r) => {
         B.store.recordResult(r.win);
         if (r.win) B.store.addChips(opp.reward);
-        result(r, r.win ? opp.reward : 0, -opp.stake, opp.stake);
+        const dr = B.store.elo(opp.rating, r.win);
+        result(r, r.win ? opp.reward : 0, -opp.stake, opp.stake, dr);
       }
     });
   };
 
   /* ---------------- Результат ---------------- */
-  function result(r, got, lost, stake) {
+  function result(r, got, lost, stake, dr, peer) {
     const win = r.win;
     win ? B.audio.win() : B.audio.lose(); B.haptic(win ? 'ok' : 'err');
     const net = win ? (got - stake) : -stake;
@@ -2193,8 +2536,11 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
       <div class="delta ${net >= 0 ? 'plus' : 'minus'}">${net >= 0 ? '+' : '−'}${B.fmt(Math.abs(net))} 🪙</div>
       ${nextLoc && win ? `<p class="c">🔓 Відкрито локацію «${nextLoc.name}»!</p>` : ''}
       <p class="c small">Баланс: ${B.fmt(S().chips)} 🪙 · Перемог: ${S().wins}</p>
+      <p class="c"><span class="ratingBadge">🏅 ${B.fmt(S().rating)} <b class="${dr >= 0 ? 'up' : 'down'}">${dr >= 0 ? '+' : '−'}${Math.abs(dr)}</b></span></p>
+      ${peer && B.profileLink(peer) ? '<button class="btn wide" id="rPeer">✈️ Профіль ' + esc(peer.name) + ' у Telegram</button>' : ''}
       ${canAgain ? '<button class="btn primary wide" id="rAgain">Реванш</button>' : ''}
       <button class="btn wide" id="rMenu">До меню</button></div>`, () => {});
+    if ($('rPeer')) $('rPeer').onclick = () => B.openProfile(peer);
     if ($('rAgain')) $('rAgain').onclick = () => { B.ui.closeModal(); M.startBot(last.loc, last.opp, last.mode); };
     $('rMenu').onclick = () => { B.ui.closeModal(); B.Game.stop(); B.ui.home(); };
   }
@@ -2228,7 +2574,7 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
     };
   }
 
-  const hello = () => ({ t: 'hello', name: B.user.name, photo: B.user.photo, cueLv: S().cue, chips: S().chips });
+  const hello = () => ({ t: 'hello', name: B.user.name, photo: B.user.photo, username: B.user.username, id: B.user.id, rating: S().rating, cueLv: S().cue, chips: S().chips });
 
   async function createRoom() {
     B.audio.click();
@@ -2269,8 +2615,8 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
       if (!(m.chips >= B.CFG.FRIEND_STAKE)) { B.Net.send({ t: 'reject', why: 'У вас недостатньо фішок (потрібно 50).' }); return; }
       if (S().chips < B.CFG.FRIEND_STAKE) { B.Net.send({ t: 'reject', why: 'У господаря недостатньо фішок.' }); return; }
       const seed = (Math.random() * 1e9) | 0, first = seed % 2;
-      B.Net.send({ t: 'start', mode: friend.mode, seed, first, host: { name: B.user.name, photo: B.user.photo, cueLv: S().cue } });
-      const guest = { name: String(m.name || 'Друг').slice(0, 40), photo: m.photo || '', cueLv: clampLv(m.cueLv), isMe: false };
+      B.Net.send({ t: 'start', mode: friend.mode, seed, first, host: { name: B.user.name, photo: B.user.photo, username: B.user.username, id: B.user.id, rating: S().rating, cueLv: S().cue } });
+      const guest = Object.assign(B.cleanPeer(m), { cueLv: clampLv(m.cueLv), isMe: false });
       startFriend({ mode: friend.mode, seed, first, me: 0, players: [me(), guest] });
     } else if (friend.playing) B.Game.onNet(m);
   }
@@ -2297,7 +2643,7 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
   function onGuestData(m) {
     if (!friend) return;
     if (m.t === 'start' && !friend.playing) {
-      const host = { name: String(m.host.name || 'Друг').slice(0, 40), photo: m.host.photo || '', cueLv: clampLv(m.host.cueLv), isMe: false };
+      const host = Object.assign(B.cleanPeer(m.host || {}), { cueLv: clampLv((m.host || {}).cueLv), isMe: false });
       if (S().chips < B.CFG.FRIEND_STAKE) { B.Net.send({ t: 'leave' }); return drawFriendHome('Недостатньо фішок.'); }
       startFriend({ mode: m.mode === '9' ? '9' : '8', seed: m.seed | 0, first: m.first ? 1 : 0, me: 1, players: [host, me()] });
     } else if (m.t === 'reject') { B.Net.close(); friend = { mode: friend.mode }; drawFriendHome(m.why || 'Кімнату відхилено.'); }
@@ -2321,8 +2667,11 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
         S().escrow = 0;
         B.store.recordResult(r.win);
         if (r.win) B.store.addChips(stake * 2); else B.store.save();
+        const peer = cfg.players[1 - cfg.me];
+        const dr = B.store.elo(peer.rating || S().rating, r.win);
+        B.store.meet(peer, r.win);
         B.Net.close(); friend = null;
-        result(r, r.win ? stake * 2 : 0, -stake, stake);
+        result(r, r.win ? stake * 2 : 0, -stake, stake, dr, peer);
       }
     }, cfg));
   }
