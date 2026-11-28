@@ -1,0 +1,2350 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1d2a">
+<title>Більярд — 8 Ball &amp; 9 Ball</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:#0b1d2a; --bg2:#12303f; --card:#16384a; --card2:#1b4659; --line:rgba(255,255,255,.1);
+  --txt:#eef6f8; --mut:#9db6c0; --gold:#ffc83d; --gold2:#ff9f1a; --green:#27c46b; --red:#ff5b5b; --blue:#2f8cff;
+  --top:52px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:15px/1.35 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font:inherit;user-select:text;-webkit-user-select:text}
+.hidden{display:none!important}
+
+/* верхня панель */
+#topbar{position:fixed;top:0;left:0;right:0;height:calc(var(--top) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0;display:flex;align-items:center;gap:8px;z-index:20;background:linear-gradient(#0a1822,#0b1d2a);border-bottom:1px solid var(--line)}
+#topbar .user{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+#topbar .uname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;max-width:34vw}
+.chips{display:flex;align-items:center;gap:6px;background:#0a1620;border:1px solid var(--line);padding:5px 12px;border-radius:20px;font-weight:700;color:var(--gold)}
+.toggles{display:flex;gap:4px}
+.ic{width:36px;height:36px;border-radius:50%;background:#10303f;border:1px solid var(--line);font-size:17px;display:grid;place-items:center}
+.ic.off{opacity:.5}
+.ic.sm{width:30px;height:30px;font-size:14px}
+.avatar{position:relative;display:inline-grid;place-items:center;border-radius:50%;overflow:hidden;color:#fff;flex:none;font-weight:700;border:2px solid rgba(255,255,255,.25)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* екрани */
+.screen{position:fixed;inset:0;padding:calc(var(--top) + env(safe-area-inset-top) + 8px) 14px calc(12px + env(safe-area-inset-bottom));overflow-y:auto;display:none;background:radial-gradient(120% 80% at 50% 0,#17445a 0,var(--bg) 70%)}
+.screen.active{display:block}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.head h2{margin:0;font-size:20px;flex:1}
+.back{width:38px;height:38px;border-radius:12px;background:var(--card);font-size:26px;line-height:1}
+
+/* меню */
+.logo{display:flex;align-items:center;gap:14px;justify-content:center;margin:14px 0 12px}
+.logo h1{margin:0;font-size:30px;letter-spacing:.5px;line-height:1}
+.logo small{display:block;font-size:13px;color:var(--mut);font-weight:500;margin-top:4px;letter-spacing:2px}
+.ball8{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 30px Arial;color:#111;background:radial-gradient(circle at 35% 30%,#555,#000 70%);position:relative;box-shadow:0 6px 16px #0008}
+.ball8::after{content:"8";position:absolute;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 20px Arial;color:#111}
+.ball8{color:transparent}
+.seg{display:flex;background:#0a1822;border-radius:14px;padding:4px;gap:4px;margin:6px auto 14px;max-width:420px}
+.seg button{flex:1;padding:10px;border-radius:10px;font-weight:700;color:var(--mut)}
+.seg button.on{background:linear-gradient(#2ecb78,#1a9a55);color:#fff;box-shadow:0 2px 8px #0006}
+.seg.small{margin:0;max-width:none;padding:3px}.seg.small button{padding:6px 14px}
+.menu{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:0 auto}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{padding:16px;border-radius:16px;background:linear-gradient(var(--card2),var(--card));border:1px solid var(--line);font-size:16px;font-weight:700;box-shadow:0 4px 12px #0005;text-align:center}
+.big small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.big.primary{background:linear-gradient(#35d27f,#17924f);font-size:18px;padding:20px}
+.big.gold{background:linear-gradient(var(--gold),var(--gold2));color:#2a1b00}
+.big.ghost{background:transparent}
+.big:active,.btn:active{transform:scale(.98)}
+.ver{text-align:center;color:var(--mut);font-size:12px}
+
+.btn{padding:10px 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-weight:700;white-space:nowrap}
+.btn.primary{background:linear-gradient(#35d27f,#17924f);border-color:transparent}
+.btn.gold{background:linear-gradient(var(--gold),var(--gold2));color:#2a1b00;border-color:transparent}
+.btn.danger{background:#7d2430}
+.btn.wide{display:block;width:100%;margin-top:8px}
+.btn:disabled{opacity:.45;cursor:default}
+
+/* локації */
+.progress{background:#0a1822;border:1px solid var(--line);padding:10px 12px;border-radius:12px;margin-bottom:10px;font-size:13px;color:var(--mut)}
+.progress b{color:var(--gold)}
+.locs{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.loc{position:relative;display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;text-align:left;overflow:hidden;background:linear-gradient(135deg,var(--a),var(--b));border:1px solid rgba(255,255,255,.15);box-shadow:0 6px 16px #0006;min-height:92px}
+.loc::before{content:"";position:absolute;right:-20px;bottom:-30px;width:130px;height:90px;border-radius:14px;background:var(--felt);transform:rotate(-12deg);opacity:.55;border:6px solid #0003}
+.loc .em{font-size:40px;z-index:1;filter:drop-shadow(0 3px 4px #0008)}
+.loc .lt{display:flex;flex-direction:column;z-index:1;flex:1;min-width:0}
+.loc .lt b{font-size:19px;text-shadow:0 1px 3px #000a}
+.loc .lt small{color:#fff9;font-size:12px}
+.loc .rt{color:var(--gold)!important}
+.loc .go{font-size:30px;z-index:1;opacity:.8}
+.loc.locked{filter:grayscale(.7) brightness(.65)}
+.loc .lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding:12px 14px;gap:4px;z-index:2;background:linear-gradient(90deg,transparent 30%,#000a)}
+.loc .lock i{font-style:normal;font-size:26px}
+.loc .need{font-size:12px;font-weight:700;color:#fff}
+.loc .pb{width:110px;height:6px;border-radius:4px;background:#fff3;overflow:hidden}
+.loc .pb span{display:block;height:100%;background:var(--gold)}
+.tip{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#000c;color:#fff;padding:6px 10px;border-radius:10px;font-size:12px;opacity:0;transition:.2s;z-index:5;white-space:nowrap;pointer-events:none}
+.tip.show{opacity:1}
+
+/* фішки */
+.cp{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--gold)}
+.cp i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,transparent 24%),conic-gradient(#e0a800 0 25%,#ffd34d 0 50%,#e0a800 0 75%,#ffd34d 0);border:1.5px solid #8a6500;display:inline-block}
+.cp.ua i{background:radial-gradient(circle,#fff 0 22%,transparent 24%),conic-gradient(#0057b7 0 25%,#ffd700 0 50%,#0057b7 0 75%,#ffd700 0);border-color:#003a7a}
+.cp.ua{color:#ffd700;text-shadow:0 0 6px #0057b788}
+
+/* модальне */
+#modal{position:fixed;inset:0;background:#000b;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}
+#modal .card{width:100%;max-width:460px;max-height:88vh;overflow-y:auto;background:linear-gradient(#1b4659,#143040);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 20px 50px #000a;animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+#modal h3{margin:0 0 10px;font-size:20px}#modal h3 small{color:var(--mut);font-weight:500}
+#modal h4{margin:12px 0 4px;color:var(--gold)}
+#modal p,#modal li{color:#d6e6ec}
+.c{text-align:center}.small{font-size:12px}
+.opps{display:flex;flex-direction:column;gap:8px}
+.opp{display:flex;align-items:center;gap:10px;background:#0a182266;padding:10px;border-radius:14px}
+.opp .oi{flex:1;display:flex;flex-direction:column;min-width:0}.opp .oi small{color:var(--mut);font-size:12px}
+.opp .oi b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:6px;margin-bottom:8px;overflow-x:auto}
+.tabs button{padding:8px 12px;border-radius:10px;background:#0a182299;white-space:nowrap;font-weight:600;color:var(--mut)}
+.tabs button.on{background:var(--green);color:#fff}
+.rules{font-size:14px}.rules ul{padding-left:18px;margin:4px 0}
+.res .big{font-size:56px;text-align:center}.res h3{text-align:center;font-size:26px}
+.res.win h3{color:var(--gold)}.res.lose h3{color:#ff8d8d}
+.delta{font-size:32px;font-weight:800;text-align:center;margin:6px 0}.delta.plus{color:var(--green)}.delta.minus{color:var(--red)}
+
+/* магазин */
+.cues{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.cue{background:linear-gradient(var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:12px;position:relative}
+.cue.eq{border-color:var(--green);box-shadow:0 0 0 1px var(--green) inset}
+.cue .ch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cue canvas{width:100%;height:46px;display:block;margin:8px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.stats label{font-size:11px;color:var(--mut);display:block}
+.sb{display:block;height:6px;background:#0007;border-radius:3px;overflow:hidden}.sb span{display:block;height:100%;background:linear-gradient(90deg,#27c46b,#ffc83d)}
+.pr{color:var(--mut);display:block;margin-top:6px;font-size:11px}
+
+/* профіль */
+.profile{max-width:460px;margin:0 auto}
+.pcard{display:flex;flex-direction:column;align-items:center;gap:4px;background:linear-gradient(var(--card2),var(--card));border-radius:18px;padding:18px;border:1px solid var(--line)}
+.pcard h3{margin:6px 0 0}.handle{color:var(--mut)}
+.prow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;justify-content:center}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.grid4>div{background:var(--card);border-radius:12px;padding:10px 4px;text-align:center;border:1px solid var(--line)}
+.grid4 b{display:block;font-size:18px;color:var(--gold)}.grid4 small{color:var(--mut);font-size:11px}
+.pline{display:flex;justify-content:space-between;padding:10px 12px;background:var(--card);border-radius:12px;margin-bottom:6px;border:1px solid var(--line)}
+.pline span{color:var(--mut)}
+canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
+
+/* друг */
+.friend{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.card2{background:linear-gradient(var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:16px}
+.card2 h3{margin:0 0 8px}
+.card2 input{width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);background:#0a1822;color:#fff;margin:8px 0}
+.warn{color:#ffb4b4}
+.spin{width:34px;height:34px;border-radius:50%;border:4px solid #fff3;border-top-color:var(--gold);margin:10px auto;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* гра */
+#screen-game{padding:calc(env(safe-area-inset-top) + 2px) 0 env(safe-area-inset-bottom);overflow:hidden;background:#06121b}
+#screen-game.active{display:flex;flex-direction:column}
+#hud{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px;background:#0a1822}
+.pl{display:flex;align-items:center;gap:6px;flex:1;min-width:0;padding:4px 6px;border-radius:12px;border:2px solid transparent;transition:.2s}
+.pl.right{flex-direction:row-reverse;text-align:right}
+.pl.active{border-color:var(--gold);background:#ffc83d18;box-shadow:0 0 12px #ffc83d44}
+.pi{display:flex;flex-direction:column;min-width:0}.pi b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pi>span{font-size:10px;color:var(--mut)}
+.pl.right .tray{justify-content:flex-end}
+.tray{display:flex;gap:1px;align-items:center;flex-wrap:wrap;min-height:15px}.tray em{font-size:10px;color:var(--mut);font-style:normal;margin-right:3px}
+.tray .out{opacity:.25;filter:grayscale(.6)}
+.mid{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--gold);font-weight:700;flex:none}
+.mb{display:inline-grid;place-items:center;border-radius:50%;color:#111;font-weight:800;font-family:Arial;box-shadow:inset -1px -2px 3px #0006,inset 1px 1px 2px #fff8}
+.mb i{font-style:normal;background:#fffe;border-radius:50%;width:56%;height:56%;display:grid;place-items:center;line-height:1;font-size:.82em}
+#nineRow{display:none;justify-content:center;gap:3px;padding:3px;background:#0a1822}
+#screen-game.nine #nineRow{display:flex}
+#nineRow .out{opacity:.22}#nineRow .next{filter:drop-shadow(0 0 5px var(--gold));transform:scale(1.15)}
+#turnBar{position:relative;height:18px;background:#0a1822;font-size:11px;color:#cfe}
+#tbar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ffc83d66,#27c46b66);transition:width .25s linear}
+#turnTxt{position:relative;display:block;text-align:center;line-height:18px}
+#stage{position:relative;flex:1;min-height:0;touch-action:none}
+#cv{position:absolute;inset:0;touch-action:none;display:block}
+#toast{position:absolute;left:50%;top:20%;transform:translate(-50%,-10px);background:#000c;border:1px solid var(--line);padding:9px 16px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:6;max-width:86%;text-align:center;font-size:14px}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.bad{background:#7d2430ee}
+
+#spinWrap{position:absolute;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;text-align:center}
+#spin{width:64px;height:64px;display:block;touch-action:none}
+#spinWrap small{font-size:9px;color:#cde;text-shadow:0 1px 2px #000}
+#fine{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:18px;z-index:5}
+#fine button{width:46px;height:46px;border-radius:50%;background:#0a1822cc;border:1px solid var(--line);font-size:22px;touch-action:none}
+#powerWrap{position:absolute;right:8px;top:50%;transform:translateY(-50%);height:min(58%,380px);width:44px;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:5}
+#powerWrap small,#powerVal{font-size:10px;color:#cde;font-weight:700;text-shadow:0 1px 2px #000}
+#powerBar{position:relative;flex:1;width:30px;border-radius:15px;background:linear-gradient(#27c46b,#ffd23d 55%,#ff3b3b);border:2px solid #fff6;touch-action:none;overflow:visible;box-shadow:0 0 10px #0008}
+#powerFill{position:absolute;left:0;right:0;top:0;height:0;background:#000a;border-radius:15px 15px 0 0}
+#powerKnob{position:absolute;left:-6px;right:-6px;top:0;height:14px;margin-top:-7px;border-radius:7px;background:#fff;box-shadow:0 2px 6px #000a}
+#powerWrap.locked,#fine.locked,#spinWrap.locked{opacity:.35;pointer-events:none}
+.gtog{position:absolute;right:6px;top:calc(var(--gt,0px) + 4px);display:flex;gap:4px;z-index:5}
+.gtog{top:auto;bottom:calc(10px + env(safe-area-inset-bottom))}
+#screen-game .mid .ic{margin-top:2px}
+
+@media (max-height:520px){#hud .tray{display:none}#spin{width:52px;height:52px}}
+.btn.gold .cp{color:#2a1b00;text-shadow:none}.btn.gold .cp i{border-color:#6b4a00}
+
+</style>
+</head>
+<body>
+
+<!-- Верхня панель (поза грою) -->
+<header id="topbar">
+  <button class="user" id="tbUser" aria-label="Профіль"><span id="tbAvatar"></span><span class="uname" id="tbName"></span></button>
+  <div class="chips" id="tbChips"><span class="coin">🪙</span><b id="chipsVal">0</b></div>
+  <div class="toggles">
+    <button class="ic" id="btnMusic" aria-label="Музика">🎵</button>
+    <button class="ic" id="btnSfx" aria-label="Звуки гри">🔊</button>
+  </div>
+</header>
+
+<!-- ГОЛОВНЕ МЕНЮ -->
+<section class="screen active" id="screen-menu">
+  <div class="logo"><div class="ball8">8</div><h1>Більярд<small>8 Ball · 9 Ball</small></h1></div>
+  <div class="seg" id="modeSeg">
+    <button data-mode="8" class="on">Вісімка</button>
+    <button data-mode="9">Дев'ятка</button>
+  </div>
+  <div class="menu">
+    <button class="big primary" id="mPlay">🎱 Грати проти ботів</button>
+    <button class="big" id="mFriend">👥 Гра з другом <small>на 50 🪙</small></button>
+    <div class="row2">
+      <button class="big" id="mShop">🏆 Магазин київ</button>
+      <button class="big" id="mProfile">👤 Профіль</button>
+    </div>
+    <button class="big ghost" id="mRules">📖 Правила гри</button>
+  </div>
+  <p class="ver" id="verLine"></p>
+</section>
+
+<!-- ЛОКАЦІЇ -->
+<section class="screen" id="screen-locs">
+  <div class="head"><button class="back" data-back>‹</button><h2>Локації</h2><div class="seg small" id="modeSeg2"><button data-mode="8">8</button><button data-mode="9">9</button></div></div>
+  <div class="progress" id="locProgress"></div>
+  <div class="locs" id="locList"></div>
+</section>
+
+<!-- МАГАЗИН -->
+<section class="screen" id="screen-shop">
+  <div class="head"><button class="back" data-back>‹</button><h2>Магазин київ</h2></div>
+  <div class="cues" id="cueList"></div>
+</section>
+
+<!-- ПРОФІЛЬ -->
+<section class="screen" id="screen-profile">
+  <div class="head"><button class="back" data-back>‹</button><h2>Профіль</h2></div>
+  <div class="profile" id="profileBox"></div>
+</section>
+
+<!-- ГРА З ДРУГОМ -->
+<section class="screen" id="screen-friend">
+  <div class="head"><button class="back" data-back id="friendBack">‹</button><h2>Гра з другом</h2></div>
+  <div class="friend" id="friendBox"></div>
+</section>
+
+<!-- ГРА -->
+<section class="screen" id="screen-game">
+  <div id="hud">
+    <div class="pl" id="pl0"><div id="p0av"></div><div class="pi"><b id="p0name"></b><span id="p0sub"></span><div class="tray" id="p0tray"></div></div></div>
+    <div class="mid"><span id="modeTag"></span><span id="stakeTag"></span><button class="ic sm" id="gmMenu" aria-label="Меню">☰</button></div>
+    <div class="pl right" id="pl1"><div id="p1av"></div><div class="pi"><b id="p1name"></b><span id="p1sub"></span><div class="tray" id="p1tray"></div></div></div>
+  </div>
+  <div id="nineRow"></div>
+  <div id="turnBar"><div id="tbar"></div><span id="turnTxt"></span></div>
+  <div id="stage"><canvas id="cv"></canvas></div>
+  <div id="toast"></div>
+
+  <div id="spinWrap"><canvas id="spin"></canvas><small>підкрутка</small></div>
+  <div id="fine"><button id="fineL" aria-label="Повернути ліворуч">⟲</button><button id="fineR" aria-label="Повернути праворуч">⟳</button></div>
+  <div id="powerWrap">
+    <span id="powerVal">0</span>
+    <div id="powerBar"><div id="powerFill"></div><div id="powerKnob"></div></div>
+    <small>сила</small>
+  </div>
+  <div class="gtog"><button class="ic sm" id="gmMusic">🎵</button><button class="ic sm" id="gmSfx">🔊</button></div>
+</section>
+
+<!-- Модальне вікно -->
+<div id="modal" class="hidden"><div class="card" id="modalCard"></div></div>
+
+<script>
+/* Конфігурація: налаштування бота, киї, локації, суперники */
+(function () {
+  const B = (window.B = window.B || {});
+
+  B.CFG = {
+    // ⚠️ ЗАМІНІТЬ на реальні значення після створення Mini App у @BotFather
+    BOT_USERNAME: 'YOUR_BOT_USERNAME',
+    APP_NAME: 'billiard',
+    START_CHIPS: 50,
+    FRIEND_STAKE: 50,
+    STORE_KEY: 'ua_billiard_v1',
+    PEER_PREFIX: 'uabill-',
+    PEER_CDN: 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',
+    TURN_SECONDS: 60,
+    BONUS_AMOUNT: 25,          // безкоштовний бонус, якщо фішок не вистачає навіть на найдешевший стіл
+    BONUS_COOLDOWN_H: 8
+  };
+
+  /* ---------------- Киї (рівні 1–10) ----------------
+     aimLen  – довжина прицільної лінії (одиниць столу, стіл = 1000)
+     maxPower– максимальна швидкість биття
+     spin    – максимальний радіус підкрутки (0..1)
+     err     – випадкова похибка удару, градуси
+     predict – 0: лише лінія; 1: напрям биткового шару; 2: + відхилення битка; 3: + відскок від борту */
+  B.CUES = [
+    { lv: 1,  name: 'Новачок',      price: 0,     aimLen: 260,  maxPower: 3000, spin: 0.20, err: 0.60, predict: 0, c: ['#c58a4a', '#e8c89a', '#7a4a1e', '#f5f0e0'] },
+    { lv: 2,  name: 'Клен',         price: 500,   aimLen: 340,  maxPower: 3250, spin: 0.32, err: 0.45, predict: 0, c: ['#b8763a', '#f0d8a8', '#8a5524', '#ffffff'] },
+    { lv: 3,  name: 'Ясен',         price: 1000,  aimLen: 430,  maxPower: 3500, spin: 0.44, err: 0.30, predict: 1, c: ['#9c6b3c', '#ecd9b0', '#3b6ea5', '#ffffff'] },
+    { lv: 4,  name: 'Горіх',        price: 1500,  aimLen: 530,  maxPower: 3750, spin: 0.56, err: 0.20, predict: 1, c: ['#5a3a22', '#e6cfa0', '#c0392b', '#f1c40f'] },
+    { lv: 5,  name: 'Ебен',         price: 2000,  aimLen: 640,  maxPower: 4000, spin: 0.68, err: 0.10, predict: 2, c: ['#1f1a17', '#e3c9a0', '#b8892e', '#f7e7b0'] },
+    { lv: 6,  name: 'Карбон',       price: 2500,  aimLen: 760,  maxPower: 4250, spin: 0.78, err: 0.05, predict: 2, c: ['#222831', '#8fa3b5', '#2ecc71', '#d6ffe8'] },
+    { lv: 7,  name: 'Золотий',      price: 3000,  aimLen: 880,  maxPower: 4500, spin: 0.86, err: 0.0,  predict: 2, c: ['#3a2a14', '#f2d98a', '#e0a82e', '#fff3c4'] },
+    { lv: 8,  name: 'Рубіновий',    price: 4000,  aimLen: 1000, maxPower: 4750, spin: 0.92, err: 0.0,  predict: 3, c: ['#4a0f1a', '#f0d0c0', '#e0194a', '#ffc2d1'] },
+    { lv: 9,  name: 'Діамантовий',  price: 5000,  aimLen: 1150, maxPower: 5000, spin: 0.97, err: 0.0,  predict: 3, c: ['#0f2a44', '#dff3ff', '#4cc9f0', '#ffffff'] },
+    { lv: 10, name: 'Легенда',      price: 10000, aimLen: 1400, maxPower: 5300, spin: 1.0,  err: 0.0,  predict: 3, c: ['#2a0f3f', '#fff1c1', '#ffd700', '#ff7bff'] }
+  ];
+
+  /* ---------------- Локації ---------------- */
+  const WINS = [0, 10, 25, 45, 70, 100, 140, 190, 250, 320, 400, 500];
+
+  const LOC = [
+    { id: 'lviv', name: 'Львів', tag: 'Кав\'ярня в старому місті', emoji: '🏰', felt: '#0f6b47', rail: '#5b3a1e', bg: ['#2b1a0f', '#6b4524'],
+      opp: [['Інокентій Багряний', 350, 5], ['Максим Задуба', 750, 10], ['Іван Перебийніс', 1000, 15], ['Альберт Краснохін', 1500, 20]] },
+    { id: 'prague', name: 'Прага', tag: 'Бар на Влтаві', emoji: '🌉', felt: '#0e6a58', rail: '#4a2c3d', bg: ['#2b1d3a', '#7a4b6b'],
+      opp: [['Вацлав Новак', 1700, 25], ['Петра Свободова', 1900, 40], ['Томаш Дворжак', 2100, 60], ['Ярослав Черни', 2300, 80]] },
+    { id: 'vaduz', name: 'Вадуц', tag: 'Клуб біля альпійських вершин', emoji: '🏔️', felt: '#1a4f8c', rail: '#2c3e50', bg: ['#16324f', '#5a8cbf'],
+      opp: [['Йоганн Фоґт', 2500, 100], ['Матіас Бюхель', 2700, 125], ['Ельке Марксер', 2900, 150], ['Райнер Ґассер', 3100, 200]] },
+    { id: 'zurich', name: 'Цюріх', tag: 'Приватний салон над озером', emoji: '⛵', felt: '#17655a', rail: '#26403d', bg: ['#173533', '#5a9a94'],
+      opp: [['Ліна Келлер', 3300, 250], ['Урс Штайнер', 3450, 300], ['Фабіан Ціммерман', 3600, 350], ['Мартін Бауманн', 3750, 400]] },
+    { id: 'stuttgart', name: 'Штутгарт', tag: 'Автомобільний клуб', emoji: '🚗', felt: '#7a1f2b', rail: '#2b2b33', bg: ['#1f1f27', '#6b6b7a'],
+      opp: [['Клаус Айхер', 3900, 500], ['Гайке Фогель', 4050, 600], ['Дітер Шмід', 4200, 700], ['Ульріх Віммер', 4350, 800]] },
+    { id: 'porto', name: 'Порту', tag: 'Погріб з портвейном', emoji: '🍷', felt: '#0f5a74', rail: '#5c2a1a', bg: ['#2a1710', '#e0a458'],
+      opp: [['Жуан Силва', 4500, 1000], ['Інеш Феррейра', 4650, 1200], ['Тіагу Кошта', 4800, 1400], ['Рікарду Мендеш', 4950, 1600]] },
+    { id: 'london', name: 'Лондон', tag: 'Паб біля Темзи', emoji: '🎡', felt: '#14532d', rail: '#3a1c12', bg: ['#1b2633', '#8a2c2c'],
+      opp: [['Оливер Грант', 5100, 2000], ['Шарлотта Блейк', 5250, 2400], ['Гарольд Пембрук', 5400, 2800], ['Едвард Лоусон', 5550, 3200]] },
+    { id: 'paris', name: 'Париж', tag: 'Салон біля Ейфелевої вежі', emoji: '🗼', felt: '#5a2a6b', rail: '#2a1a33', bg: ['#2a1a3a', '#d8a7c9'],
+      opp: [['Етьєн Леклер', 5700, 4000], ['Камілла Дюбуа', 5850, 4800], ['Жюльєн Моро', 6000, 5600], ['Анрі Бофор', 6150, 6400]] },
+    { id: 'miami', name: 'Майамі', tag: 'Пляжний клуб', emoji: '🌴', felt: '#0b7a75', rail: '#7a2a5a', bg: ['#0b3a5a', '#ff6fa5'],
+      opp: [['Карлос Ремірес', 6300, 8000], ['Меґан Холлоуей', 6450, 9000], ['Ділан Ривера', 6600, 10000], ['Тоні Маркес', 6750, 12000]] },
+    { id: 'melbourne', name: 'Мельбурн', tag: 'Рівер-клуб', emoji: '🦘', felt: '#1a5c7c', rail: '#6a3d1a', bg: ['#10304a', '#f2a65a'],
+      opp: [['Джек Макензі', 6900, 15000], ['Ґрейс Салліван', 7050, 18000], ['Ліам О\'Брайєн', 7200, 21000], ['Ной Бекер', 7350, 25000]] },
+    { id: 'beijing', name: 'Пекін', tag: 'Імператорський зал', emoji: '🏯', felt: '#8a1f1f', rail: '#2f0f0f', bg: ['#3a0f0f', '#d4a017'],
+      opp: [['Лі Вей', 7500, 30000], ['Чень Мейлін', 7650, 36000], ['Чжан Хао', 7800, 42000], ['Ван Цзюнь', 7950, 50000]] },
+    { id: 'delhi', name: 'Делі', tag: 'Палац махараджі', emoji: '🕌', felt: '#8a5a12', rail: '#3a220a', bg: ['#4a2a0a', '#e07b1a'],
+      opp: [['Арджун Кападія', 8100, 60000], ['Прія Шарма', 8250, 72000], ['Вікрам Сінгх', 8400, 85000], ['Раджеш Мехта', 8550, 100000]] }
+  ];
+
+  LOC.forEach((l, i) => {
+    l.index = i;
+    l.needWins = WINS[i];
+    l.opponents = l.opp.map((o, k) => ({
+      name: o[0], rating: o[1], stake: o[2], reward: o[2] * 2,
+      cueLevel: Math.min(10, Math.max(1, Math.round(o[1] / 900) + 1)),
+      ua: i === 0 && k === 0,
+      key: l.id + '_' + k
+    }));
+  });
+  B.LOC = LOC;
+
+  B.fmt = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+})();
+
+</script>
+<script>
+/* Збереження стану в localStorage + інтеграція з Telegram WebApp */
+(function () {
+  const B = (window.B = window.B || {});
+  const KEY = B.CFG.STORE_KEY;
+
+  const defaults = () => ({
+    v: 1,
+    chips: B.CFG.START_CHIPS,
+    wins: 0,
+    losses: 0,
+    games: 0,
+    ownedCues: [1],
+    cue: 1,
+    music: true,
+    sfx: true,
+    escrow: 0,          // фішки, «заморожені» у поточній грі з другом
+    lastBonus: 0,
+    mode: '8',
+    beaten: {}          // ключ суперника -> кількість перемог
+  });
+
+  let S = defaults();
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) S = Object.assign(defaults(), JSON.parse(raw));
+  } catch (e) { /* localStorage недоступний — працюємо в пам'яті */ }
+
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+  B.store = {
+    get: () => S,
+    save,
+    addChips(n) { S.chips = Math.max(0, S.chips + n); save(); B.ui && B.ui.refreshChips && B.ui.refreshChips(); },
+    spend(n) { if (S.chips < n) return false; S.chips -= n; save(); B.ui && B.ui.refreshChips && B.ui.refreshChips(); return true; },
+    owns: (lv) => S.ownedCues.includes(lv),
+    cue: () => B.CUES[S.cue - 1],
+    unlockedIndex() { // кількість відкритих локацій
+      let n = 0;
+      B.LOC.forEach((l) => { if (S.wins >= l.needWins) n++; });
+      return n;
+    },
+    isUnlocked: (loc) => S.wins >= loc.needWins,
+    recordResult(win) {
+      S.games++; if (win) S.wins++; else S.losses++; save();
+    },
+    // Бонус, якщо фішок не вистачає навіть на найдешевшу гру
+    bonusReady() {
+      return S.chips < 5 && Date.now() - S.lastBonus > B.CFG.BONUS_COOLDOWN_H * 3600e3;
+    },
+    claimBonus() {
+      if (!this.bonusReady()) return false;
+      S.lastBonus = Date.now(); S.chips += B.CFG.BONUS_AMOUNT; save(); return true;
+    }
+  };
+
+  /* ---------------- Telegram ---------------- */
+  const tg = window.Telegram && window.Telegram.WebApp;
+  B.tg = tg || null;
+  const u = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
+
+  B.user = {
+    id: u ? u.id : 0,
+    first: u ? (u.first_name || '') : '',
+    last: u ? (u.last_name || '') : '',
+    username: u ? (u.username || '') : '',
+    photo: u ? (u.photo_url || '') : '',
+    inTelegram: !!(tg && tg.initData)
+  };
+  B.user.name = (B.user.first + ' ' + B.user.last).trim() || B.user.username || 'Гравець';
+  B.user.link = B.user.username ? 'https://t.me/' + B.user.username : (B.user.id ? 'tg://user?id=' + B.user.id : '');
+
+  B.startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) ||
+    new URLSearchParams(location.search).get('room') || '';
+
+  B.openLink = (url) => {
+    if (tg && /^https:\/\/t\.me\//.test(url) && tg.openTelegramLink) tg.openTelegramLink(url);
+    else if (tg && tg.openLink) tg.openLink(url);
+    else window.open(url, '_blank');
+  };
+
+  B.haptic = (kind) => {
+    try {
+      const h = tg && tg.HapticFeedback;
+      if (!h) return;
+      if (kind === 'ok') h.notificationOccurred('success');
+      else if (kind === 'err') h.notificationOccurred('error');
+      else h.impactOccurred(kind || 'light');
+    } catch (e) {}
+  };
+
+  B.esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* Колір-аватар за ім'ям (запасний варіант) */
+  B.avatarHTML = (name, photo, size, extra) => {
+    size = size || 44;
+    name = String(name || '?');
+    const initials = B.esc(name.trim().split(/\s+/).map((w) => w[0] || '').slice(0, 2).join('').toUpperCase());
+    if (photo && !/^https:\/\/[\w.\-]+\/[\w\-./%?=&]*$/i.test(photo)) photo = '';
+    let h = 0; for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+    const bg = `linear-gradient(135deg,hsl(${h},70%,50%),hsl(${(h + 50) % 360},70%,35%))`;
+    const img = photo ? `<img src="${photo}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+    return `<span class="avatar ${extra || ''}" style="width:${size}px;height:${size}px;background:${bg};font-size:${size * 0.38}px"><b>${initials}</b>${img}</span>`;
+  };
+})();
+
+</script>
+<script>
+/* Звуковий рушій на Web Audio API: ефекти + генеративна лаунж-мелодія. Жодних аудіофайлів. */
+(function () {
+  const B = (window.B = window.B || {});
+  let ctx = null, master, sfxBus, musicBus, reverb, noiseBuf;
+  let musicTimer = null, nextTime = 0, step = 0, started = false;
+
+  function init() {
+    if (ctx) return true;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = 0.9;
+    const comp = ctx.createDynamicsCompressor();
+    master.connect(comp); comp.connect(ctx.destination);
+    sfxBus = ctx.createGain(); sfxBus.connect(master);
+    musicBus = ctx.createGain(); musicBus.gain.value = 0; musicBus.connect(master);
+
+    // шум
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 1, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+
+    // простий реверб із згенерованого імпульсу
+    reverb = ctx.createConvolver();
+    const len = ctx.sampleRate * 2.6, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) {
+      const ch = ir.getChannelData(c);
+      for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+    }
+    reverb.buffer = ir;
+    const wet = ctx.createGain(); wet.gain.value = 0.35;
+    reverb.connect(wet); wet.connect(musicBus);
+    return true;
+  }
+
+  const S = () => B.store.get();
+  const noise = (t, dur, type, freq, q, gain, dest) => {
+    const src = ctx.createBufferSource(); src.buffer = noiseBuf;
+    const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q || 1;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(dest || sfxBus);
+    src.start(t, Math.random() * 0.5); src.stop(t + dur + 0.02);
+  };
+  const tone = (t, freq, dur, type, gain, dest, slideTo) => {
+    const o = ctx.createOscillator(); o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(dest || sfxBus); o.start(t); o.stop(t + dur + 0.03);
+  };
+  const ok = () => ctx && S().sfx && ctx.state !== 'closed';
+
+  const A = (B.audio = {
+    unlock() {
+      if (!init()) return;
+      if (ctx.state === 'suspended') ctx.resume();
+      if (!started) { started = true; A.applyMusic(); }
+    },
+    cue(p) { // p: 0..1
+      if (!ok()) return; const t = ctx.currentTime, v = 0.25 + p * 0.75;
+      noise(t, 0.05 + p * 0.04, 'bandpass', 1500 + p * 1800, 1.2, 0.9 * v);
+      tone(t, 170 + p * 60, 0.09, 'sine', 0.6 * v, sfxBus, 90);
+      tone(t, 2600, 0.03, 'triangle', 0.25 * v);
+    },
+    ball(v) { // v: 0..1 сила зіткнення
+      if (!ok()) return; v = Math.min(1, Math.max(0.05, v)); const t = ctx.currentTime;
+      const f = 2300 + Math.random() * 300;
+      tone(t, f, 0.05 + v * 0.04, 'sine', 0.55 * v);
+      tone(t, f * 1.52, 0.035, 'sine', 0.3 * v);
+      tone(t, f * 2.4, 0.02, 'triangle', 0.15 * v);
+      noise(t, 0.015, 'highpass', 4000, 1, 0.35 * v);
+    },
+    cushion(v) {
+      if (!ok()) return; v = Math.min(1, Math.max(0.05, v)); const t = ctx.currentTime;
+      noise(t, 0.09, 'lowpass', 380, 0.8, 0.7 * v);
+      tone(t, 150, 0.11, 'sine', 0.5 * v, sfxBus, 95);
+    },
+    pocket() {
+      if (!ok()) return; const t = ctx.currentTime;
+      tone(t, 130, 0.16, 'sine', 0.6, sfxBus, 70);
+      noise(t + 0.02, 0.12, 'lowpass', 500, 1, 0.5);
+      for (let i = 0; i < 4; i++) tone(t + 0.12 + i * 0.07, 900 - i * 120, 0.05, 'triangle', 0.14 - i * 0.025);
+      noise(t + 0.15, 0.35, 'bandpass', 700, 2, 0.12);
+    },
+    click() { if (!ok()) return; tone(ctx.currentTime, 1200, 0.04, 'triangle', 0.18); },
+    foul() { if (!ok()) return; const t = ctx.currentTime; tone(t, 220, 0.18, 'sawtooth', 0.15); tone(t + 0.14, 165, 0.25, 'sawtooth', 0.15); },
+    win() {
+      if (!ok()) return; const t = ctx.currentTime;
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+        tone(t + i * 0.11, f, 0.5, 'triangle', 0.28); tone(t + i * 0.11, f * 2, 0.35, 'sine', 0.1);
+      });
+    },
+    lose() {
+      if (!ok()) return; const t = ctx.currentTime;
+      [440, 392, 349.23, 293.66].forEach((f, i) => tone(t + i * 0.22, f, 0.5, 'triangle', 0.22));
+    },
+    buy() {
+      if (!ok()) return; const t = ctx.currentTime;
+      tone(t, 1318.5, 0.18, 'sine', 0.3); tone(t + 0.09, 1975.5, 0.5, 'sine', 0.3);
+      noise(t, 0.05, 'highpass', 6000, 1, 0.2);
+    },
+
+    /* ---------- Музика ---------- */
+    applyMusic() {
+      if (!ctx) return;
+      const on = S().music;
+      musicBus.gain.cancelScheduledValues(ctx.currentTime);
+      musicBus.gain.setTargetAtTime(on ? 0.5 : 0, ctx.currentTime, on ? 1.2 : 0.2);
+      if (on && !musicTimer) { nextTime = ctx.currentTime + 0.2; musicTimer = setInterval(schedule, 250); }
+      if (!on && musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+    },
+    pause(p) { // при згортанні додатка
+      if (!ctx) return;
+      if (p) ctx.suspend(); else if (started) ctx.resume();
+    }
+  });
+
+  /* Лаунж: Cmaj9 – Am9 – Dm9 – G13, 68 BPM, м'яке електропіано + повільна мелодія */
+  const BEAT = 60 / 68;
+  const CHORDS = [
+    { root: 48, notes: [52, 55, 59, 62] },       // Cmaj9 (C3 + E G B D)
+    { root: 45, notes: [48, 52, 55, 59] },       // Am9
+    { root: 50, notes: [53, 57, 60, 64] },       // Dm9
+    { root: 43, notes: [53, 57, 59, 64] }        // G13
+  ];
+  const SCALE = [0, 2, 4, 7, 9];                  // пентатоніка C
+  const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  let melPos = 7, rng = 12345;
+  const rnd = () => ((rng = (rng * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+  function epiano(t, midi, dur, gain, dest) {
+    const f = mtof(midi);
+    [[1, 'sine', 1], [2, 'sine', 0.22], [4, 'sine', 0.06]].forEach(([m, type, a]) => {
+      const o = ctx.createOscillator(); o.type = type; o.frequency.value = f * m;
+      o.detune.value = (rnd() - 0.5) * 6;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(gain * a, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(gain * a * 0.4, t + 0.35);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.05);
+    });
+  }
+  function pad(t, midi, dur, gain) {
+    const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = mtof(midi);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(gain, t + dur * 0.4);
+    g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    o.connect(lp); lp.connect(g); g.connect(musicBus); g.connect(reverb); o.start(t); o.stop(t + dur + 0.05);
+  }
+
+  function bar(t, chord) {
+    const dry = musicBus;
+    const send = ctx.createGain(); send.gain.value = 1; send.connect(dry); send.connect(reverb);
+    // бас
+    epiano(t, chord.root - 12, BEAT * 3.6, 0.22, send);
+    epiano(t + BEAT * 2.5, chord.root - 12 + 7, BEAT * 1.3, 0.1, send);
+    // арпеджіо акорду
+    const order = [0, 1, 2, 3, 2, 1, 2, 3];
+    order.forEach((n, i) => {
+      if (i % 2 === 0 || rnd() > 0.45) epiano(t + i * BEAT * 0.5 + (rnd() - 0.5) * 0.015, chord.notes[n], BEAT * 1.6, 0.075, send);
+    });
+    pad(t, chord.notes[1], BEAT * 4.2, 0.05);
+    pad(t, chord.notes[3], BEAT * 4.2, 0.035);
+    // мелодія — повільний випадковий рух по пентатоніці
+    let b = 0;
+    while (b < 4) {
+      if (rnd() < 0.62) {
+        melPos = Math.max(3, Math.min(13, melPos + Math.round((rnd() - 0.5) * 4)));
+        const deg = melPos, midi = 60 + 12 * Math.floor(deg / 5) + SCALE[deg % 5] - 12 + 12;
+        const len = rnd() < 0.4 ? 2 : 1;
+        epiano(t + b * BEAT, midi, BEAT * (len * 1.6 + 0.8), 0.11, send);
+        b += len;
+      } else b += 1;
+    }
+  }
+
+  function schedule() {
+    if (!ctx || ctx.state !== 'running') { if (ctx) nextTime = Math.max(nextTime, ctx.currentTime); return; }
+    while (nextTime < ctx.currentTime + 1.5) {
+      bar(nextTime, CHORDS[step % 4]);
+      nextTime += BEAT * 4; step++;
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => A.pause(document.hidden));
+})();
+
+</script>
+<script>
+/* 2D-фізика більярду: фіксований крок, зіткнення куль, борти, лузи, підкрутка */
+(function () {
+  const B = (window.B = window.B || {});
+
+  const W = 2000, H = 1000, R = 24;
+  const POCKETS = [
+    { x: 0, y: 0, r: 54 }, { x: W, y: 0, r: 54 }, { x: 0, y: H, r: 54 }, { x: W, y: H, r: 54 },
+    { x: W / 2, y: -6, r: 46 }, { x: W / 2, y: H + 6, r: 46 }
+  ];
+  const DT = 1 / 240;
+  const ROLL_DECEL = 150;      // стала втрата швидкості, од/с²
+  const DRAG = 0.22;           // пропорційне гальмування, 1/с
+  const STOP_V = 6;
+  const BALL_REST = 0.965, WALL_REST = 0.76;
+
+  const P = (B.Physics = { W, H, R, POCKETS, DT });
+
+  P.newBall = (id, x, y) => ({ id, x, y, vx: 0, vy: 0, pocketed: false, spinT: 0, spinS: 0, pocketAnim: null });
+
+  /* Новий запис про удар для правил */
+  P.newShot = () => ({ first: null, cushionAfter: 0, cushionBalls: new Set(), pocketed: [], cuePocketed: false, contactMade: false, moved: 0 });
+
+  P.moving = (balls) => balls.some((b) => !b.pocketed && (b.vx * b.vx + b.vy * b.vy) > STOP_V * STOP_V);
+
+  /* Виконує удар: змінює швидкість биткового шару */
+  P.strike = (cue, angle, power, spinX, spinY) => {
+    // power у од/с; spinX/spinY у [-1..1] (X – бокова, Y – верхня(+)/нижня(-))
+    cue.vx = Math.cos(angle) * power; cue.vy = Math.sin(angle) * power;
+    const k = Math.min(1.6, power / 2000);
+    cue.spinT = spinY * 520 * (0.6 + k);      // накат/відтяжка, од/с
+    cue.spinS = spinX * 1.0;                  // безрозмірна «бокова»
+    cue.aimDir = angle;
+  };
+
+  /* Один фіксований крок. ev: {ball(v), cushion(v), pocket(ball)} ; shot — запис для правил */
+  P.step = (balls, shot, ev) => {
+    const n = balls.length;
+    for (let i = 0; i < n; i++) {
+      const b = balls[i];
+      if (b.pocketed) continue;
+      b.x += b.vx * DT; b.y += b.vy * DT;
+    }
+
+    // борти
+    for (let i = 0; i < n; i++) {
+      const b = balls[i];
+      if (b.pocketed) continue;
+      let hit = false, vn = 0;
+      // у пащі лузи борт не діє (м'яч піде в лузу)
+      let inMouth = false;
+      for (let p = 0; p < 6; p++) {
+        const dx = b.x - POCKETS[p].x, dy = b.y - POCKETS[p].y;
+        if (dx * dx + dy * dy < POCKETS[p].r * POCKETS[p].r) { inMouth = true; break; }
+      }
+      if (!inMouth) {
+        if (b.x < R) { b.x = R; if (b.vx < 0) { vn = -b.vx; b.vx = -b.vx * WALL_REST; sideSpin(b, 'y', 1); hit = true; } }
+        else if (b.x > W - R) { b.x = W - R; if (b.vx > 0) { vn = b.vx; b.vx = -b.vx * WALL_REST; sideSpin(b, 'y', -1); hit = true; } }
+        if (b.y < R) { b.y = R; if (b.vy < 0) { vn = -b.vy; b.vy = -b.vy * WALL_REST; sideSpin(b, 'x', -1); hit = true; } }
+        else if (b.y > H - R) { b.y = H - R; if (b.vy > 0) { vn = b.vy; b.vy = -b.vy * WALL_REST; sideSpin(b, 'x', 1); hit = true; } }
+      }
+      if (hit) {
+        if (shot) { shot.cushionBalls.add(b.id); if (shot.contactMade) shot.cushionAfter++; }
+        if (ev && ev.cushion) ev.cushion(Math.min(1, vn / 1400));
+      }
+    }
+
+    // зіткнення куль
+    for (let i = 0; i < n; i++) {
+      const a = balls[i]; if (a.pocketed) continue;
+      for (let j = i + 1; j < n; j++) {
+        const c = balls[j]; if (c.pocketed) continue;
+        const dx = c.x - a.x, dy = c.y - a.y, d2 = dx * dx + dy * dy, min = 2 * R;
+        if (d2 >= min * min || d2 === 0) continue;
+        const d = Math.sqrt(d2), nx = dx / d, ny = dy / d;
+        const ov = (min - d) / 2; a.x -= nx * ov; a.y -= ny * ov; c.x += nx * ov; c.y += ny * ov;
+        const rv = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny;       // відносна швидкість по нормалі
+        if (rv >= 0) continue;
+        const imp = -(1 + BALL_REST) * rv / 2;
+        const spd = Math.abs(rv);
+        // биток з підкруткою
+        const cueB = a.id === 0 ? a : (c.id === 0 ? c : null);
+        let preDirX = 0, preDirY = 0, preSpeed = 0;
+        if (cueB) { preSpeed = Math.hypot(cueB.vx, cueB.vy) || 1; preDirX = cueB.vx / preSpeed; preDirY = cueB.vy / preSpeed; }
+        a.vx -= imp * nx; a.vy -= imp * ny; c.vx += imp * nx; c.vy += imp * ny;
+        if (cueB && Math.abs(cueB.spinT) > 1) {
+          const add = cueB.spinT * Math.min(1, spd / 900);
+          cueB.vx += preDirX * add * 0.9; cueB.vy += preDirY * add * 0.9;
+          cueB.spinT *= 0.2;
+        }
+        if (cueB) cueB.spinS *= 0.6;
+        if (shot && !shot.contactMade && cueB) {
+          shot.contactMade = true; shot.first = cueB === a ? c.id : a.id;
+        }
+        if (ev && ev.ball) ev.ball(Math.min(1, spd / 1300));
+      }
+    }
+
+    // лузи
+    for (let i = 0; i < n; i++) {
+      const b = balls[i]; if (b.pocketed) continue;
+      for (let p = 0; p < 6; p++) {
+        const dx = b.x - POCKETS[p].x, dy = b.y - POCKETS[p].y;
+        if (dx * dx + dy * dy < POCKETS[p].r * POCKETS[p].r) {
+          b.pocketed = true; b.vx = b.vy = 0; b.pocketAnim = { p, t: 0, x: b.x, y: b.y };
+          if (shot) { shot.pocketed.push(b.id); if (b.id === 0) shot.cuePocketed = true; }
+          if (ev && ev.pocket) ev.pocket(b, p);
+          break;
+        }
+      }
+    }
+
+    // тертя і затухання підкрутки
+    for (let i = 0; i < n; i++) {
+      const b = balls[i]; if (b.pocketed) continue;
+      const sp = Math.hypot(b.vx, b.vy);
+      if (sp > 0) {
+        let ns = sp - ROLL_DECEL * DT; ns *= (1 - DRAG * DT);
+        if (ns < STOP_V * 0.5) { b.vx = b.vy = 0; b.spinT = b.spinS = 0; }
+        else { const k = ns / sp; b.vx *= k; b.vy *= k; }
+      }
+      if (b.spinT) b.spinT *= (1 - 0.5 * DT);
+    }
+  };
+
+  // бокова підкрутка змінює кут відскоку від борту
+  function sideSpin(b, axis, sign) {
+    if (!b.spinS || b.id !== 0) return;
+    const sp = Math.hypot(b.vx, b.vy);
+    const push = b.spinS * sp * 0.28 * sign;
+    if (axis === 'y') b.vy += push; else b.vx += push;
+    b.spinS *= 0.5;
+  }
+
+  /* Стіл поставити: стойка 8-ball або 9-ball. Повертає масив куль (id 0 = биток). */
+  P.rack = (mode, seed) => {
+    let s = (seed >>> 0) || 1;
+    const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const balls = [P.newBall(0, W * 0.25, H / 2)];
+    const fx = W * 0.72, dx = R * 2 * 0.866 + 0.6, dy = R * 2 + 0.6;
+    const place = (ids) => {
+      let k = 0;
+      for (let col = 0; col < 5; col++) {
+        for (let row = 0; row <= col; row++) {
+          const x = fx + col * dx, y = H / 2 + (row - col / 2) * dy;
+          balls.push(P.newBall(ids[k++], x, y));
+        }
+      }
+    };
+    if (mode === '8') {
+      // 15 куль: 8 у центрі 3-го ряду, по кутах — різні групи
+      const solids = [1, 2, 3, 4, 5, 6, 7], stripes = [9, 10, 11, 12, 13, 14, 15];
+      const shuf = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      shuf(solids); shuf(stripes);
+      const ids = new Array(15);
+      ids[4] = 8;                       // центр 3-го ряду (позиція №5 у порядку 1..15)
+      const corners = [10, 14];         // нижні кути трикутника: одна суцільна, одна смугаста
+      ids[10] = solids.pop(); ids[14] = stripes.pop();
+      const rest = shuf(solids.concat(stripes));
+      for (let i = 0; i < 15; i++) if (ids[i] === undefined) ids[i] = rest.pop();
+      place(ids);
+    } else {
+      // ромб: 1 попереду, 9 у центрі
+      const rows = [[1], [2, 3], [4, 9, 5], [6, 7], [8]];
+      rows.forEach((r, col) => r.forEach((id, k) => {
+        balls.push(P.newBall(id, fx + col * dx, H / 2 + (k - (r.length - 1) / 2) * dy));
+      }));
+    }
+    return balls;
+  };
+
+  /* Чи вільна позиція для биткового шару */
+  P.freeSpot = (balls, x, y, ignoreId) => {
+    if (x < R || x > W - R || y < R || y > H - R) return false;
+    for (const b of balls) {
+      if (b.pocketed || b.id === ignoreId) continue;
+      if ((b.x - x) ** 2 + (b.y - y) ** 2 < (2 * R + 1) ** 2) return false;
+    }
+    for (let p = 0; p < 6; p++) {
+      if ((x - POCKETS[p].x) ** 2 + (y - POCKETS[p].y) ** 2 < (POCKETS[p].r + 6) ** 2) return false;
+    }
+    return true;
+  };
+
+  /* Промінь від биткового шару: перше зіткнення з кулею або бортом. Повертає {t, ball|null, wall, nx,ny, gx,gy} */
+  P.cast = (balls, ox, oy, dx, dy, maxT) => {
+    let best = { t: maxT, ball: null };
+    for (const b of balls) {
+      if (b.pocketed || b.id === 0) continue;
+      const fx = b.x - ox, fy = b.y - oy, proj = fx * dx + fy * dy;
+      if (proj <= 0) continue;
+      const d2 = fx * fx + fy * fy - proj * proj, rr = 4 * R * R;
+      if (d2 > rr) continue;
+      const t = proj - Math.sqrt(rr - d2);
+      if (t >= 0 && t < best.t) best = { t, ball: b };
+    }
+    // борти
+    const tx = dx > 1e-9 ? (W - R - ox) / dx : (dx < -1e-9 ? (R - ox) / dx : Infinity);
+    const ty = dy > 1e-9 ? (H - R - oy) / dy : (dy < -1e-9 ? (R - oy) / dy : Infinity);
+    const tw = Math.min(tx, ty);
+    if (tw >= 0 && tw < best.t) best = { t: tw, ball: null, wall: tx < ty ? 'x' : 'y' };
+    best.gx = ox + dx * best.t; best.gy = oy + dy * best.t;
+    return best;
+  };
+
+  P.simulate = (balls, shot, ev, maxSeconds) => {
+    let t = 0; const lim = maxSeconds || 25;
+    while (P.moving(balls) && t < lim) { P.step(balls, shot, ev); t += DT; }
+    // згасити залишки
+    balls.forEach((b) => { if (!b.pocketed && Math.hypot(b.vx, b.vy) <= STOP_V) { b.vx = b.vy = 0; } });
+    return t;
+  };
+
+  P.clone = (balls) => balls.map((b) => Object.assign({}, b, { pocketAnim: null }));
+})();
+
+</script>
+<script>
+/* Правила: «Вісімка» (8-ball) та «Дев'ятка» (9-ball) */
+(function () {
+  const B = (window.B = window.B || {});
+  const P = B.Physics;
+  const { W, H, R } = P;
+
+  const FOOT = { x: W * 0.72 + 2 * (R * 2 * 0.866 + 0.6), y: H / 2 };
+  const HEAD = { x: W * 0.25, y: H / 2 };
+
+  const groupOf = (id) => (id === 0 ? 'cue' : id === 8 ? 'eight' : id < 8 ? 'solid' : 'stripe');
+
+  const Rules = (B.Rules = { groupOf, FOOT, HEAD });
+
+  Rules.newState = (mode, firstPlayer) => ({
+    mode, turn: firstPlayer || 0,
+    groups: [null, null],
+    breaking: true,
+    hand: 'head',          // null | 'head' | 'any' — де можна поставити биток
+    winner: null, msg: '', foul: false,
+    out: [],               // забиті кулі (для табло)
+    shots: 0
+  });
+
+  const alive = (balls, pred) => balls.filter((b) => !b.pocketed && b.id !== 0 && (!pred || pred(b.id)));
+
+  function spotFree(balls, spot, ignore) {
+    let x = spot.x, tries = 0;
+    while (!P.freeSpot(balls, x, spot.y, ignore) && tries < 60) { x += 2 * R + 2; if (x > W - 2 * R) x = spot.x - (tries + 1) * 2 * R; tries++; }
+    return { x, y: spot.y };
+  }
+  function respot(balls, id) {
+    const b = balls.find((q) => q.id === id); if (!b) return;
+    const s = spotFree(balls, FOOT, id);
+    b.pocketed = false; b.pocketAnim = null; b.x = s.x; b.y = s.y; b.vx = b.vy = 0;
+  }
+  function resetCue(balls) {
+    const c = balls[0];
+    const s = spotFree(balls, HEAD, 0);
+    c.pocketed = false; c.pocketAnim = null; c.x = s.x; c.y = s.y; c.vx = c.vy = 0; c.spinT = c.spinS = 0;
+  }
+
+  /* Які кулі зараз «законні» для першого дотику */
+  Rules.legalTargets = (state, balls, player) => {
+    if (state.mode === '9') {
+      const a = alive(balls); if (!a.length) return [];
+      return [Math.min(...a.map((b) => b.id))];
+    }
+    const g = state.groups[player];
+    if (!g) return alive(balls, (id) => id !== 8).map((b) => b.id);
+    const own = alive(balls, (id) => groupOf(id) === g).map((b) => b.id);
+    return own.length ? own : [8];
+  };
+  Rules.ownLeft = (state, balls, player) => {
+    const g = state.groups[player]; if (!g) return 7;
+    return alive(balls, (id) => groupOf(id) === g).length;
+  };
+
+  /* Оцінка удару. Повертає {foul, msg, keep, winner}. Змінює state та balls (респот). */
+  Rules.evaluate = (state, balls, shot) => {
+    state.shots++;
+    const me = state.turn, opp = 1 - me;
+    const nonCue = shot.pocketed.filter((id) => id !== 0);
+    const res = { foul: false, msg: '', keep: false, winner: null };
+    const reasons = [];
+    if (shot.cuePocketed) reasons.push('биток у лузі');
+    if (shot.first === null) reasons.push('не торкнулись жодної кулі');
+
+    let legalFirst;
+    // «до удару» кулі на столі = ті, що є зараз + забиті цим ударом
+    const before = balls.filter((b) => b.id !== 0 && (!b.pocketed || nonCue.includes(b.id))).map((b) => b.id);
+
+    if (state.mode === '9') {
+      const low = Math.min(...before);
+      legalFirst = (id) => id === low;
+      if (shot.first !== null && !legalFirst(shot.first)) reasons.push('першим має бути шар №' + low);
+    } else {
+      const g = state.groups[me];
+      if (!g) legalFirst = (id) => id !== 8;
+      else {
+        const ownBefore = before.filter((id) => groupOf(id) === g);
+        legalFirst = ownBefore.length ? (id) => groupOf(id) === g : (id) => id === 8;
+      }
+      if (shot.first !== null && !legalFirst(shot.first)) reasons.push('невірний перший шар');
+    }
+
+    // після дотику хоч одна куля має бути забита або торкнутись борту (на розбитті — поблажка)
+    if (!state.breaking && shot.first !== null && nonCue.length === 0 && shot.cushionAfter === 0) {
+      reasons.push('жодна куля не торкнулась борту');
+    }
+
+    const foul = reasons.length > 0;
+    res.foul = foul;
+    if (foul) res.msg = 'Фол: ' + reasons[0] + '.';
+
+    /* ---------- Дев'ятка ---------- */
+    if (state.mode === '9') {
+      state.out.push(...nonCue);
+      if (nonCue.includes(9)) {
+        if (!foul) { res.winner = me; res.msg = 'Дев\'ятку забито!'; }
+        else { respot(balls, 9); state.out = state.out.filter((i) => i !== 9); }
+      }
+      if (!res.winner) res.keep = !foul && nonCue.some((i) => i !== 9);
+    }
+    /* ---------- Вісімка ---------- */
+    else {
+      let eightHandled = false;
+      if (nonCue.includes(8)) {
+        eightHandled = true;
+        if (state.breaking) {
+          respot(balls, 8); nonCue.splice(nonCue.indexOf(8), 1);
+        } else {
+          const g = state.groups[me];
+          const ownBefore = g ? before.filter((id) => groupOf(id) === g).length : 7;
+          if (g && ownBefore === 0 && !foul) { res.winner = me; res.msg = 'Чорну вісімку забито!'; }
+          else {
+            res.winner = opp;
+            res.msg = foul ? ('Вісімка забита з фолом (' + reasons[0] + ').') : 'Вісімку забито передчасно.';
+          }
+        }
+      }
+      if (!res.winner) {
+        // розподіл груп
+        if (!state.groups[me] && !foul && !state.breaking) {
+          const first = nonCue.find((id) => id !== 8);
+          if (first) {
+            const gm = groupOf(first);
+            state.groups[me] = gm; state.groups[opp] = gm === 'solid' ? 'stripe' : 'solid';
+            res.msg = (me === 0 ? 'Ви граєте ' : 'Суперник грає ') + (gm === 'solid' ? 'суцільними (1–7)' : 'смугастими (9–15)') + '.';
+          }
+        }
+        state.out.push(...nonCue);
+        const g = state.groups[me];
+        if (!foul) {
+          if (!g) res.keep = nonCue.length > 0;
+          else res.keep = nonCue.some((id) => groupOf(id) === g);
+        }
+        void eightHandled;
+      } else state.out.push(...nonCue.filter((i) => i !== 8));
+    }
+
+    state.breaking = false;
+    if (res.winner !== null) { state.winner = res.winner; state.hand = null; state.msg = res.msg; state.foul = foul; return res; }
+
+    if (shot.cuePocketed) resetCue(balls);
+    if (foul) { state.hand = 'any'; state.turn = opp; }
+    else if (res.keep) { state.hand = null; }
+    else { state.turn = opp; state.hand = null; }
+    state.foul = foul;
+    state.msg = res.msg;
+    return res;
+  };
+
+  /* Знімок стану для мережі */
+  Rules.snapshot = (state, balls) => ({
+    s: JSON.parse(JSON.stringify(state)),
+    b: balls.map((b) => [b.id, +b.x.toFixed(2), +b.y.toFixed(2), b.pocketed ? 1 : 0])
+  });
+  Rules.restore = (snap, state, balls) => {
+    Object.keys(state).forEach((k) => delete state[k]);
+    Object.assign(state, JSON.parse(JSON.stringify(snap.s)));
+    snap.b.forEach(([id, x, y, p]) => {
+      const b = balls.find((q) => q.id === id); if (!b) return;
+      b.x = x; b.y = y; b.pocketed = !!p; b.vx = b.vy = 0; b.spinT = b.spinS = 0; if (!p) b.pocketAnim = null;
+    });
+  };
+})();
+
+</script>
+<script>
+/* Суперник-бот: вибір удару, сила, похибка залежно від рейтингу */
+(function () {
+  const B = (window.B = window.B || {});
+  const P = B.Physics, Rl = B.Rules;
+  const { W, H, R, POCKETS } = P;
+
+  const segDist = (px, py, ax, ay, bx, by) => {
+    const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+    let t = l2 ? ((px - ax) * dx + (py - ay) * dy) / l2 : 0; t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  };
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+
+  function pocketPoint(p) { // трохи всередину столу від центру лузі
+    const ix = p.x < W / 2 ? 14 : -14, iy = p.y < H / 2 ? 14 : -14;
+    if (p.x === W / 2) return { x: p.x, y: p.y + (p.y < H / 2 ? 10 : -10) };
+    return { x: p.x + ix, y: p.y + iy };
+  }
+
+  /* Усі кандидати ударів з позиції (cx,cy) */
+  function candidates(balls, cx, cy, targets) {
+    const out = [];
+    for (const tid of targets) {
+      const t = balls.find((b) => b.id === tid); if (!t || t.pocketed) continue;
+      for (let pi = 0; pi < 6; pi++) {
+        const pp = pocketPoint(POCKETS[pi]);
+        let dx = pp.x - t.x, dy = pp.y - t.y; const d2 = Math.hypot(dx, dy); if (d2 < 1) continue;
+        dx /= d2; dy /= d2;
+        const gx = t.x - dx * 2 * R, gy = t.y - dy * 2 * R;
+        if (gx < R || gx > W - R || gy < R || gy > H - R) continue;
+        const vx = gx - cx, vy = gy - cy, d1 = Math.hypot(vx, vy); if (d1 < 2 * R) continue;
+        const cos = (vx * dx + vy * dy) / d1;        // косинус кута різання
+        if (cos < 0.2) continue;
+        let blocked = false;
+        for (const o of balls) {
+          if (o.pocketed || o.id === 0 || o.id === tid) continue;
+          if (segDist(o.x, o.y, cx, cy, gx, gy) < 2 * R - 1 || segDist(o.x, o.y, t.x, t.y, pp.x, pp.y) < 2 * R - 1) { blocked = true; break; }
+        }
+        if (blocked) continue;
+        const score = cos * cos / (1 + (d1 + d2) / 900);
+        out.push({ tid, pi, angle: Math.atan2(vy, vx), d1, d2, cos, score });
+      }
+    }
+    return out.sort((a, b) => b.score - a.score);
+  }
+
+  const lerp = (a, b, k) => a + (b - a) * k;
+
+  /* Позиція для биткового шару при «кулі в руках» */
+  function placeCue(state, balls, targets) {
+    const zoneMaxX = state.hand === 'head' ? Rl.HEAD.x : W - R;
+    if (state.breaking) return { x: Rl.HEAD.x, y: H / 2 + (Math.random() - 0.5) * 200 };
+    let best = null, bs = -1;
+    for (let x = R + 30; x <= zoneMaxX; x += 70) {
+      for (let y = R + 30; y <= H - R - 30; y += 70) {
+        if (!P.freeSpot(balls, x, y, 0)) continue;
+        const c = candidates(balls, x, y, targets);
+        const s = c.length ? c[0].score + (c[1] ? c[1].score * 0.3 : 0) : 0;
+        if (s > bs) { bs = s; best = { x, y }; }
+      }
+    }
+    return best || { x: Rl.HEAD.x, y: H / 2 };
+  }
+
+  /* Рішення бота. rating 350..8550 */
+  B.AI = {
+    plan(state, balls, player, rating, cueLv) {
+      const skill = Math.min(1, Math.max(0, (rating - 300) / 8300));
+      const maxPow = B.CUES[Math.min(9, cueLv - 1)].maxPower;
+      const targets = Rl.legalTargets(state, balls, player);
+      let place = null;
+      if (state.hand) {
+        place = placeCue(state, balls, targets);
+        balls[0].x = place.x; balls[0].y = place.y;
+      }
+      const cue = balls[0];
+      let angle, power, spin = [0, 0];
+
+      if (state.breaking) {
+        const head = balls.filter((b) => b.id !== 0).sort((a, b) => a.x - b.x)[0];
+        angle = Math.atan2(head.y - cue.y, head.x - cue.x);
+        power = maxPow * lerp(0.82, 0.97, skill);
+        spin = [0, lerp(0.0, 0.15, skill)];
+      } else {
+        const cand = candidates(balls, cue.x, cue.y, targets);
+        if (cand.length) {
+          // слабші боти іноді вибирають не найкращий варіант
+          let pick = 0;
+          if (cand.length > 1 && Math.random() < (1 - skill) * 0.55) pick = Math.min(cand.length - 1, 1 + Math.floor(Math.random() * Math.min(3, cand.length - 1)));
+          const c = cand[pick];
+          angle = c.angle;
+          const need = Math.sqrt(2 * 190 * (c.d1 + c.d2 * 1.25)) * (1.1 + (1 - c.cos) * 0.9) + 380;
+          power = Math.min(maxPow, Math.max(650, need));
+          // легкий накат на дальні удари для кращого положення
+          spin = [0, c.d2 > 500 ? 0.1 * skill : 0];
+        } else {
+          // захисний удар: найближча «законна» куля, середня сила
+          const tg = balls.filter((b) => !b.pocketed && targets.includes(b.id))
+            .sort((a, b) => Math.hypot(a.x - cue.x, a.y - cue.y) - Math.hypot(b.x - cue.x, b.y - cue.y))[0] || balls.find((b) => !b.pocketed && b.id !== 0);
+          angle = Math.atan2(tg.y - cue.y, tg.x - cue.x);
+          power = Math.min(maxPow, 700 + Math.hypot(tg.x - cue.x, tg.y - cue.y) * 0.45);
+        }
+      }
+      // похибка за рейтингом
+      const sdDeg = lerp(3.4, 0.1, Math.pow(skill, 0.8));
+      angle += gauss() * sdDeg * Math.PI / 180;
+      power *= 1 + gauss() * (1 - skill) * 0.07;
+      power = Math.min(maxPow, Math.max(400, power));
+      return { angle, power, spin, place };
+    }
+  };
+})();
+
+</script>
+<script>
+/* Малювання: стіл, кулі, кий (спільна функція для гри та магазину), прицільна лінія */
+(function () {
+  const B = (window.B = window.B || {});
+  const P = B.Physics;
+  const { W, H, R, POCKETS } = P;
+  const RAIL = 78;                  // ширина борту в одиницях столу
+  const COLORS = ['#f2f2ec', '#f5c518', '#1f4fd8', '#d62828', '#6a2c91', '#f77f00', '#1b8a3a', '#7b1e1e', '#141414'];
+  const colorOf = (id) => COLORS[id === 0 ? 0 : ((id - 1) % 8) + 1];
+  B.ballColor = colorOf;
+
+  /* HTML-міні куля для табло */
+  B.ballHTML = (id, size) => {
+    const c = colorOf(id), stripe = id > 8;
+    const bg = stripe ? `linear-gradient(#f4f4ee 0 24%,${c} 24% 76%,#f4f4ee 76%)` : c;
+    return `<span class="mb" style="width:${size}px;height:${size}px;background:${bg};font-size:${size * 0.5}px"><i>${id}</i></span>`;
+  };
+
+  /* ---------- Кий ---------- */
+  // Малює кий горизонтально: кінчик у x=0, комель у x=len; центральна лінія y=0. u — «товщина кия» в px.
+  B.drawCueShape = (ctx, cue, len, u) => {
+    const [bar, shaft, acc, hi] = cue.c, lv = cue.lv;
+    const tipW = u * 0.55, buttW = u * 1.5, split = len * 0.58;
+    const wAt = (x) => tipW + (buttW - tipW) * (x / len);
+    ctx.save();
+    if (lv >= 8) { ctx.shadowColor = acc; ctx.shadowBlur = u * (lv === 10 ? 3.2 : 1.8); }
+    // тіло
+    const body = (x0, x1, fill) => {
+      ctx.beginPath(); ctx.moveTo(x0, -wAt(x0) / 2); ctx.lineTo(x1, -wAt(x1) / 2); ctx.lineTo(x1, wAt(x1) / 2); ctx.lineTo(x0, wAt(x0) / 2); ctx.closePath();
+      ctx.fillStyle = fill; ctx.fill();
+    };
+    const g1 = ctx.createLinearGradient(0, -buttW / 2, 0, buttW / 2);
+    g1.addColorStop(0, shade(shaft, 20)); g1.addColorStop(0.5, shaft); g1.addColorStop(1, shade(shaft, -30));
+    body(u * 3.2, split, g1);
+    const g2 = ctx.createLinearGradient(0, -buttW / 2, 0, buttW / 2);
+    if (lv === 10) { g2.addColorStop(0, '#ff5fd2'); g2.addColorStop(0.33, '#ffd700'); g2.addColorStop(0.66, '#4cc9f0'); g2.addColorStop(1, '#7b2cbf'); }
+    else { g2.addColorStop(0, shade(bar, 25)); g2.addColorStop(0.5, bar); g2.addColorStop(1, shade(bar, -35)); }
+    ctx.shadowBlur = lv >= 8 ? ctx.shadowBlur : 0;
+    body(split, len, g2);
+    ctx.shadowBlur = 0;
+    // ферула і наконечник
+    body(u * 0.9, u * 3.2, '#f3efe6');
+    ctx.fillStyle = '#2c6fb7'; ctx.beginPath(); ctx.rect(0, -tipW / 2, u * 0.9, tipW); ctx.fill();
+    // оздоблення за рівнем
+    ctx.fillStyle = acc; ctx.strokeStyle = acc;
+    const ring = (x, wd) => { ctx.fillRect(x, -wAt(x) / 2, wd, wAt(x)); };
+    if (lv >= 2) ring(split - u * 0.2, u * 0.5);
+    if (lv >= 3) { ring(split + u * 1.1, u * 0.35); ring(len - u * 1.2, u * 0.7); }
+    if (lv >= 4) { // «шпліси» — трикутники на передпліччі
+      ctx.fillStyle = shade(acc, -10);
+      for (let i = -1; i <= 1; i += 2) {
+        ctx.beginPath(); ctx.moveTo(split, 0); ctx.lineTo(split + u * 9, i * wAt(split + u * 9) / 2); ctx.lineTo(split + u * 6, i * wAt(split + u * 6) / 2); ctx.closePath(); ctx.fill();
+      }
+    }
+    if (lv >= 5) { // ромбові вставки
+      ctx.fillStyle = hi;
+      for (let i = 0; i < 4; i++) { const x = split + u * (11 + i * 3.2), w = wAt(x) * 0.2; diamond(ctx, x, 0, u * 0.9, w); }
+    }
+    if (lv === 6) { // карбонове плетіння
+      ctx.save(); ctx.globalAlpha = 0.35; ctx.strokeStyle = '#000'; ctx.lineWidth = u * 0.12;
+      for (let x = u * 4; x < split; x += u * 1.2) { ctx.beginPath(); ctx.moveTo(x, -wAt(x) / 2); ctx.lineTo(x + u * 1.2, wAt(x) / 2); ctx.stroke(); }
+      ctx.restore();
+    }
+    if (lv >= 7) { // золоті кільця + камені
+      ctx.fillStyle = lv === 7 ? '#ffd24a' : hi;
+      for (let i = 0; i < 5; i++) { const x = len - u * (4 + i * 2.4); ctx.beginPath(); ctx.arc(x, 0, wAt(x) * 0.26, 0, 7); ctx.fill(); }
+    }
+    if (lv >= 9) { // блиск
+      ctx.fillStyle = '#fff';
+      for (let i = 0; i < 6; i++) { const x = split + (len - split) * (i + 0.5) / 6; star(ctx, x, (i % 2 ? 1 : -1) * wAt(x) * 0.18, u * 0.55); }
+    }
+    // блік вздовж
+    const gl = ctx.createLinearGradient(0, -buttW / 2, 0, buttW / 2);
+    gl.addColorStop(0, 'rgba(255,255,255,.32)'); gl.addColorStop(0.35, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(0,0,0,.22)');
+    ctx.fillStyle = gl; ctx.beginPath();
+    ctx.moveTo(u * 0.9, -wAt(u * 0.9) / 2); ctx.lineTo(len, -buttW / 2); ctx.lineTo(len, buttW / 2); ctx.lineTo(u * 0.9, wAt(u * 0.9) / 2); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  };
+  function diamond(ctx, x, y, w, h) { ctx.beginPath(); ctx.moveTo(x - w, y); ctx.lineTo(x, y - h); ctx.lineTo(x + w, y); ctx.lineTo(x, y + h); ctx.closePath(); ctx.fill(); }
+  function star(ctx, x, y, r) { ctx.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * 0.3 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); }
+  function shade(hex, amt) {
+    const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    r = Math.max(0, Math.min(255, r + amt)); g = Math.max(0, Math.min(255, g + amt)); b = Math.max(0, Math.min(255, b + amt));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  /* ---------- Рендерер столу ---------- */
+  const Rn = (B.Render = {});
+  let cv, ctx, dpr = 1, cw = 0, ch = 0, V = { rot: false, s: 1, ox: 0, oy: 0 }, sprites = {}, loc = null, tableCache = null;
+
+  Rn.view = () => V;
+  Rn.toScreen = (x, y) => V.rot ? { x: V.ox + y * V.s, y: V.oy + (W - x) * V.s } : { x: V.ox + x * V.s, y: V.oy + y * V.s };
+  Rn.toWorld = (sx, sy) => V.rot ? { x: W - (sy - V.oy) / V.s, y: (sx - V.ox) / V.s } : { x: (sx - V.ox) / V.s, y: (sy - V.oy) / V.s };
+  Rn.screenAngle = (a) => V.rot ? a - Math.PI / 2 : a;        // кут у світі → кут на екрані
+
+  Rn.init = (canvas) => { cv = canvas; ctx = cv.getContext('2d'); };
+  Rn.setLocation = (l) => { loc = l; tableCache = null; };
+
+  Rn.resize = () => {
+    const r = cv.parentElement.getBoundingClientRect();
+    dpr = Math.min(2.5, window.devicePixelRatio || 1);
+    cw = Math.max(50, r.width); ch = Math.max(50, r.height);
+    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+    cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
+    V.rot = ch > cw * 1.05;
+    const M = RAIL + 6;
+    const tw = (V.rot ? H : W) + 2 * M, th = (V.rot ? W : H) + 2 * M;
+    V.s = Math.min(cw / tw, ch / th);
+    V.ox = (cw - (V.rot ? H : W) * V.s) / 2; V.oy = (ch - (V.rot ? W : H) * V.s) / 2;
+    sprites = {}; tableCache = null;
+  };
+
+  function sprite(id) {
+    if (sprites[id]) return sprites[id];
+    const d = Math.ceil(2 * R * V.s * dpr) + 2, c = document.createElement('canvas'); c.width = c.height = d;
+    const x = c.getContext('2d'), r = d / 2 - 1, col = colorOf(id);
+    x.translate(d / 2, d / 2);
+    x.save(); x.beginPath(); x.arc(0, 0, r, 0, 7); x.clip();
+    x.fillStyle = id > 8 ? '#f4f4ee' : col; x.fillRect(-r, -r, d, d);
+    if (id > 8) { x.fillStyle = col; x.fillRect(-r, -r * 0.55, d, r * 1.1); }
+    if (id > 0) {
+      x.fillStyle = '#f7f7f2'; x.beginPath(); x.arc(0, 0, r * 0.46, 0, 7); x.fill();
+      x.fillStyle = '#111'; x.font = `bold ${Math.round(r * 0.62)}px Arial`; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText(String(id), 0, r * 0.04);
+    } else { x.fillStyle = '#d33'; x.beginPath(); x.arc(0, -r * 0.0, r * 0.1, 0, 7); x.fill(); }
+    const g = x.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.05, 0, 0, r * 1.05);
+    g.addColorStop(0, 'rgba(255,255,255,.75)'); g.addColorStop(0.25, 'rgba(255,255,255,.08)'); g.addColorStop(0.7, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.45)');
+    x.fillStyle = g; x.fillRect(-r, -r, d, d);
+    x.restore();
+    return (sprites[id] = c);
+  }
+
+  function buildTable() {
+    const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height;
+    const x = c.getContext('2d'); x.scale(dpr, dpr);
+    const felt = (loc && loc.felt) || '#0f6b47', rail = (loc && loc.rail) || '#5b3a1e';
+    const bg = (loc && loc.bg) || ['#1a1a1a', '#333'];
+    const bgr = x.createLinearGradient(0, 0, 0, ch); bgr.addColorStop(0, bg[0]); bgr.addColorStop(1, bg[1]);
+    x.fillStyle = bgr; x.fillRect(0, 0, cw, ch);
+    // атмосфера: м'які «вогні»
+    for (let i = 0; i < 7; i++) {
+      const g = x.createRadialGradient(cw * (i / 6), ch * 0.08, 0, cw * (i / 6), ch * 0.08, ch * 0.5);
+      g.addColorStop(0, 'rgba(255,230,170,.10)'); g.addColorStop(1, 'rgba(255,230,170,0)'); x.fillStyle = g; x.fillRect(0, 0, cw, ch);
+    }
+    const A = Rn.toScreen(-RAIL, -RAIL), Bp = Rn.toScreen(W + RAIL, H + RAIL);
+    const rx = Math.min(A.x, Bp.x), ry = Math.min(A.y, Bp.y), rw = Math.abs(Bp.x - A.x), rh = Math.abs(Bp.y - A.y);
+    const rr = RAIL * V.s * 0.45;
+    // тінь і рама
+    x.save(); x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 24; x.shadowOffsetY = 8;
+    rrect(x, rx, ry, rw, rh, rr); const wg = x.createLinearGradient(rx, ry, rx + rw, ry + rh);
+    wg.addColorStop(0, shade(rail, 25)); wg.addColorStop(0.5, rail); wg.addColorStop(1, shade(rail, -30)); x.fillStyle = wg; x.fill(); x.restore();
+    // сукно
+    const F0 = Rn.toScreen(-R * 0.6, -R * 0.6), F1 = Rn.toScreen(W + R * 0.6, H + R * 0.6);
+    const fx = Math.min(F0.x, F1.x), fy = Math.min(F0.y, F1.y), fw = Math.abs(F1.x - F0.x), fh = Math.abs(F1.y - F0.y);
+    const fg = x.createRadialGradient(fx + fw / 2, fy + fh / 2, 10, fx + fw / 2, fy + fh / 2, Math.max(fw, fh) * 0.7);
+    fg.addColorStop(0, shade(felt, 22)); fg.addColorStop(1, shade(felt, -28));
+    x.fillStyle = fg; x.fillRect(fx, fy, fw, fh);
+    // борти (м'які смуги)
+    x.strokeStyle = shade(felt, -45); x.lineWidth = Math.max(2, R * 0.55 * V.s); x.strokeRect(fx, fy, fw, fh);
+    // ромби на бортах
+    x.fillStyle = 'rgba(240,230,200,.8)';
+    for (let i = 1; i < 8; i++) for (const yy of [-RAIL * 0.55, H + RAIL * 0.55]) { if (i === 4) continue; dot(x, Rn.toScreen(W * i / 8, yy)); }
+    for (let i = 1; i < 4; i++) for (const xx of [-RAIL * 0.55, W + RAIL * 0.55]) dot(x, Rn.toScreen(xx, H * i / 4));
+    function dot(c2, p) { c2.beginPath(); c2.arc(p.x, p.y, Math.max(1.5, 4 * V.s), 0, 7); c2.fill(); }
+    // лузи
+    POCKETS.forEach((p, i) => {
+      const s = Rn.toScreen(p.x, p.y), pr = (i < 4 ? 50 : 44) * V.s;
+      x.fillStyle = '#050505'; x.beginPath(); x.arc(s.x, s.y, pr, 0, 7); x.fill();
+      x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = 2; x.stroke();
+    });
+    // відмітки: головна лінія та точка
+    x.strokeStyle = 'rgba(255,255,255,.16)'; x.lineWidth = 1.5;
+    const l1 = Rn.toScreen(W * 0.25, R), l2 = Rn.toScreen(W * 0.25, H - R); x.beginPath(); x.moveTo(l1.x, l1.y); x.lineTo(l2.x, l2.y); x.stroke();
+    const sp = Rn.toScreen(W * 0.72, H / 2); x.fillStyle = 'rgba(255,255,255,.2)'; x.beginPath(); x.arc(sp.x, sp.y, 3 * V.s * 2, 0, 7); x.fill();
+    // емблема міста
+    if (loc) {
+      x.save(); const c0 = Rn.toScreen(W * 0.5, H * 0.5); x.globalAlpha = 0.08; x.font = `${Math.round(260 * V.s)}px serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.translate(c0.x, c0.y); x.fillText(loc.emoji, 0, 0); x.restore();
+    }
+    return c;
+  }
+  function rrect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+
+  /* Основне малювання кадру. g — об'єкт гри */
+  Rn.draw = (g, dt) => {
+    if (!ctx) return;
+    if (!tableCache) tableCache = buildTable();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(tableCache, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const rad = R * V.s;
+
+    // тіні куль
+    ctx.fillStyle = 'rgba(0,0,0,.28)';
+    for (const b of g.balls) {
+      if (b.pocketed && !(b.pocketAnim && b.pocketAnim.t < 0.3)) continue;
+      const s = Rn.toScreen(b.x, b.y); ctx.beginPath(); ctx.arc(s.x + rad * 0.18, s.y + rad * 0.22, rad * 0.98, 0, 7); ctx.fill();
+    }
+
+    // прицілювання (під кулями)
+    if (g.aimVisible && g.aim) drawAim(g);
+
+    // кулі
+    for (const b of g.balls) {
+      if (b.pocketed) {
+        const a = b.pocketAnim; if (!a || a.t >= 0.3) continue;
+        a.t += dt; const k = Math.min(1, a.t / 0.3), pc = POCKETS[a.p];
+        const x = a.x + (pc.x - a.x) * k, y = a.y + (pc.y - a.y) * k, s = Rn.toScreen(x, y), sc = 1 - k * 0.7;
+        const sp = sprite(b.id), d = sp.width / dpr * sc; ctx.globalAlpha = 1 - k * 0.5;
+        ctx.drawImage(sp, s.x - d / 2, s.y - d / 2, d, d); ctx.globalAlpha = 1; continue;
+      }
+      const s = Rn.toScreen(b.x, b.y), sp = sprite(b.id), d = sp.width / dpr;
+      ctx.drawImage(sp, s.x - d / 2, s.y - d / 2, d, d);
+    }
+
+    // підсвічування биткового шару при розміщенні
+    if (g.placing) {
+      const c = g.balls[0], s = Rn.toScreen(c.x, c.y);
+      ctx.strokeStyle = g.placeValid ? 'rgba(80,255,140,.95)' : 'rgba(255,80,80,.95)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(s.x, s.y, rad * 1.5, 0, 7); ctx.stroke();
+      if (g.state.hand === 'head') {
+        ctx.fillStyle = 'rgba(80,255,140,.08)'; const a = Rn.toScreen(0, 0), b2 = Rn.toScreen(P.W * 0.25, H);
+        ctx.fillRect(Math.min(a.x, b2.x), Math.min(a.y, b2.y), Math.abs(b2.x - a.x), Math.abs(b2.y - a.y));
+      }
+    }
+
+    // кий
+    if (g.cueVisible && g.aim && g.cueDef) {
+      const c = g.balls[0], s = Rn.toScreen(c.x, c.y), ang = Rn.screenAngle(g.aim.angle);
+      const gap = rad + 5 + (g.aim.pull || 0) * V.s;
+      ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(ang + Math.PI);
+      ctx.translate(gap + (g.aim.strike || 0) * V.s, 0);
+      const len = Math.min(cw, ch) * 1.1;
+      B.drawCueShape(ctx, g.cueDef, len, Math.max(5, R * 0.34 * V.s));
+      ctx.restore();
+    }
+  };
+
+  function drawAim(g) {
+    const c = g.balls[0], a = g.aim, cueDef = g.cueDef || B.CUES[0];
+    const dx = Math.cos(a.angle), dy = Math.sin(a.angle);
+    const hit = P.cast(g.balls, c.x, c.y, dx, dy, 3000);
+    const len = Math.min(hit.t, cueDef.aimLen);
+    const s0 = Rn.toScreen(c.x, c.y), s1 = Rn.toScreen(c.x + dx * len, c.y + dy * len);
+    const rad = R * V.s;
+    ctx.save();
+    ctx.setLineDash([Math.max(6, rad * 0.7), Math.max(5, rad * 0.5)]); ctx.lineWidth = Math.max(1.6, rad * 0.14);
+    ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.moveTo(s0.x, s0.y); ctx.lineTo(s1.x, s1.y); ctx.stroke();
+    ctx.setLineDash([]);
+    if (hit.t <= cueDef.aimLen) {
+      // «примарний» шар (ghost ball)
+      const gs = Rn.toScreen(hit.gx, hit.gy);
+      ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = Math.max(1.5, rad * 0.12);
+      ctx.beginPath(); ctx.arc(gs.x, gs.y, rad, 0, 7); ctx.stroke();
+      if (hit.ball && cueDef.predict >= 1) {
+        const ox = hit.ball.x - hit.gx, oy = hit.ball.y - hit.gy, ol = Math.hypot(ox, oy) || 1, ux = ox / ol, uy = oy / ol;
+        const L = cueDef.predict >= 2 ? 330 : 220;
+        const p1 = Rn.toScreen(hit.ball.x, hit.ball.y), p2 = Rn.toScreen(hit.ball.x + ux * L, hit.ball.y + uy * L);
+        ctx.strokeStyle = 'rgba(255,230,120,.95)'; ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        if (cueDef.predict >= 2) { // напрям биткового шару після удару (по дотичній)
+          const tx = -uy, ty = ux, sgn = (dx * tx + dy * ty) >= 0 ? 1 : -1;
+          const q2 = Rn.toScreen(hit.gx + tx * sgn * 180, hit.gy + ty * sgn * 180);
+          ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.moveTo(gs.x, gs.y); ctx.lineTo(q2.x, q2.y); ctx.stroke();
+        }
+      } else if (!hit.ball && cueDef.predict >= 3) { // відскок від борту
+        const rx = hit.wall === 'x' ? -dx : dx, ry = hit.wall === 'y' ? -dy : dy;
+        const q2 = Rn.toScreen(hit.gx + rx * 260, hit.gy + ry * 260);
+        ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.moveTo(gs.x, gs.y); ctx.lineTo(q2.x, q2.y); ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  /* Мініатюра кия для магазину */
+  B.renderCuePreview = (canvas, cue) => {
+    const d = Math.min(2, window.devicePixelRatio || 1), w = canvas.clientWidth || 260, h = canvas.clientHeight || 44;
+    canvas.width = w * d; canvas.height = h * d;
+    const x = canvas.getContext('2d'); x.scale(d, d); x.clearRect(0, 0, w, h);
+    x.translate(6, h / 2); B.drawCueShape(x, cue, w - 12, h * 0.17);
+  };
+})();
+
+</script>
+<script>
+/* Ігровий контролер: цикл, хід гравця/бота/друга, керування, табло */
+(function () {
+  const B = (window.B = window.B || {});
+  const P = B.Physics, Rl = B.Rules, Rn = B.Render;
+  const { W, H, R } = P;
+  const $ = (id) => document.getElementById(id);
+  const wrapA = (a) => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+  const gauss = () => { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); };
+
+  const G = (B.Game = {
+    balls: [], state: null, aim: { angle: 0, pull: 0, strike: 0 }, aimVisible: false, cueVisible: false,
+    placing: false, placeValid: true, cueDef: null, phase: 'idle', running: false
+  });
+
+  let cfg = null, me = 0, players = [], shot = null, pendingResult = null, authority = false;
+  let power = 0, spin = [0, 0], lastTime = 0, acc = 0, raf = 0, turnLeft = 0, lastAimSent = 0, tweenFn = null, timers = [];
+  let dragMode = null, lastValidPos = null, lastBall = 0, toastT = 0;
+
+  const later = (fn, ms) => { const id = setTimeout(() => { timers = timers.filter((t) => t !== id); fn(); }, ms); timers.push(id); };
+
+  const ev = {
+    ball: (v) => { const n = performance.now(); if (n - lastBall > 18) { B.audio.ball(v); lastBall = n; } },
+    cushion: (v) => B.audio.cushion(v),
+    pocket: () => { B.audio.pocket(); B.haptic('medium'); }
+  };
+
+  /* ---------------- Запуск / зупинка ---------------- */
+  G.start = (c) => {
+    G.stop();
+    cfg = c; players = c.players; me = c.me;
+    G.balls = P.rack(c.mode, c.seed);
+    G.state = Rl.newState(c.mode, c.first);
+    G.running = true; G.phase = 'idle'; authority = false; pendingResult = null; power = 0; spin = [0, 0];
+    G.cueDef = B.CUES[players[G.state.turn].cueLv - 1];
+    Rn.setLocation(c.loc || null);
+    $('screen-game').classList.toggle('nine', c.mode === '9');
+    setupHUD();
+    requestAnimationFrame(() => { Rn.resize(); lastTime = performance.now(); loop(lastTime); beginTurn(true); });
+  };
+  G.stop = () => {
+    G.running = false; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = []; G.phase = 'idle'; G.aimVisible = G.cueVisible = false;
+  };
+  G.resign = () => { if (G.phase === 'over') return; if (cfg.net) cfg.net.send({ t: 'leave' }); finish(1 - me, 'Ви здалися'); };
+
+  /* ---------------- Цикл ---------------- */
+  function loop(now) {
+    if (!G.running) return;
+    raf = requestAnimationFrame(loop);
+    const dt = Math.min(0.05, (now - lastTime) / 1000); lastTime = now;
+    if (tweenFn) tweenFn(now);
+    if (G.phase === 'sim') {
+      acc += dt;
+      let n = 0;
+      while (acc >= P.DT && n < 24) { P.step(G.balls, shot, ev); acc -= P.DT; n++; if (!P.moving(G.balls)) break; }
+      if (!P.moving(G.balls)) { acc = 0; simDone(); }
+    }
+    if (G.phase === 'aim' && isMyInput()) {
+      turnLeft -= dt; updateTimer();
+      if (turnLeft <= 0) onTimeout();
+    }
+    Rn.draw(G, dt);
+  }
+
+  const isMyInput = () => G.state && G.state.turn === me && !players[me].isBot && !G.state.winner;
+
+  /* ---------------- Початок ходу ---------------- */
+  function beginTurn(first) {
+    const st = G.state; if (st.winner !== null) return;
+    G.phase = 'aim'; G.aimVisible = false; G.cueVisible = true; G.placing = false;
+    G.cueDef = B.CUES[players[st.turn].cueLv - 1];
+    const cue = G.balls[0];
+    if (!P.freeSpot(G.balls.filter((b) => b.id !== 0), cue.x, cue.y, -1)) { /* биток стоїть на кулі — шукаємо вільне місце */ const s = findFree(); cue.x = s.x; cue.y = s.y; }
+    power = 0; G.aim.pull = 0; G.aim.strike = 0; setPowerUI(0);
+    // кут за замовчуванням: на найближчу «законну» кулю
+    const t = Rl.legalTargets(st, G.balls, st.turn).map((id) => G.balls.find((b) => b.id === id)).filter(Boolean)[0] || G.balls.find((b) => b.id && !b.pocketed);
+    if (t && (first || !isMyInput() || G.aim.angle === undefined)) G.aim.angle = Math.atan2(t.y - cue.y, t.x - cue.x);
+    updateHUD();
+    if (isMyInput()) {
+      turnLeft = B.CFG.TURN_SECONDS; G.aimVisible = true; G.placing = !!st.hand; G.placeValid = true; lastValidPos = { x: cue.x, y: cue.y };
+      lockControls(false);
+      if (st.hand) toast(st.hand === 'head' ? 'Можна перемістити биток (за лінією)' : 'Куля в руках — поставте биток куди завгодно');
+    } else {
+      lockControls(true);
+      if (players[st.turn].isBot) later(botTurn, 800);
+    }
+  }
+  function findFree() {
+    for (let r = 0; r < 600; r += 30) for (let a = 0; a < 6.3; a += 0.5) {
+      const x = Rl.HEAD.x + Math.cos(a) * r, y = H / 2 + Math.sin(a) * r;
+      if (P.freeSpot(G.balls.filter((b) => b.id !== 0), x, y, -1)) return { x, y };
+    }
+    return Rl.HEAD;
+  }
+
+  /* ---------------- Бот ---------------- */
+  function botTurn() {
+    if (!G.running || G.phase !== 'aim') return;
+    const st = G.state, p = players[st.turn];
+    const plan = B.AI.plan(st, G.balls, st.turn, p.rating, p.cueLv);
+    const from = G.aim.angle, d = wrapA(plan.angle - from), t0 = performance.now(), dur = 650 + Math.abs(d) * 250;
+    G.aimVisible = false; G.cueVisible = true;
+    tweenFn = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = k * k * (3 - 2 * k);
+      G.aim.angle = from + d * e;
+      if (k >= 1) { tweenFn = null; pullThenShoot(plan); }
+    };
+  }
+  function pullThenShoot(plan) {
+    const t0 = performance.now(), maxPull = 150 * (plan.power / B.CUES[players[G.state.turn].cueLv - 1].maxPower) + 20;
+    tweenFn = (now) => {
+      const k = Math.min(1, (now - t0) / 520); G.aim.pull = maxPull * k;
+      if (k >= 1) { tweenFn = null; launch({ angle: plan.angle, power: plan.power, spin: plan.spin, place: plan.place, ratio: plan.power / G.cueDef.maxPower }, true); }
+    };
+  }
+
+  /* ---------------- Удар ---------------- */
+  function launch(p, auth) {
+    if (G.phase === 'sim') return;
+    authority = auth; shot = P.newShot(); pendingResult = authority ? null : pendingResult;
+    const cue = G.balls[0];
+    if (p.place) { cue.x = p.place.x; cue.y = p.place.y; }
+    G.aimVisible = false; G.placing = false; lockControls(true);
+    G.aim.angle = p.angle;
+    const t0 = performance.now(), from = G.aim.pull || 0;
+    // анімація удару кия
+    tweenFn = (now) => {
+      const k = Math.min(1, (now - t0) / 90);
+      G.aim.strike = -5 * k; G.aim.pull = from * (1 - k);
+      if (k >= 1) {
+        tweenFn = null; G.aim.strike = 0; G.aim.pull = 0;
+        B.audio.cue(p.ratio !== undefined ? p.ratio : Math.min(1, p.power / 5300)); B.haptic('light');
+        G.state.hand = null;
+        P.strike(cue, p.angle, p.power, p.spin[0], p.spin[1]);
+        G.phase = 'sim'; acc = 0; G.cueVisible = true;
+        later(() => { if (G.phase === 'sim') G.cueVisible = false; }, 140);
+      }
+    };
+    if (authority && cfg.net && !players[G.state.turn].isBot) {
+      cfg.net.send({ t: 'shot', angle: p.angle, power: p.power, spin: p.spin, place: p.place || null, ratio: p.ratio });
+    }
+    updateHUD();
+  }
+
+  function simDone() {
+    G.phase = 'post'; G.cueVisible = false;
+    if (authority) {
+      const res = Rl.evaluate(G.state, G.balls, shot);
+      afterResult(res);
+      if (cfg.net) cfg.net.send({ t: 'result', snap: Rl.snapshot(G.state, G.balls), foul: res.foul });
+    } else if (pendingResult) {
+      applyRemote(pendingResult); pendingResult = null;
+    } else G.phase = 'waitResult';
+  }
+  function applyRemote(m) {
+    Rl.restore(m.snap, G.state, G.balls);
+    afterResult({ foul: m.foul, winner: G.state.winner });
+  }
+  function afterResult(res) {
+    const st = G.state;
+    if (res.foul) { B.audio.foul(); }
+    if (st.msg) toast(st.msg, res.foul);
+    updateHUD();
+    if (st.winner !== null) { later(() => finish(st.winner, st.msg), 1100); return; }
+    later(() => { if (G.running) beginTurn(false); }, st.msg ? 1000 : 450);
+  }
+  function onTimeout() {
+    turnLeft = 99; G.state.foul = true; G.state.hand = 'any'; G.state.turn = 1 - me; G.state.msg = 'Час вийшов — хід переходить';
+    toast(G.state.msg, true); B.audio.foul();
+    if (cfg.net) cfg.net.send({ t: 'timeout', snap: Rl.snapshot(G.state, G.balls) });
+    G.aimVisible = false; lockControls(true);
+    later(() => beginTurn(false), 800);
+  }
+
+  function finish(winner, why) {
+    if (G.phase === 'over') return;
+    G.phase = 'over'; G.aimVisible = G.cueVisible = false; lockControls(true);
+    cfg.onEnd && cfg.onEnd({ win: winner === me, winner, why, mode: cfg.mode });
+  }
+
+  /* ---------------- Мережа ---------------- */
+  G.onNet = (m) => {
+    if (!G.running) return;
+    if (m.t === 'aim') {
+      if (G.phase === 'aim' && G.state.turn !== me) {
+        G.aim.angle = m.a; G.aim.pull = m.pull || 0; G.cueVisible = true;
+        if (m.x) { G.balls[0].x = m.x; G.balls[0].y = m.y; }
+      }
+    } else if (m.t === 'shot') {
+      if (G.state.turn === me) return;       // чужий удар у мій хід — ігноруємо
+      tweenFn = null; G.aim.pull = m.pull || 0;
+      launch({ angle: m.angle, power: m.power, spin: m.spin, place: m.place, ratio: m.ratio }, false);
+    } else if (m.t === 'result') {
+      if (G.phase === 'waitResult') applyRemote(m); else pendingResult = m;
+    } else if (m.t === 'timeout') {
+      Rl.restore(m.snap, G.state, G.balls); toast(G.state.msg, true); B.audio.foul(); tweenFn = null; later(() => beginTurn(false), 800);
+    } else if (m.t === 'leave') finish(me, 'Суперник покинув гру');
+  };
+  G.onNetClosed = () => { if (G.running && G.phase !== 'over' && G.state.winner === null) finish(me, "Зв'язок із суперником втрачено"); };
+
+  /* ---------------- Керування ---------------- */
+  const stage = () => $('stage');
+  function pointerWorld(e) { const r = $('cv').getBoundingClientRect(); return Rn.toWorld(e.clientX - r.left, e.clientY - r.top); }
+
+  function lockControls(lock) { $('powerWrap').classList.toggle('locked', lock); $('fine').classList.toggle('locked', lock); $('spinWrap').classList.toggle('locked', lock); }
+
+  function sendAim() {
+    if (!cfg || !cfg.net || !isMyInput()) return;
+    const n = performance.now(); if (n - lastAimSent < 70) return; lastAimSent = n;
+    cfg.net.send({ t: 'aim', a: +G.aim.angle.toFixed(4), pull: +(G.aim.pull || 0).toFixed(1), x: +G.balls[0].x.toFixed(1), y: +G.balls[0].y.toFixed(1) });
+  }
+
+  function onDown(e) {
+    B.audio.unlock();
+    if (G.phase !== 'aim' || !isMyInput()) return;
+    const w = pointerWorld(e), cue = G.balls[0];
+    if (G.state.hand && Math.hypot(w.x - cue.x, w.y - cue.y) < R * 3) dragMode = 'place'; else dragMode = 'aim';
+    $('cv').setPointerCapture && $('cv').setPointerCapture(e.pointerId);
+    onMove(e);
+  }
+  function onMove(e) {
+    if (!dragMode || G.phase !== 'aim') return;
+    const w = pointerWorld(e), cue = G.balls[0];
+    if (dragMode === 'place') {
+      const maxX = G.state.hand === 'head' ? Rl.HEAD.x : W - R;
+      const x = Math.max(R, Math.min(maxX, w.x)), y = Math.max(R, Math.min(H - R, w.y));
+      cue.x = x; cue.y = y;
+      G.placeValid = P.freeSpot(G.balls, x, y, 0); if (G.placeValid) lastValidPos = { x, y };
+    } else {
+      const dx = w.x - cue.x, dy = w.y - cue.y;
+      if (Math.hypot(dx, dy) > 8) G.aim.angle = Math.atan2(dy, dx);
+    }
+    sendAim();
+  }
+  function onUp() {
+    if (dragMode === 'place' && !G.placeValid && lastValidPos) { G.balls[0].x = lastValidPos.x; G.balls[0].y = lastValidPos.y; G.placeValid = true; }
+    dragMode = null;
+  }
+
+  /* Шкала сили */
+  function setPowerUI(v) { $('powerFill').style.height = (v * 100) + '%'; $('powerKnob').style.top = (v * 100) + '%'; $('powerVal').textContent = Math.round(v * 100); }
+  function powerFromEvent(e) { const r = $('powerBar').getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)); }
+  let powerDrag = false;
+  function pDown(e) {
+    B.audio.unlock();
+    if (G.phase !== 'aim' || !isMyInput()) return;
+    powerDrag = true; $('powerBar').setPointerCapture && $('powerBar').setPointerCapture(e.pointerId); pMove(e);
+  }
+  function pMove(e) {
+    if (!powerDrag) return;
+    power = powerFromEvent(e); setPowerUI(power); G.aim.pull = power * 170; sendAim();
+  }
+  function pUp() {
+    if (!powerDrag) return; powerDrag = false;
+    if (G.phase !== 'aim') return;
+    if (power < 0.04) { power = 0; setPowerUI(0); G.aim.pull = 0; return; }
+    if (G.state.hand && !G.placeValid) { toast('Биток не можна ставити сюди', true); G.aim.pull = 0; setPowerUI(0); return; }
+    fire();
+  }
+  function fire() {
+    const cue = G.cueDef, cb = G.balls[0];
+    const ratio = 0.06 + 0.94 * power;
+    let ang = G.aim.angle + gauss() * (cue.err * (0.35 + 0.65 * power)) * Math.PI / 180 * 0.5;
+    const place = (G.state.hand || G.state.breaking) ? { x: cb.x, y: cb.y } : null;
+    const msg = { angle: ang, power: cue.maxPower * ratio, spin: spin.slice(), place, ratio };
+    launch(msg, true);
+    power = 0; setTimeout(() => setPowerUI(0), 150);
+  }
+
+  /* Підкрутка */
+  function spinFromEvent(e) {
+    const c = $('spin'), r = c.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, rad = r.width / 2 * 0.78;
+    let x = (e.clientX - cx) / rad, y = (e.clientY - cy) / rad;
+    const lim = (G.cueDef ? G.cueDef.spin : 0.2), l = Math.hypot(x, y);
+    if (l > lim) { x = x / l * lim; y = y / l * lim; }
+    spin = [x, -y];       // y вгору = накат
+    drawSpin();
+  }
+  function drawSpin() {
+    const c = $('spin'), d = Math.min(2, window.devicePixelRatio || 1), s = c.clientWidth || 70;
+    if (c.width !== s * d) { c.width = c.height = s * d; }
+    const x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, s, s);
+    const r = s / 2 - 3, lim = G.cueDef ? G.cueDef.spin : 0.2;
+    const g = x.createRadialGradient(s * 0.4, s * 0.35, 2, s / 2, s / 2, r); g.addColorStop(0, '#fff'); g.addColorStop(1, '#c9c9c0');
+    x.fillStyle = g; x.beginPath(); x.arc(s / 2, s / 2, r, 0, 7); x.fill();
+    x.strokeStyle = 'rgba(0,0,0,.25)'; x.lineWidth = 1; x.beginPath(); x.moveTo(s / 2, 3); x.lineTo(s / 2, s - 3); x.moveTo(3, s / 2); x.lineTo(s - 3, s / 2); x.stroke();
+    x.strokeStyle = 'rgba(40,120,255,.9)'; x.setLineDash([3, 3]); x.beginPath(); x.arc(s / 2, s / 2, r * lim, 0, 7); x.stroke(); x.setLineDash([]);
+    x.fillStyle = '#e02020'; x.beginPath(); x.arc(s / 2 + spin[0] * r, s / 2 - spin[1] * r, Math.max(4, s * 0.07), 0, 7); x.fill();
+  }
+  let spinDrag = false;
+
+  /* Тонке прицілювання */
+  let fineTimer = 0;
+  function fineStart(dir) {
+    if (G.phase !== 'aim' || !isMyInput()) return;
+    const stepF = () => { G.aim.angle += dir * 0.0016; sendAim(); }; stepF();
+    clearInterval(fineTimer); fineTimer = setInterval(stepF, 16);
+  }
+  const fineStop = () => clearInterval(fineTimer);
+
+  /* ---------------- HUD ---------------- */
+  function setupHUD() {
+    [0, 1].forEach((i) => {
+      const p = players[i];
+      $('p' + i + 'av').innerHTML = B.avatarHTML(p.name, p.photo, 38);
+      $('p' + i + 'name').textContent = p.name + (i === me ? ' (ви)' : '');
+      $('p' + i + 'sub').textContent = p.rating ? 'Рейтинг ' + p.rating : (p.isMe ? 'Telegram' : '');
+    });
+    $('modeTag').textContent = cfg.mode === '8' ? '8 Ball' : '9 Ball';
+    $('stakeTag').innerHTML = cfg.stake ? '🪙 ' + B.fmt(cfg.stake) : '';
+    spin = [0, 0]; drawSpin();
+  }
+  function updateHUD() {
+    const st = G.state; if (!st) return;
+    [0, 1].forEach((i) => $('pl' + i).classList.toggle('active', st.turn === i && st.winner === null));
+    if (cfg.mode === '8') {
+      [0, 1].forEach((i) => {
+        const g = st.groups[i], el = $('p' + i + 'tray');
+        if (!g) { el.innerHTML = '<em>' + (st.breaking ? 'розбиття' : 'відкритий стіл') + '</em>'; return; }
+        const ids = g === 'solid' ? [1, 2, 3, 4, 5, 6, 7] : [9, 10, 11, 12, 13, 14, 15];
+        if (G.balls.find((b) => b.id === 8 && !b.pocketed) && ids.every((id) => G.balls.find((b) => b.id === id).pocketed)) ids.length = 0, ids.push(8);
+        el.innerHTML = (g === 'solid' ? '<em>суцільні</em>' : '<em>смугасті</em>') + ids.map((id) => {
+          const pk = G.balls.find((b) => b.id === id).pocketed; return '<span class="' + (pk ? 'out' : '') + '">' + B.ballHTML(id, 15) + '</span>';
+        }).join('');
+      });
+    } else {
+      const lowest = Math.min(...G.balls.filter((b) => b.id && !b.pocketed).map((b) => b.id));
+      $('nineRow').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((id) => {
+        const pk = G.balls.find((b) => b.id === id).pocketed;
+        return '<span class="' + (pk ? 'out' : '') + (id === lowest ? ' next' : '') + '">' + B.ballHTML(id, 20) + '</span>';
+      }).join('');
+      [0, 1].forEach((i) => ($('p' + i + 'tray').innerHTML = ''));
+    }
+    updateTimer();
+  }
+  function updateTimer() {
+    const on = isMyInput() && G.phase === 'aim';
+    $('tbar').style.width = on ? Math.max(0, turnLeft / B.CFG.TURN_SECONDS * 100) + '%' : '0%';
+    $('turnTxt').textContent = G.state.winner !== null ? '' : (G.state.turn === me ? 'Ваш хід' : 'Хід: ' + players[G.state.turn].name);
+  }
+  function toast(t, bad) {
+    const el = $('toast'); el.textContent = t; el.classList.toggle('bad', !!bad); el.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+  G.toast = toast;
+
+  /* ---------------- Прив'язка подій ---------------- */
+  G.bind = () => {
+    const cv = $('cv');
+    cv.addEventListener('pointerdown', onDown); cv.addEventListener('pointermove', onMove);
+    cv.addEventListener('pointerup', onUp); cv.addEventListener('pointercancel', onUp);
+    const pb = $('powerBar');
+    pb.addEventListener('pointerdown', pDown); pb.addEventListener('pointermove', pMove);
+    pb.addEventListener('pointerup', pUp); pb.addEventListener('pointercancel', pUp);
+    const sp = $('spin');
+    sp.addEventListener('pointerdown', (e) => { if (G.phase !== 'aim' || !isMyInput()) return; spinDrag = true; sp.setPointerCapture(e.pointerId); spinFromEvent(e); });
+    sp.addEventListener('pointermove', (e) => { if (spinDrag) spinFromEvent(e); });
+    sp.addEventListener('pointerup', () => (spinDrag = false));
+    sp.addEventListener('dblclick', () => { spin = [0, 0]; drawSpin(); });
+    ['fineL', 'fineR'].forEach((id, i) => {
+      const b = $(id), d = i ? 1 : -1;
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); fineStart(d); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((n) => b.addEventListener(n, fineStop));
+    });
+    window.addEventListener('resize', () => { if (G.running) Rn.resize(); });
+    Rn.init(cv);
+  };
+})();
+
+</script>
+<script>
+/* Гра з другом: P2P через PeerJS (публічний сигнальний сервер, бекенд не потрібен) */
+(function () {
+  const B = (window.B = window.B || {});
+  let peer = null, conn = null, loading = null, lastRx = 0, pinger = 0, handlers = {};
+
+  function loadLib() {
+    if (window.Peer) return Promise.resolve();
+    if (loading) return loading;
+    loading = new Promise((res, rej) => {
+      const s = document.createElement('script'); s.src = B.CFG.PEER_CDN; s.onload = res;
+      s.onerror = () => rej(new Error('Не вдалося завантажити мережевий модуль. Перевірте інтернет.')); document.head.appendChild(s);
+    });
+    return loading;
+  }
+  const rand = (n) => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < n; i++) s += a[Math.floor(Math.random() * a.length)]; return s; };
+
+  function wire(c) {
+    conn = c; lastRx = Date.now();
+    c.on('open', () => { handlers.onOpen && handlers.onOpen(); startPing(); });
+    c.on('data', (m) => { lastRx = Date.now(); if (m && m.t === 'ping') return; handlers.onData && handlers.onData(m); });
+    c.on('close', () => { stopPing(); handlers.onClose && handlers.onClose(); });
+    c.on('error', () => { handlers.onClose && handlers.onClose(); });
+    if (c.open) { handlers.onOpen && handlers.onOpen(); startPing(); }
+  }
+  function startPing() {
+    stopPing();
+    pinger = setInterval(() => {
+      if (!conn || !conn.open) return;
+      try { conn.send({ t: 'ping' }); } catch (e) {}
+      if (Date.now() - lastRx > 15000) { stopPing(); handlers.onClose && handlers.onClose(); }
+    }, 3000);
+  }
+  const stopPing = () => clearInterval(pinger);
+
+  B.Net = {
+    makeParam: (mode) => 'r' + mode + rand(6),
+    parseParam: (s) => { const m = /^r([89])([a-z0-9]{6})$/i.exec(s || ''); return m ? { mode: m[1] === '8' ? '8' : '9', code: m[2].toLowerCase() } : null; },
+    linkFor(param) {
+      const bot = B.CFG.BOT_USERNAME, app = B.CFG.APP_NAME;
+      if (bot && bot !== 'YOUR_BOT_USERNAME') return `https://t.me/${bot}/${app}?startapp=${param}`;
+      return location.origin + location.pathname + '?room=' + param;
+    },
+    async host(param, h) {
+      this.close(); handlers = h; const { code } = this.parseParam(param);
+      await loadLib();
+      peer = new Peer(B.CFG.PEER_PREFIX + code);
+      peer.on('open', () => h.onReady && h.onReady());
+      peer.on('connection', (c) => { if (conn && conn.open) { c.close(); return; } wire(c); });
+      peer.on('error', (e) => h.onError && h.onError(e));
+    },
+    async join(param, h) {
+      this.close(); handlers = h; const { code } = this.parseParam(param);
+      await loadLib();
+      peer = new Peer();
+      peer.on('open', () => {
+        const c = peer.connect(B.CFG.PEER_PREFIX + code, { reliable: true });
+        const to = setTimeout(() => { if (!c.open) h.onError && h.onError(new Error('timeout')); }, 14000);
+        c.on('open', () => clearTimeout(to));
+        wire(c);
+      });
+      peer.on('error', (e) => h.onError && h.onError(e));
+    },
+    send(m) { try { if (conn && conn.open) conn.send(m); } catch (e) {} },
+    setHandlers(h) { handlers = h; },
+    close() {
+      stopPing(); handlers = {};
+      try { conn && conn.close(); } catch (e) {} try { peer && peer.destroy(); } catch (e) {}
+      conn = peer = null;
+    }
+  };
+})();
+
+</script>
+<script>
+/* Інтерфейс: навігація, меню, локації, магазин, профіль, правила */
+(function () {
+  const B = (window.B = window.B || {});
+  const $ = (id) => document.getElementById(id);
+  const S = () => B.store.get();
+  const esc = B.esc;
+  const tg = B.tg;
+
+  const UI = (B.ui = {});
+  const stack = ['screen-menu'];
+  let current = 'screen-menu';
+
+  /* ---------------- Навігація ---------------- */
+  UI.show = (id, push) => {
+    document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
+    if (push !== false && id !== current) stack.push(id);
+    current = id;
+    const inGame = id === 'screen-game';
+    $('topbar').classList.toggle('hidden', inGame);
+    document.body.classList.toggle('ingame', inGame);
+    if (tg && tg.BackButton) { if (id === 'screen-menu' || inGame) tg.BackButton.hide(); else tg.BackButton.show(); }
+    if (id === 'screen-locs') renderLocs();
+    if (id === 'screen-shop') renderShop();
+    if (id === 'screen-profile') renderProfile();
+    if (id === 'screen-menu') renderMenu();
+  };
+  UI.back = () => {
+    if (current === 'screen-friend' && B.match) B.match.cancelFriend();
+    stack.pop(); const to = stack[stack.length - 1] || 'screen-menu'; UI.show(to, false);
+    if (!stack.length) stack.push('screen-menu');
+  };
+  UI.home = () => { stack.length = 0; stack.push('screen-menu'); UI.show('screen-menu', false); };
+
+  /* ---------------- Модальні ---------------- */
+  UI.modal = (html, onClose) => {
+    $('modalCard').innerHTML = html; $('modal').classList.remove('hidden');
+    $('modal')._onClose = onClose || null;
+  };
+  UI.closeModal = () => { const m = $('modal'); m.classList.add('hidden'); const f = m._onClose; m._onClose = null; f && f(); };
+
+  /* ---------------- Верхня панель ---------------- */
+  UI.refreshChips = () => { $('chipsVal').textContent = B.fmt(S().chips); };
+  function refreshToggles() {
+    const st = S();
+    [['btnMusic', 'gmMusic']].forEach(([a, b]) => [a, b].forEach((id) => { $(id).textContent = st.music ? '🎵' : '🔇'; $(id).classList.toggle('off', !st.music); }));
+    [['btnSfx', 'gmSfx']].forEach(([a, b]) => [a, b].forEach((id) => { $(id).textContent = st.sfx ? '🔊' : '🔈'; $(id).classList.toggle('off', !st.sfx); }));
+  }
+  function toggleMusic() { S().music = !S().music; B.store.save(); B.audio.unlock(); B.audio.applyMusic(); refreshToggles(); }
+  function toggleSfx() { S().sfx = !S().sfx; B.store.save(); B.audio.unlock(); refreshToggles(); B.audio.click(); }
+
+  /* ---------------- Меню ---------------- */
+  function setMode(m) {
+    S().mode = m; B.store.save();
+    document.querySelectorAll('#modeSeg button, #modeSeg2 button').forEach((b) => b.classList.toggle('on', b.dataset.mode === m));
+  }
+  function renderMenu() {
+    setMode(S().mode);
+    let extra = $('bonusBtn');
+    if (B.store.bonusReady()) {
+      if (!extra) {
+        extra = document.createElement('button'); extra.id = 'bonusBtn'; extra.className = 'big gold';
+        extra.textContent = '🎁 Безкоштовний бонус +' + B.CFG.BONUS_AMOUNT + ' 🪙';
+        extra.onclick = () => { if (B.store.claimBonus()) { B.audio.buy(); UI.refreshChips(); extra.remove(); } };
+        document.querySelector('#screen-menu .menu').prepend(extra);
+      }
+    } else if (extra) extra.remove();
+  }
+
+  /* ---------------- Локації ---------------- */
+  function renderLocs() {
+    const wins = S().wins, un = B.store.unlockedIndex();
+    const next = B.LOC[un];
+    $('locProgress').innerHTML = next
+      ? `Перемог: <b>${wins}</b> · наступна локація «${next.name}» — <b>${wins} / ${next.needWins}</b> перемог`
+      : `Перемог: <b>${wins}</b> · усі локації відкрито 🎉`;
+    $('locList').innerHTML = B.LOC.map((l, i) => {
+      const open = B.store.isUnlocked(l);
+      const pct = Math.min(100, Math.round(wins / Math.max(1, l.needWins) * 100));
+      const rng = l.opponents[0].rating + '–' + l.opponents[3].rating;
+      return `<button class="loc ${open ? '' : 'locked'}" data-i="${i}" style="--a:${l.bg[0]};--b:${l.bg[1]};--felt:${l.felt}">
+        <span class="em">${l.emoji}</span>
+        <span class="lt"><b>${l.name}</b><small>${l.tag}</small><small class="rt">Рейтинг ${rng}</small></span>
+        ${open ? '<span class="go">›</span>' : `<span class="lock"><i>🔒</i><span class="need">${wins} / ${l.needWins} перемог</span><span class="pb"><span style="width:${pct}%"></span></span></span>`}
+      </button>`;
+    }).join('');
+    $('locList').querySelectorAll('.loc').forEach((b) => (b.onclick = () => {
+      const l = B.LOC[+b.dataset.i];
+      if (!B.store.isUnlocked(l)) { B.haptic('err'); B.audio.foul(); UI.toastIn(b, `Потрібно ${l.needWins} перемог (зараз ${S().wins})`); return; }
+      B.audio.click(); openOpponents(l);
+    }));
+  }
+  UI.toastIn = (el, t) => {
+    let n = el.querySelector('.tip'); if (!n) { n = document.createElement('span'); n.className = 'tip'; el.appendChild(n); }
+    n.textContent = t; n.classList.add('show'); clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove('show'), 1800);
+  };
+  const chipHTML = (n, ua) => `<span class="cp ${ua ? 'ua' : ''}"><i></i>${B.fmt(n)}</span>`;
+
+  function openOpponents(loc) {
+    const mode = S().mode;
+    UI.modal(`<h3>${loc.emoji} ${loc.name} <small>· ${mode === '8' ? 'Вісімка' : 'Дев\'ятка'}</small></h3>
+      <div class="opps">${loc.opponents.map((o, i) => `
+        <div class="opp">
+          ${B.avatarHTML(o.name, '', 46)}
+          <div class="oi"><b>${esc(o.name)}</b><small>Рейтинг ${o.rating}</small>
+            <small>Внесок ${chipHTML(o.stake, o.ua)} → нагорода ${chipHTML(o.reward, o.ua)}</small></div>
+          <button class="btn ${S().chips >= o.stake ? 'primary' : ''}" data-i="${i}" ${S().chips >= o.stake ? '' : 'disabled'}>${S().chips >= o.stake ? 'Грати' : 'Мало 🪙'}</button>
+        </div>`).join('')}</div>
+      <button class="btn wide" id="mClose">Закрити</button>`);
+    $('modalCard').querySelectorAll('.opp .btn').forEach((b) => (b.onclick = () => { UI.closeModal(); B.match.startBot(loc, loc.opponents[+b.dataset.i]); }));
+    $('mClose').onclick = UI.closeModal;
+  }
+
+  /* ---------------- Магазин ---------------- */
+  function bar(v, max) { return `<span class="sb"><span style="width:${Math.round(v / max * 100)}%"></span></span>`; }
+  function renderShop() {
+    const st = S();
+    $('cueList').innerHTML = B.CUES.map((c) => {
+      const owned = st.ownedCues.includes(c.lv), eq = st.cue === c.lv;
+      const btn = eq ? '<button class="btn" disabled>✔ Обрано</button>'
+        : owned ? `<button class="btn primary" data-act="eq" data-lv="${c.lv}">Обрати</button>`
+        : `<button class="btn ${st.chips >= c.price ? 'gold' : ''}" data-act="buy" data-lv="${c.lv}">${chipHTML(c.price)} Купити</button>`;
+      const pr = ['лише лінія', '+ напрям шару', '+ відхилення битка', '+ відскок від борту'][c.predict];
+      return `<div class="cue ${eq ? 'eq' : ''}">
+        <div class="ch"><b>Рівень ${c.lv} · ${c.name}</b>${btn}</div>
+        <canvas class="cp" data-lv="${c.lv}"></canvas>
+        <div class="stats">
+          <div><label>Лінія прицілу</label>${bar(c.aimLen, 1400)}</div>
+          <div><label>Сила удару</label>${bar(c.maxPower, 5300)}</div>
+          <div><label>Підкрутка</label>${bar(c.spin, 1)}</div>
+          <div><label>Точність</label>${bar(1 - c.err / 0.7, 1)}</div>
+        </div><small class="pr">Прогноз: ${pr}</small>
+      </div>`;
+    }).join('');
+    $('cueList').querySelectorAll('canvas.cp').forEach((cv) => B.renderCuePreview(cv, B.CUES[+cv.dataset.lv - 1]));
+    $('cueList').querySelectorAll('button[data-act]').forEach((b) => (b.onclick = () => {
+      const lv = +b.dataset.lv, c = B.CUES[lv - 1];
+      if (b.dataset.act === 'eq') { st.cue = lv; B.store.save(); B.audio.click(); renderShop(); return; }
+      if (!B.store.spend(c.price)) { B.audio.foul(); B.haptic('err'); UI.toastIn(b.parentElement, `Не вистачає ${B.fmt(c.price - st.chips)} 🪙`); return; }
+      st.ownedCues.push(lv); st.cue = lv; B.store.save(); B.audio.buy(); B.haptic('ok'); renderShop();
+    }));
+  }
+
+  /* ---------------- Профіль ---------------- */
+  function renderProfile() {
+    const st = S(), u = B.user, c = B.store.cue();
+    const un = B.store.unlockedIndex(), nxt = B.LOC[un];
+    $('profileBox').innerHTML = `
+      <div class="pcard">
+        ${B.avatarHTML(u.name, u.photo, 84)}
+        <h3>${esc(u.name)}</h3>
+        <div class="handle">${u.username ? '@' + esc(u.username) : (u.inTelegram ? 'username не вказано' : 'Гість (поза Telegram)')}</div>
+        <div class="prow">
+          <button class="btn primary" id="pOpen" ${u.link ? '' : 'disabled'}>Профіль у Telegram</button>
+          <button class="btn" id="pShare" ${u.link ? '' : 'disabled'}>Поділитися</button>
+        </div>
+      </div>
+      <div class="grid4">
+        <div><b>${B.fmt(st.chips)}</b><small>🪙 фішок</small></div>
+        <div><b>${st.wins}</b><small>перемог</small></div>
+        <div><b>${st.losses}</b><small>поразок</small></div>
+        <div><b>${st.games}</b><small>ігор</small></div>
+      </div>
+      <div class="pline"><span>Обраний кий</span><b>Рівень ${c.lv} · ${c.name}</b></div>
+      <canvas class="cp wide" id="pCue"></canvas>
+      <div class="pline"><span>Відкрито локацій</span><b>${un} / ${B.LOC.length}</b></div>
+      <div class="pline"><span>${nxt ? 'До «' + nxt.name + '»' : 'Прогрес'}</span><b>${nxt ? st.wins + ' / ' + nxt.needWins + ' перемог' : 'усе відкрито'}</b></div>
+      <div class="pline"><span>Процент перемог</span><b>${st.games ? Math.round(st.wins / st.games * 100) : 0}%</b></div>`;
+    B.renderCuePreview($('pCue'), c);
+    $('pOpen').onclick = () => u.link && B.openLink(u.link.startsWith('tg://') ? u.link : u.link);
+    $('pShare').onclick = () => {
+      if (!u.link) return;
+      B.openLink('https://t.me/share/url?url=' + encodeURIComponent(u.link) + '&text=' + encodeURIComponent('Мій профіль — грай зі мною в більярд! 🎱'));
+    };
+  }
+
+  /* ---------------- Правила ---------------- */
+  UI.openRules = (tab) => {
+    const t8 = `
+      <h4>Мета</h4><p>Забити всі кулі своєї групи (суцільні 1–7 або смугасті 9–15), а потім чорну <b>№8</b>.</p>
+      <h4>Розбиття</h4><p>Розбиття виконує перший гравець (биток можна поставити за лінією). Забита на розбитті «вісімка» повертається на стіл. Якщо на розбитті нічого не забито — хід переходить без фолу.</p>
+      <h4>Розподіл груп</h4><p>Стіл відкритий, доки хтось не забиває першу кулю (не №8) після розбиття — ця група стає вашою, а суперник отримує протилежну.</p>
+      <h4>Хід</h4><p>Забили свою кулю без фолу — б'єте далі. Не забили або забили чужу — хід переходить.</p>
+      <h4>Фоли</h4><ul><li>Биток забито в лузу.</li><li>Перший дотик — не до кулі своєї групи (до «вісімки» — лише коли вся група забита).</li><li>Жодного дотику до кулі (промах).</li><li>Після дотику жодна куля не забита і не торкнулась борту.</li></ul>
+      <p>Після фолу суперник отримує <b>кулю в руках</b> — ставить биток де завгодно.</p>
+      <h4>Перемога і поразка</h4><p>Ви виграєте, забивши №8 після всієї своєї групи без фолу. Програєте, якщо №8 забито раніше, разом із фолом (наприклад, биток у лузу) або при здачі.</p>`;
+    const t9 = `
+      <h4>Мета</h4><p>Куль 9 (№1–9). Першим торкатись потрібно <b>найменшої кулі на столі</b>. Виграє той, хто забив <b>№9</b> легальним ударом.</p>
+      <h4>Розбиття</h4><p>Першим має бути торкнутий шар №1. Якщо на розбитті забито №9 — перемога.</p>
+      <h4>Хід</h4><p>Забили будь-яку кулю без фолу — б'єте далі. Якщо ні — хід переходить.</p>
+      <h4>Комбінації</h4><p>Дев'ятку можна забити після першого дотику до найменшої кулі: прямо, комбінацією або «вдалим» відскоком — усе це перемога, якщо удар без фолу.</p>
+      <h4>Фоли</h4><ul><li>Биток у лузі.</li><li>Перший дотик не до найменшої кулі.</li><li>Промах або жодна куля не забита/не торкнулась борту після дотику.</li></ul>
+      <p>Після фолу суперник ставить биток де завгодно. Якщо №9 забито з фолом — вона повертається на стіл.</p>`;
+    const reward = `
+      <h4>Економіка</h4>
+      <ul><li>Старт: <b>50 🪙</b> та кий 1-го рівня.</li>
+      <li>Проти ботів: кожен вносить ставку, переможець забирає банк (нагорода = 2 × ставка).</li>
+      <li>Гра з другом: перемога <b>+50 🪙</b>, поразка <b>−50 🪙</b>. Потрібно мати щонайменше 50 🪙.</li>
+      <li>Вихід із гри під час партії зараховується як поразка.</li>
+      <li>Нові локації відкриваються за кількістю перемог (Прага — 10).</li></ul>
+      <h4>Керування</h4>
+      <ul><li><b>Прицілювання:</b> проведіть пальцем по столу; кнопки ⟲ ⟳ — тонке налаштування.</li>
+      <li><b>Сила:</b> потягніть повзунок праворуч вниз і відпустіть.</li>
+      <li><b>Підкрутка:</b> червона точка на білому колі (накат/відтяжка, бокова). Подвійний тап — скинути.</li>
+      <li><b>Куля в руках:</b> перетягніть биток у зручне місце.</li>
+      <li>Кращі киї — довша лінія, сильніший удар, більше підкрутки, точніший удар.</li></ul>`;
+    const tabs = [['8', 'Вісімка', t8], ['9', 'Дев\'ятка', t9], ['e', 'Нагороди та керування', reward]];
+    const cur = tab || S().mode;
+    UI.modal(`<h3>📖 Правила гри</h3>
+      <div class="tabs">${tabs.map((t) => `<button data-t="${t[0]}" class="${t[0] === cur ? 'on' : ''}">${t[1]}</button>`).join('')}</div>
+      <div class="rules" id="rulesBody">${tabs.find((t) => t[0] === cur)[2]}</div>
+      <button class="btn wide" id="mClose">Закрити</button>`);
+    $('modalCard').querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => {
+      $('modalCard').querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
+      $('rulesBody').innerHTML = tabs.find((t) => t[0] === b.dataset.t)[2];
+    }));
+    $('mClose').onclick = UI.closeModal;
+  };
+
+  /* ---------------- Ініціалізація ---------------- */
+  function init() {
+    if (tg) {
+      try {
+        tg.ready(); tg.expand();
+        tg.setHeaderColor && tg.setHeaderColor('#0b1d2a'); tg.setBackgroundColor && tg.setBackgroundColor('#0b1d2a');
+        tg.disableVerticalSwipes && tg.disableVerticalSwipes();
+        tg.BackButton && tg.BackButton.onClick(() => { if (current === 'screen-game') return; UI.back(); });
+      } catch (e) {}
+    }
+    $('tbAvatar').innerHTML = B.avatarHTML(B.user.name, B.user.photo, 30);
+    $('tbName').textContent = B.user.name;
+    $('tbUser').onclick = () => UI.show('screen-profile');
+    $('btnMusic').onclick = $('gmMusic').onclick = toggleMusic;
+    $('btnSfx').onclick = $('gmSfx').onclick = toggleSfx;
+    document.querySelectorAll('#modeSeg button, #modeSeg2 button').forEach((b) => (b.onclick = () => { B.audio.click(); setMode(b.dataset.mode); }));
+    document.querySelectorAll('[data-back]').forEach((b) => (b.onclick = () => { B.audio.click(); UI.back(); }));
+    $('mPlay').onclick = () => { B.audio.click(); UI.show('screen-locs'); };
+    $('mFriend').onclick = () => { B.audio.click(); UI.show('screen-friend'); B.match.openFriend(); };
+    $('mShop').onclick = () => { B.audio.click(); UI.show('screen-shop'); };
+    $('mProfile').onclick = () => { B.audio.click(); UI.show('screen-profile'); };
+    $('mRules').onclick = () => { B.audio.click(); UI.openRules(); };
+    $('modal').addEventListener('pointerdown', (e) => { if (e.target === $('modal')) UI.closeModal(); });
+    $('gmMenu').onclick = () => {
+      UI.modal(`<h3>Пауза</h3><p class="c">Вийти з партії? Це буде зараховано як поразка, ставку буде втрачено.</p>
+        <button class="btn primary wide" id="gmCont">Продовжити</button>
+        <button class="btn wide" id="gmRules">📖 Правила</button>
+        <button class="btn danger wide" id="gmQuit">Здатися</button>`);
+      $('gmCont').onclick = UI.closeModal;
+      $('gmRules').onclick = () => UI.openRules();
+      $('gmQuit').onclick = () => { UI.closeModal(); B.Game.resign(); };
+    };
+    // «розблокування» звуку на першу взаємодію
+    const unlock = () => { B.audio.unlock(); };
+    ['pointerdown', 'touchend', 'click', 'keydown'].forEach((n) => document.addEventListener(n, unlock, { passive: true }));
+    // заборона контекстного меню/виділення в грі
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+    B.Game.bind();
+    refreshToggles(); UI.refreshChips(); renderMenu();
+    $('verLine').textContent = B.user.inTelegram ? '' : 'Відкрито поза Telegram — гостьовий режим';
+    B.match && B.match.boot();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+</script>
+<script>
+/* Матчі: проти бота та з другом (кімнати, ставки, результати) */
+(function () {
+  const B = (window.B = window.B || {});
+  const $ = (id) => document.getElementById(id);
+  const S = () => B.store.get();
+  const esc = B.esc;
+  const M = (B.match = {});
+  let last = null;          // параметри останнього матчу (для реваншу)
+  let friend = null;        // стан кімнати друга
+
+  const me = () => ({ name: B.user.name, photo: B.user.photo, isMe: true, cueLv: S().cue, rating: 0 });
+
+  /* ---------------- Бот ---------------- */
+  M.startBot = (loc, opp, modeOverride) => {
+    const mode = modeOverride || S().mode;
+    if (!B.store.spend(opp.stake)) { B.ui.modal('<h3>Недостатньо фішок</h3><p class="c">Потрібно ' + opp.stake + ' 🪙 для цього столу.</p><button class="btn wide" id="mClose">Ок</button>'); $('mClose').onclick = B.ui.closeModal; return; }
+    last = { kind: 'bot', loc, opp, mode };
+    const first = Math.random() < 0.5 ? 0 : 1;
+    B.ui.show('screen-game');
+    B.Game.start({
+      mode, loc, seed: (Math.random() * 1e9) | 0, first, me: 0, stake: opp.stake,
+      players: [me(), { name: opp.name, photo: '', isBot: true, rating: opp.rating, cueLv: opp.cueLevel }],
+      onEnd: (r) => {
+        B.store.recordResult(r.win);
+        if (r.win) B.store.addChips(opp.reward);
+        result(r, r.win ? opp.reward : 0, -opp.stake, opp.stake);
+      }
+    });
+  };
+
+  /* ---------------- Результат ---------------- */
+  function result(r, got, lost, stake) {
+    const win = r.win;
+    win ? B.audio.win() : B.audio.lose(); B.haptic(win ? 'ok' : 'err');
+    const net = win ? (got - stake) : -stake;
+    const canAgain = last && last.kind === 'bot' && S().chips >= last.opp.stake;
+    const nextLoc = B.LOC.find((l) => l.needWins === S().wins && l.needWins > 0);
+    B.ui.modal(`<div class="res ${win ? 'win' : 'lose'}">
+      <div class="big">${win ? '🏆' : '😔'}</div>
+      <h3>${win ? 'Перемога!' : 'Поразка'}</h3>
+      <p class="c">${esc(r.why || '')}</p>
+      <div class="delta ${net >= 0 ? 'plus' : 'minus'}">${net >= 0 ? '+' : '−'}${B.fmt(Math.abs(net))} 🪙</div>
+      ${nextLoc && win ? `<p class="c">🔓 Відкрито локацію «${nextLoc.name}»!</p>` : ''}
+      <p class="c small">Баланс: ${B.fmt(S().chips)} 🪙 · Перемог: ${S().wins}</p>
+      ${canAgain ? '<button class="btn primary wide" id="rAgain">Реванш</button>' : ''}
+      <button class="btn wide" id="rMenu">До меню</button></div>`, () => {});
+    if ($('rAgain')) $('rAgain').onclick = () => { B.ui.closeModal(); M.startBot(last.loc, last.opp, last.mode); };
+    $('rMenu').onclick = () => { B.ui.closeModal(); B.Game.stop(); B.ui.home(); };
+  }
+
+  /* ---------------- Гра з другом ---------------- */
+  M.openFriend = () => { friend = { mode: S().mode }; drawFriendHome(); };
+  M.cancelFriend = () => { if (friend && !friend.playing) { B.Net.close(); friend = null; } };
+
+  function drawFriendHome(msg) {
+    const box = $('friendBox'), st = S(), ok = st.chips >= B.CFG.FRIEND_STAKE;
+    box.innerHTML = `
+      <div class="card2">
+        <h3>Створити партію</h3>
+        <div class="seg" id="fSeg"><button data-mode="8" class="${friend.mode === '8' ? 'on' : ''}">Вісімка</button><button data-mode="9" class="${friend.mode === '9' ? 'on' : ''}">Дев'ятка</button></div>
+        <p class="c">Ставка: <b>50 🪙</b> з кожного. Переможець +50, програвший −50.</p>
+        ${ok ? '' : '<p class="warn">Потрібно щонайменше 50 🪙 (зараз ' + B.fmt(st.chips) + ').</p>'}
+        <button class="btn primary wide" id="fCreate" ${ok ? '' : 'disabled'}>🔗 Створити посилання-запрошення</button>
+      </div>
+      <div class="card2">
+        <h3>Приєднатися за кодом</h3>
+        <input id="fCode" placeholder="Вставте посилання або код (напр. r8abc123)" autocomplete="off" autocapitalize="off">
+        <button class="btn wide" id="fJoin" ${ok ? '' : 'disabled'}>Приєднатися</button>
+      </div>
+      ${msg ? '<p class="warn c">' + esc(msg) + '</p>' : ''}`;
+    $('fSeg').querySelectorAll('button').forEach((b) => (b.onclick = () => { friend.mode = b.dataset.mode; drawFriendHome(); }));
+    $('fCreate').onclick = createRoom;
+    $('fJoin').onclick = () => {
+      const m = /r[89][a-z0-9]{6}/i.exec($('fCode').value || '');
+      if (!m) return drawFriendHome('Не знайдено код кімнати у тексті.');
+      joinRoom(m[0].toLowerCase());
+    };
+  }
+
+  const hello = () => ({ t: 'hello', name: B.user.name, photo: B.user.photo, cueLv: S().cue, chips: S().chips });
+
+  async function createRoom() {
+    B.audio.click();
+    const param = B.Net.makeParam(friend.mode);
+    friend.param = param; friend.role = 'host';
+    $('friendBox').innerHTML = '<div class="card2 c"><div class="spin"></div><p>Створюю кімнату…</p></div>';
+    try {
+      await B.Net.host(param, {
+        onReady: () => showInvite(param),
+        onData: (m) => onHostData(m),
+        onClose: () => onNetClosed(),
+        onError: (e) => drawFriendHome('Помилка мережі: ' + (e && e.type ? e.type : 'не вдалося створити кімнату'))
+      });
+    } catch (e) { drawFriendHome(e.message); }
+  }
+
+  function showInvite(param) {
+    const link = B.Net.linkFor(param);
+    $('friendBox').innerHTML = `<div class="card2 c">
+      <h3>${friend.mode === '8' ? 'Вісімка' : 'Дев\'ятка'} · очікуємо друга</h3>
+      <div class="spin"></div>
+      <p class="c small">Надішліть посилання другові. Не закривайте цей екран, доки він не приєднається.</p>
+      <input id="fLink" readonly value="${esc(link)}">
+      <div class="prow"><button class="btn" id="fCopy">Копіювати</button><button class="btn primary" id="fShare">Поділитися в Telegram</button></div>
+      <button class="btn danger wide" id="fCancel">Скасувати</button></div>`;
+    $('fCopy').onclick = async () => {
+      try { await navigator.clipboard.writeText(link); } catch (e) { $('fLink').select(); document.execCommand && document.execCommand('copy'); }
+      $('fCopy').textContent = 'Скопійовано ✔';
+    };
+    $('fShare').onclick = () => B.openLink('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Грай зі мною в більярд 🎱 (' + (friend.mode === '8' ? 'Вісімка' : 'Дев\'ятка') + ', ставка 50 🪙)'));
+    $('fCancel').onclick = () => { B.Net.close(); friend = null; B.ui.back(); };
+  }
+
+  function onHostData(m) {
+    if (!friend) return;
+    if (m.t === 'hello') {
+      if (friend.playing) return;
+      if (!(m.chips >= B.CFG.FRIEND_STAKE)) { B.Net.send({ t: 'reject', why: 'У вас недостатньо фішок (потрібно 50).' }); return; }
+      if (S().chips < B.CFG.FRIEND_STAKE) { B.Net.send({ t: 'reject', why: 'У господаря недостатньо фішок.' }); return; }
+      const seed = (Math.random() * 1e9) | 0, first = seed % 2;
+      B.Net.send({ t: 'start', mode: friend.mode, seed, first, host: { name: B.user.name, photo: B.user.photo, cueLv: S().cue } });
+      const guest = { name: String(m.name || 'Друг').slice(0, 40), photo: m.photo || '', cueLv: clampLv(m.cueLv), isMe: false };
+      startFriend({ mode: friend.mode, seed, first, me: 0, players: [me(), guest] });
+    } else if (friend.playing) B.Game.onNet(m);
+  }
+
+  async function joinRoom(param) {
+    B.audio.click();
+    const p = B.Net.parseParam(param);
+    if (!p) return drawFriendHome('Невірний код кімнати.');
+    if (S().chips < B.CFG.FRIEND_STAKE) return drawFriendHome('Потрібно щонайменше 50 🪙, щоб грати з другом.');
+    friend = friend || {}; friend.mode = p.mode; friend.param = param; friend.role = 'guest';
+    B.ui.show('screen-friend', false);
+    $('friendBox').innerHTML = '<div class="card2 c"><div class="spin"></div><p>Підключаюсь до друга…</p><button class="btn wide" id="fCancel">Скасувати</button></div>';
+    $('fCancel').onclick = () => { B.Net.close(); friend = null; B.ui.home(); };
+    try {
+      await B.Net.join(param, {
+        onOpen: () => B.Net.send(hello()),
+        onData: (m) => onGuestData(m),
+        onClose: () => onNetClosed(),
+        onError: () => { B.Net.close(); B.ui.show('screen-friend', false); friend = { mode: p.mode }; drawFriendHome('Кімнату не знайдено або друг уже закрив її. Попросіть нове посилання.'); }
+      });
+    } catch (e) { drawFriendHome(e.message); }
+  }
+
+  function onGuestData(m) {
+    if (!friend) return;
+    if (m.t === 'start' && !friend.playing) {
+      const host = { name: String(m.host.name || 'Друг').slice(0, 40), photo: m.host.photo || '', cueLv: clampLv(m.host.cueLv), isMe: false };
+      if (S().chips < B.CFG.FRIEND_STAKE) { B.Net.send({ t: 'leave' }); return drawFriendHome('Недостатньо фішок.'); }
+      startFriend({ mode: m.mode === '9' ? '9' : '8', seed: m.seed | 0, first: m.first ? 1 : 0, me: 1, players: [host, me()] });
+    } else if (m.t === 'reject') { B.Net.close(); friend = { mode: friend.mode }; drawFriendHome(m.why || 'Кімнату відхилено.'); }
+    else if (friend.playing) B.Game.onNet(m);
+  }
+  const clampLv = (n) => Math.max(1, Math.min(10, n | 0 || 1));
+
+  function startFriend(cfg) {
+    friend.playing = true;
+    const stake = B.CFG.FRIEND_STAKE;
+    B.store.spend(stake); S().escrow = stake; B.store.save();     // «заморожуємо» ставку; вихід = поразка
+    last = { kind: 'friend', mode: cfg.mode };
+    B.Net.setHandlers({
+      onData: (m) => (cfg.me === 0 ? onHostData(m) : onGuestData(m)),
+      onClose: () => onNetClosed()
+    });
+    B.ui.show('screen-game');
+    B.Game.start(Object.assign({
+      loc: null, stake, net: B.Net,
+      onEnd: (r) => {
+        S().escrow = 0;
+        B.store.recordResult(r.win);
+        if (r.win) B.store.addChips(stake * 2); else B.store.save();
+        B.Net.close(); friend = null;
+        result(r, r.win ? stake * 2 : 0, -stake, stake);
+      }
+    }, cfg));
+  }
+
+  function onNetClosed() {
+    if (friend && friend.playing) { B.Game.onNetClosed(); return; }
+    if (friend && !friend.playing && friend.role === 'guest') { /* кімната закрита до початку */ }
+  }
+
+  /* ---------------- Запуск застосунку ---------------- */
+  M.boot = () => {
+    const st = S();
+    if (st.escrow > 0) {    // додаток закрито під час гри з другом — зараховуємо поразку
+      st.escrow = 0; st.games++; st.losses++; B.store.save();
+      B.ui.modal('<h3>Незавершена гра</h3><p class="c">Минулу гру з другом було перервано — її зараховано як поразку (−50 🪙).</p><button class="btn wide" id="mClose">Ок</button>');
+      $('mClose').onclick = B.ui.closeModal;
+    }
+    const p = B.Net.parseParam(B.startParam);
+    if (p) { friend = { mode: p.mode }; B.ui.show('screen-friend'); joinRoom(p.code ? 'r' + p.mode + p.code : B.startParam); }
+  };
+})();
+
+</script>
+</body>
+</html>
