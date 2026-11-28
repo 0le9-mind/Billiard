@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1d2a">
+<title>Більярд — 8 Ball &amp; 9 Ball</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Верхня панель (поза грою) -->
+<header id="topbar">
+  <button class="user" id="tbUser" aria-label="Профіль"><span id="tbAvatar"></span><span class="uname" id="tbName"></span></button>
+  <div class="chips" id="tbChips"><span class="coin">🪙</span><b id="chipsVal">0</b></div>
+  <div class="toggles">
+    <button class="ic" id="btnMusic" aria-label="Музика">🎵</button>
+    <button class="ic" id="btnSfx" aria-label="Звуки гри">🔊</button>
+  </div>
+</header>
+
+<!-- ГОЛОВНЕ МЕНЮ -->
+<section class="screen active" id="screen-menu">
+  <div class="logo"><div class="ball8">8</div><h1>Більярд<small>8 Ball · 9 Ball</small></h1></div>
+  <div class="seg" id="modeSeg">
+    <button data-mode="8" class="on">Вісімка</button>
+    <button data-mode="9">Дев'ятка</button>
+  </div>
+  <div class="menu">
+    <button class="big primary" id="mPlay">🎱 Грати проти ботів</button>
+    <button class="big" id="mFriend">👥 Гра з другом <small>на 50 🪙</small></button>
+    <div class="row2">
+      <button class="big" id="mShop">🏆 Магазин київ</button>
+      <button class="big" id="mProfile">👤 Профіль</button>
+    </div>
+    <button class="big ghost" id="mRules">📖 Правила гри</button>
+  </div>
+  <p class="ver" id="verLine"></p>
+</section>
+
+<!-- ЛОКАЦІЇ -->
+<section class="screen" id="screen-locs">
+  <div class="head"><button class="back" data-back>‹</button><h2>Локації</h2><div class="seg small" id="modeSeg2"><button data-mode="8">8</button><button data-mode="9">9</button></div></div>
+  <div class="progress" id="locProgress"></div>
+  <div class="locs" id="locList"></div>
+</section>
+
+<!-- МАГАЗИН -->
+<section class="screen" id="screen-shop">
+  <div class="head"><button class="back" data-back>‹</button><h2>Магазин київ</h2></div>
+  <div class="cues" id="cueList"></div>
+</section>
+
+<!-- ПРОФІЛЬ -->
+<section class="screen" id="screen-profile">
+  <div class="head"><button class="back" data-back>‹</button><h2>Профіль</h2></div>
+  <div class="profile" id="profileBox"></div>
+</section>
+
+<!-- ГРА З ДРУГОМ -->
+<section class="screen" id="screen-friend">
+  <div class="head"><button class="back" data-back id="friendBack">‹</button><h2>Гра з другом</h2></div>
+  <div class="friend" id="friendBox"></div>
+</section>
+
+<!-- ГРА -->
+<section class="screen" id="screen-game">
+  <div id="hud">
+    <div class="pl" id="pl0"><div id="p0av"></div><div class="pi"><b id="p0name"></b><span id="p0sub"></span><div class="tray" id="p0tray"></div></div></div>
+    <div class="mid"><span id="modeTag"></span><span id="stakeTag"></span><button class="ic sm" id="gmMenu" aria-label="Меню">☰</button></div>
+    <div class="pl right" id="pl1"><div id="p1av"></div><div class="pi"><b id="p1name"></b><span id="p1sub"></span><div class="tray" id="p1tray"></div></div></div>
+  </div>
+  <div id="nineRow"></div>
+  <div id="turnBar"><div id="tbar"></div><span id="turnTxt"></span></div>
+  <div id="stage"><canvas id="cv"></canvas></div>
+  <div id="toast"></div>
+
+  <div id="spinWrap"><canvas id="spin"></canvas><small>підкрутка</small></div>
+  <div id="fine"><button id="fineL" aria-label="Повернути ліворуч">⟲</button><button id="fineR" aria-label="Повернути праворуч">⟳</button></div>
+  <div id="powerWrap">
+    <span id="powerVal">0</span>
+    <div id="powerBar"><div id="powerFill"></div><div id="powerKnob"></div></div>
+    <small>сила</small>
+  </div>
+  <div class="gtog"><button class="ic sm" id="gmMusic">🎵</button><button class="ic sm" id="gmSfx">🔊</button></div>
+</section>
+
+<!-- Модальне вікно -->
+<div id="modal" class="hidden"><div class="card" id="modalCard"></div></div>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/render.js"></script>
+<script src="js/game.js"></script>
+<script src="js/net.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/match.js"></script>
+</body>
+</html>
