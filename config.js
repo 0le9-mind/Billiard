@@ -4,8 +4,8 @@
 
   B.CFG = {
     // ⚠️ ЗАМІНІТЬ на реальні значення після створення Mini App у @BotFather
-    BOT_USERNAME: 'YOUR_BOT_USERNAME',
-    APP_NAME: 'billiard',
+    BOT_USERNAME: '@billiard_ua_bot',
+    APP_NAME: 'Більярд',
     START_CHIPS: 50,
     FRIEND_STAKE: 50,
     STORE_KEY: 'ua_billiard_v1',
