@@ -144,49 +144,7 @@ canvas.cp.wide{width:100%;height:44px;display:block;margin:6px 0}
 .spin{width:34px;height:34px;border-radius:50%;border:4px solid #fff3;border-top-color:var(--gold);margin:10px auto;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 
-/* гра */
-#screen-game{padding:calc(env(safe-area-inset-top) + 2px) 0 env(safe-area-inset-bottom);overflow:hidden;background:#06121b}
-#screen-game.active{display:flex;flex-direction:column}
-#hud{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px;background:#0a1822}
-.pl{display:flex;align-items:center;gap:6px;flex:1;min-width:0;padding:4px 6px;border-radius:12px;border:2px solid transparent;transition:.2s}
-.pl.right{flex-direction:row-reverse;text-align:right}
-.pl.active{border-color:var(--gold);background:#ffc83d18;box-shadow:0 0 12px #ffc83d44}
-.pi{display:flex;flex-direction:column;min-width:0}.pi b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pi>span{font-size:10px;color:var(--mut)}
-.pl.right .tray{justify-content:flex-end}
-.tray{display:flex;gap:1px;align-items:center;flex-wrap:wrap;min-height:15px}.tray em{font-size:10px;color:var(--mut);font-style:normal;margin-right:3px}
-.tray .out{opacity:.25;filter:grayscale(.6)}
-.mid{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--gold);font-weight:700;flex:none}
-.mb{display:inline-grid;place-items:center;border-radius:50%;color:#111;font-weight:800;font-family:Arial;box-shadow:inset -1px -2px 3px #0006,inset 1px 1px 2px #fff8}
-.mb i{font-style:normal;background:#fffe;border-radius:50%;width:56%;height:56%;display:grid;place-items:center;line-height:1;font-size:.82em}
-#nineRow{display:none;justify-content:center;gap:3px;padding:3px;background:#0a1822}
-#screen-game.nine #nineRow{display:flex}
-#nineRow .out{opacity:.22}#nineRow .next{filter:drop-shadow(0 0 5px var(--gold));transform:scale(1.15)}
-#turnBar{position:relative;height:18px;background:#0a1822;font-size:11px;color:#cfe}
-#tbar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ffc83d66,#27c46b66);transition:width .25s linear}
-#turnTxt{position:relative;display:block;text-align:center;line-height:18px}
-#stage{position:relative;flex:1;min-height:0;touch-action:none}
-#cv{position:absolute;inset:0;touch-action:none;display:block}
-#toast{position:absolute;left:50%;top:20%;transform:translate(-50%,-10px);background:#000c;border:1px solid var(--line);padding:9px 16px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:6;max-width:86%;text-align:center;font-size:14px}
-#toast.show{opacity:1;transform:translate(-50%,0)}#toast.bad{background:#7d2430ee}
-
-#spinWrap{position:absolute;left:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;text-align:center}
-#spin{width:64px;height:64px;display:block;touch-action:none}
-#spinWrap small{font-size:9px;color:#cde;text-shadow:0 1px 2px #000}
-#fine{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:18px;z-index:5}
-#fine button{width:46px;height:46px;border-radius:50%;background:#0a1822cc;border:1px solid var(--line);font-size:22px;touch-action:none}
-#powerWrap{position:absolute;right:8px;top:50%;transform:translateY(-50%);height:min(58%,380px);width:44px;display:flex;flex-direction:column;align-items:center;gap:3px;z-index:5}
-#powerWrap small,#powerVal{font-size:10px;color:#cde;font-weight:700;text-shadow:0 1px 2px #000}
-#powerBar{position:relative;flex:1;width:30px;border-radius:15px;background:linear-gradient(#27c46b,#ffd23d 55%,#ff3b3b);border:2px solid #fff6;touch-action:none;overflow:visible;box-shadow:0 0 10px #0008}
-#powerFill{position:absolute;left:0;right:0;top:0;height:0;background:#000a;border-radius:15px 15px 0 0}
-#powerKnob{position:absolute;left:-6px;right:-6px;top:0;height:14px;margin-top:-7px;border-radius:7px;background:#fff;box-shadow:0 2px 6px #000a}
-#powerWrap.locked,#fine.locked,#spinWrap.locked{opacity:.35;pointer-events:none}
-.gtog{position:absolute;right:6px;top:calc(var(--gt,0px) + 4px);display:flex;gap:4px;z-index:5}
-.gtog{top:auto;bottom:calc(10px + env(safe-area-inset-bottom))}
-#screen-game .mid .ic{margin-top:2px}
-
-@media (max-height:520px){#hud .tray{display:none}#spin{width:52px;height:52px}}
 .btn.gold .cp{color:#2a1b00;text-shadow:none}.btn.gold .cp i{border-color:#6b4a00}
-
 /* ===== аватари ботів, рейтинг, горизонтальний режим ===== */
 .avatar.bot{border-color:rgba(255,255,255,.35);background:#223}
 .avatar.bot svg{width:100%;height:100%;display:block}
@@ -209,31 +167,98 @@ button.rrow:active{transform:scale(.99)}
 .pl.link{cursor:pointer}.pl.link .pi b::after{content:' ✈️';font-size:10px}
 #rotateHint{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:#000d;border:1px solid var(--gold);padding:12px 18px;border-radius:16px;font-weight:700;z-index:9;text-align:center;opacity:0;pointer-events:none;transition:.3s;max-width:80%}
 #rotateHint.show{opacity:1;pointer-events:auto}
-#screen-game{padding-top:calc(var(--sa-top,0px) + env(safe-area-inset-top))}
 
-/* Горизонтальний телефон: компактне табло, стіл майже на весь екран */
-@media (orientation:landscape) and (max-height:600px){
-  #screen-game{padding-left:max(var(--sa-left,0px),env(safe-area-inset-left));padding-right:max(var(--sa-right,0px),env(safe-area-inset-right))}
-  #hud{padding:2px 6px;gap:4px}
-  .pl{padding:2px 6px;gap:6px}
-  .pl .avatar{width:28px!important;height:28px!important;border-width:1.5px}
-  .pi{flex-direction:row;align-items:center;gap:6px;flex-wrap:nowrap}
-  .pi b{font-size:12px;max-width:110px}.pi>span{font-size:10px}
-  .pl.right .pi{flex-direction:row-reverse}
-  .tray{flex-wrap:nowrap;min-height:0}.tray em{display:none}
-  #hud .tray{display:flex}
-  .mid{flex-direction:row;gap:8px;align-items:center}
-  .mid .ic{margin:0}
-  #turnBar{height:3px}#turnTxt{display:none}
-  #screen-game.nine #nineRow{position:absolute;top:42px;left:50%;transform:translateX(-50%);z-index:5;background:#0a1822aa;border-radius:10px;padding:2px 6px}
-  #fine{left:10px;transform:none;bottom:auto;top:50%;margin-top:-52px;flex-direction:column;gap:10px}
-  #fine button{width:42px;height:42px}
-  #spinWrap{left:8px;bottom:6px}
-  #spin{width:58px;height:58px}
-  #powerWrap{right:6px;height:min(80%,300px)}
-  .gtog{right:8px;bottom:4px}
-  #toast{top:14%}
-}
+
+/* ===== Гра: стіл на весь екран, елементи керування по краях ===== */
+#screen-game{padding:0;overflow:hidden;background:#06121b}
+#screen-game.active{display:block}
+#stage{position:absolute;inset:0;touch-action:none}
+#cv{position:absolute;inset:0;touch-action:none;display:block}
+#turnBar{position:absolute;left:0;right:0;top:0;height:4px;z-index:6;pointer-events:none}
+#tbar{height:100%;background:linear-gradient(90deg,var(--gold),var(--green));transition:width .25s linear}
+#colL,#colR{pointer-events:none;z-index:5}
+#colL>*,#colR>*{pointer-events:auto}
+.pl{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:14px;border:2px solid transparent;background:#06121bcc;transition:.2s;min-width:0}
+.pl.active{border-color:var(--gold);background:#3a2f0acc;box-shadow:0 0 14px #ffc83d66}
+.pl.link{cursor:pointer}.pl.link .pi b::after{content:' ✈️';font-size:11px}
+.pi{display:flex;flex-direction:column;min-width:0}
+.pi b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pi>span{font-size:12px;color:#d7e6ec}
+.tray{display:flex;gap:2px;align-items:center;flex-wrap:wrap;min-height:0}
+.tray em{font-size:11px;color:#cfe;font-style:normal;margin-right:3px}
+.tray .out{opacity:.28;filter:grayscale(.6)}
+.mb{display:inline-grid;place-items:center;border-radius:50%;color:#111;font-weight:800;font-family:Arial;box-shadow:inset -1px -2px 3px #0006,inset 1px 1px 2px #fff8}
+.mb i{font-style:normal;background:#fffe;border-radius:50%;width:56%;height:56%;display:grid;place-items:center;line-height:1;font-size:.82em}
+#nineRow{display:none;flex-wrap:wrap;justify-content:center;gap:3px;padding:4px;background:#06121bcc;border-radius:12px}
+#screen-game.nine #nineRow{display:flex}
+#nineRow .out{opacity:.25}#nineRow .next{filter:drop-shadow(0 0 5px var(--gold));transform:scale(1.15)}
+#midInfo{position:absolute;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:10px;align-items:center;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none;white-space:nowrap}
+#modeTag,#stakeTag{color:var(--gold)}
+#toast{position:absolute;left:50%;top:22%;transform:translate(-50%,-10px);background:#000d;border:1px solid var(--line);padding:11px 18px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:8;max-width:70%;text-align:center;font-size:16px}
+#toast.show{opacity:1;transform:translate(-50%,0)}#toast.bad{background:#7d2430f0}
+
+#spin{width:68px;height:68px;display:block;touch-action:none}
+#spinWrap{text-align:center}
+#spinWrap small,#powerWrap small,#powerVal{font-size:11px;color:#e6f2f6;font-weight:700;text-shadow:0 1px 2px #000}
+#fine{display:flex;gap:14px}
+#fine button{width:52px;height:52px;border-radius:50%;background:#06121bdd;border:1px solid #fff4;font-size:26px;touch-action:none}
+#gmMenu{width:48px;height:48px;font-size:24px;background:#06121bdd}
+#powerWrap{display:flex;flex-direction:column;align-items:center;gap:4px}
+#powerBar{position:relative;flex:1;width:36px;min-height:90px;border-radius:18px;background:linear-gradient(#27c46b,#ffd23d 55%,#ff3b3b);border:2px solid #fff8;touch-action:none;box-shadow:0 0 12px #000a}
+#powerFill{position:absolute;left:0;right:0;top:0;height:0;background:#000a;border-radius:18px 18px 0 0}
+#powerKnob{position:absolute;left:-7px;right:-7px;top:0;height:18px;margin-top:-9px;border-radius:9px;background:#fff;box-shadow:0 2px 8px #000b}
+#powerWrap.locked,#fine.locked,#spinWrap.locked{opacity:.4;pointer-events:none}
+#rotateHint{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:#000e;border:1px solid var(--gold);padding:12px 18px;border-radius:16px;font-weight:700;z-index:9;text-align:center;opacity:0;pointer-events:none;transition:.3s;max-width:80%}
+#rotateHint.show{opacity:1;pointer-events:auto}
+
+/* --- Горизонтально: ліва/права колонки в проміжках біля столу (подалі від кнопок Telegram) --- */
+#screen-game.land #colL,#screen-game.land #colR{position:absolute;top:0;bottom:0;width:var(--gap,60px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:var(--ctop,10px) 4px 10px}
+#screen-game.land #colL{left:0;padding-left:calc(4px + max(env(safe-area-inset-left),var(--sa-left,0px)))}
+#screen-game.land #colR{right:0;padding-right:calc(4px + max(env(safe-area-inset-right),var(--sa-right,0px)))}
+#screen-game.land .pl{flex-direction:column;gap:2px;padding:4px 3px;width:100%;text-align:center}
+#screen-game.land .pl.right{flex-direction:column}
+#screen-game.land .pl .avatar{width:38px!important;height:38px!important}
+#screen-game.land .pi{align-items:center;width:100%}
+#screen-game.land .pi b{font-size:12px;max-width:100%}
+#screen-game.land .pi>span{font-size:11px}
+#screen-game.land .tray{justify-content:center;max-width:100%}
+#screen-game.land .tray em{display:none}
+#screen-game.land #powerWrap{flex:1;min-height:0;width:100%}
+#screen-game.land #fine{flex-direction:column;margin:auto 0;gap:10px}
+#screen-game.land #gmMenu{margin-top:auto}
+#screen-game.land #spin{width:min(66px,calc(var(--gap,60px) - 8px));height:min(66px,calc(var(--gap,60px) - 8px))}
+#screen-game.land #midInfo{display:none}
+#screen-game.land #nineRow{width:100%;padding:3px 1px}
+
+/* --- Вертикально: табло зверху, керування знизу, шкала сили зліва --- */
+#screen-game.port #colL,#screen-game.port #colR{display:contents}
+#screen-game.port #pl0,#screen-game.port #pl1{position:absolute;top:calc(var(--sa-top,0px) + 5px);width:calc(50% - 10px);max-height:52px}
+#screen-game.port #pl0{left:6px}#screen-game.port #pl1{right:6px;flex-direction:row-reverse;text-align:right}
+#screen-game.port .pl.right .tray{justify-content:flex-end}
+#screen-game.port .pl .avatar{width:38px!important;height:38px!important}
+#screen-game.port #midInfo{top:calc(var(--sa-top,0px) + 60px);font-size:13px}
+#screen-game.port #powerWrap{position:absolute;left:3px;top:calc(var(--sa-top,0px) + 120px);bottom:96px;width:38px}
+#screen-game.port #spinWrap{position:absolute;left:10px;bottom:8px}
+#screen-game.port #fine{position:absolute;left:50%;transform:translateX(-50%);bottom:12px}
+#screen-game.port #gmMenu{position:absolute;right:10px;bottom:14px}
+#screen-game.port #nineRow{position:absolute;left:50%;transform:translateX(-50%);bottom:66px;flex-wrap:nowrap;max-width:94%}
+
+/* перемикачі в налаштуваннях */
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px;margin-bottom:8px;border-radius:14px;background:#0a182299;border:1px solid var(--line);text-align:left}
+.srow b{display:block;font-size:16px}.srow small{color:var(--mut);font-size:12px}
+.sw{position:relative;flex:none;width:52px;height:30px;border-radius:15px;background:#44525a;transition:.2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.srow.on .sw{background:var(--green)}.srow.on .sw::after{left:25px}
+#screen-game.land .pi b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.15;word-break:break-word}
+#screen-game.land #spinWrap small{display:none}
+@media (max-height:480px){.srow{padding:8px 12px;margin-bottom:6px}.srow small{display:none}#modal .card{padding:12px}}
+.pl.me .avatar{border-color:var(--green)}
+#screen-game.land #nineRow{display:none;grid-template-columns:repeat(3,1fr);gap:2px;justify-items:center}
+#screen-game.land.nine #nineRow{display:grid}
+#screen-game.land #nineRow .mb{width:15px!important;height:15px!important;font-size:8px!important}
+#screen-game.land #fine{gap:8px}
+#screen-game.land #fine button{width:42px;height:42px;font-size:22px}
+#screen-game.land #gmMenu{width:42px;height:42px;font-size:20px}
 
 </style>
 </head>
@@ -243,10 +268,7 @@ button.rrow:active{transform:scale(.99)}
 <header id="topbar">
   <button class="user" id="tbUser" aria-label="Профіль"><span id="tbAvatar"></span><span class="uname" id="tbName"></span></button>
   <div class="chips" id="tbChips"><span class="coin">🪙</span><b id="chipsVal">0</b></div>
-  <div class="toggles">
-    <button class="ic" id="btnMusic" aria-label="Музика">🎵</button>
-    <button class="ic" id="btnSfx" aria-label="Звуки гри">🔊</button>
-  </div>
+  <div class="toggles"><button class="ic" id="btnSettings" aria-label="Налаштування">⚙</button></div>
 </header>
 
 <!-- ГОЛОВНЕ МЕНЮ -->
@@ -303,27 +325,31 @@ button.rrow:active{transform:scale(.99)}
   <div class="friend" id="friendBox"></div>
 </section>
 
-<!-- ГРА -->
+<!-- ГРА: стіл на весь екран, керування по краях -->
 <section class="screen" id="screen-game">
-  <div id="hud">
-    <div class="pl" id="pl0"><div id="p0av"></div><div class="pi"><b id="p0name"></b><span id="p0sub"></span><div class="tray" id="p0tray"></div></div></div>
-    <div class="mid"><span id="modeTag"></span><span id="stakeTag"></span><button class="ic sm" id="gmMenu" aria-label="Меню">☰</button></div>
-    <div class="pl right" id="pl1"><div id="p1av"></div><div class="pi"><b id="p1name"></b><span id="p1sub"></span><div class="tray" id="p1tray"></div></div></div>
-  </div>
-  <div id="nineRow"></div>
-  <div id="turnBar"><div id="tbar"></div><span id="turnTxt"></span></div>
   <div id="stage"><canvas id="cv"></canvas></div>
+  <div id="turnBar"><div id="tbar"></div></div>
+
+  <div id="colL">
+    <div class="pl" id="pl0"><div id="p0av"></div><div class="pi"><b id="p0name"></b><span id="p0sub"></span><div class="tray" id="p0tray"></div></div></div>
+    <div id="powerWrap">
+      <span id="powerVal">0</span>
+      <div id="powerBar"><div id="powerFill"></div><div id="powerKnob"></div></div>
+      <small>сила</small>
+    </div>
+    <div id="spinWrap"><canvas id="spin"></canvas><small>підкрутка</small></div>
+  </div>
+
+  <div id="colR">
+    <div class="pl right" id="pl1"><div id="p1av"></div><div class="pi"><b id="p1name"></b><span id="p1sub"></span><div class="tray" id="p1tray"></div></div></div>
+    <div id="nineRow"></div>
+    <div id="fine"><button id="fineL" aria-label="Повернути ліворуч">⟲</button><button id="fineR" aria-label="Повернути праворуч">⟳</button></div>
+    <button class="ic" id="gmMenu" aria-label="Налаштування">⚙</button>
+  </div>
+
+  <div id="midInfo"><span id="turnTxt"></span><span id="modeTag"></span><span id="stakeTag"></span></div>
   <div id="toast"></div>
   <div id="rotateHint">📱↻ Поверніть телефон горизонтально — стіл буде більшим</div>
-
-  <div id="spinWrap"><canvas id="spin"></canvas><small>підкрутка</small></div>
-  <div id="fine"><button id="fineL" aria-label="Повернути ліворуч">⟲</button><button id="fineR" aria-label="Повернути праворуч">⟳</button></div>
-  <div id="powerWrap">
-    <span id="powerVal">0</span>
-    <div id="powerBar"><div id="powerFill"></div><div id="powerKnob"></div></div>
-    <small>сила</small>
-  </div>
-  <div class="gtog"><button class="ic sm" id="gmMusic">🎵</button><button class="ic sm" id="gmSfx">🔊</button></div>
 </section>
 
 <!-- Модальне вікно -->
@@ -438,6 +464,7 @@ button.rrow:active{transform:scale(.99)}
     lastBonus: 0,
     mode: '8',
     beaten: {},         // ключ суперника -> кількість перемог
+    hv: true,           // покращена видимість: яскраві лузи, товща лінія прицілу
     rating: B.CFG.START_RATING,
     met: {}             // зіграні друзі: ключ -> {name, username, id, photo, rating, w, l, last}
   });
@@ -759,10 +786,10 @@ button.rrow:active{transform:scale(.99)}
 (function () {
   const B = (window.B = window.B || {});
 
-  const W = 2000, H = 1000, R = 27;
+  const W = 2000, H = 1000, R = 29;
   const POCKETS = [
-    { x: 0, y: 0, r: 60 }, { x: W, y: 0, r: 60 }, { x: 0, y: H, r: 60 }, { x: W, y: H, r: 60 },
-    { x: W / 2, y: -6, r: 52 }, { x: W / 2, y: H + 6, r: 52 }
+    { x: 0, y: 0, r: 62 }, { x: W, y: 0, r: 62 }, { x: 0, y: H, r: 62 }, { x: W, y: H, r: 62 },
+    { x: W / 2, y: -6, r: 55 }, { x: W / 2, y: H + 6, r: 55 }
   ];
   const DT = 1 / 240;
   const ROLL_DECEL = 150;      // стала втрата швидкості, од/с²
@@ -1418,7 +1445,7 @@ button.rrow:active{transform:scale(.99)}
   const B = (window.B = window.B || {});
   const P = B.Physics;
   const { W, H, R, POCKETS } = P;
-  const RAIL = 58;                  // ширина борту в одиницях столу
+  const RAIL = 60;                  // ширина борту в одиницях столу
   const COLORS = ['#f2f2ec', '#f5c518', '#1f4fd8', '#d62828', '#6a2c91', '#f77f00', '#1b8a3a', '#7b1e1e', '#141414'];
   const colorOf = (id) => COLORS[id === 0 ? 0 : ((id - 1) % 8) + 1];
   B.ballColor = colorOf;
@@ -1509,6 +1536,7 @@ button.rrow:active{transform:scale(.99)}
 
   Rn.init = (canvas) => { cv = canvas; ctx = cv.getContext('2d'); };
   Rn.setLocation = (l) => { loc = l; tableCache = null; };
+  Rn.invalidate = () => { tableCache = null; };
 
   Rn.resize = () => {
     const r = cv.parentElement.getBoundingClientRect();
@@ -1518,13 +1546,28 @@ button.rrow:active{transform:scale(.99)}
     cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
     V.rot = ch > cw * 1.05;
     // поля під елементи керування: у ландшафті — зліва підкрутка, справа шкала сили; стіл займає майже весь екран
-    const land = !V.rot;
-    const pL = land ? 74 : 0, pR = land ? 70 : 56, pT = land ? 2 : 2, pB = land ? 2 : 74;
+    const land = !V.rot, root = document.documentElement;
+    const saTop = parseFloat(getComputedStyle(root).getPropertyValue('--sa-top')) || 0;
     const M = RAIL + 3;
     const tw = (V.rot ? H : W) + 2 * M, th = (V.rot ? W : H) + 2 * M;
+    let pL = 0, pR = 0, pT = 0, pB = 0;
+    if (land) {                      // стіл на всю висоту; керування — в бічних проміжках (мін. 58px)
+      const gap0 = (cw - tw * Math.min(cw / tw, ch / th)) / 2;
+      pL = pR = Math.max(0, 58 - gap0);
+    } else {                         // вертикально: зверху табло, знизу кнопки, зліва шкала сили
+      pL = 42; pR = 2; pT = saTop + 56; pB = 96;
+    }
     const aw = cw - pL - pR, ah = ch - pT - pB;
     V.s = Math.min(aw / tw, ah / th);
     V.ox = pL + (aw - (V.rot ? H : W) * V.s) / 2; V.oy = pT + (ah - (V.rot ? W : H) * V.s) / 2;
+    const scr = document.getElementById('screen-game');
+    if (scr) {
+      scr.classList.toggle('land', land); scr.classList.toggle('port', !land);
+      const gap = Math.floor((cw - tw * V.s) / 2);
+      scr.style.setProperty('--gap', Math.max(54, gap) + 'px');
+      // у повноекранному режимі Telegram зверху бічних проміжків є його кнопки — залишаємо місце
+      scr.style.setProperty('--ctop', Math.max(saTop + 6, B.user && B.user.inTelegram ? 56 : 10) + 'px');
+    }
     sprites = {}; tableCache = null;
   };
 
@@ -1582,9 +1625,9 @@ button.rrow:active{transform:scale(.99)}
     function dot(c2, p) { c2.beginPath(); c2.arc(p.x, p.y, Math.max(1.5, 4 * V.s), 0, 7); c2.fill(); }
     // лузи
     POCKETS.forEach((p, i) => {
-      const s = Rn.toScreen(p.x, p.y), pr = (i < 4 ? 56 : 48) * V.s;
+      const s = Rn.toScreen(p.x, p.y), pr = (i < 4 ? 58 : 51) * V.s, hv = B.store.get().hv;
       x.fillStyle = '#050505'; x.beginPath(); x.arc(s.x, s.y, pr, 0, 7); x.fill();
-      x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = 2; x.stroke();
+      x.strokeStyle = hv ? 'rgba(255,230,140,.85)' : 'rgba(255,255,255,.12)'; x.lineWidth = hv ? Math.max(2.5, 7 * V.s) : 2; x.stroke();
     });
     // відмітки: головна лінія та точка
     x.strokeStyle = 'rgba(255,255,255,.16)'; x.lineWidth = 1.5;
@@ -1649,7 +1692,7 @@ button.rrow:active{transform:scale(.99)}
       ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(ang + Math.PI);
       ctx.translate(gap + (g.aim.strike || 0) * V.s, 0);
       const len = Math.min(cw, ch) * 1.1;
-      B.drawCueShape(ctx, g.cueDef, len, Math.max(5, R * 0.34 * V.s));
+      B.drawCueShape(ctx, g.cueDef, len, Math.max(6, R * 0.4 * V.s));
       ctx.restore();
     }
   };
@@ -1658,10 +1701,11 @@ button.rrow:active{transform:scale(.99)}
     const c = g.balls[0], a = g.aim, cueDef = g.cueDef || B.CUES[0];
     const dx = Math.cos(a.angle), dy = Math.sin(a.angle);
     const hit = P.cast(g.balls, c.x, c.y, dx, dy, 4000);
-    const rad = R * V.s, lw = Math.max(1.6, rad * 0.13), post = cueDef.aimLen * 0.6;
+    const hv = B.store.get().hv, rad = R * V.s, lw = Math.max(hv ? 2.6 : 1.6, rad * (hv ? 0.2 : 0.13)), post = cueDef.aimLen * 0.6;
     const S = (x, y) => Rn.toScreen(x, y);
     const line = (x1, y1, x2, y2, col, dash) => {
       const p = S(x1, y1), q = S(x2, y2);
+      if (hv) { ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = lw + 3; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); ctx.lineWidth = lw; }
       ctx.strokeStyle = col; ctx.setLineDash(dash || []); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
     };
     ctx.save(); ctx.lineWidth = lw; ctx.lineCap = 'round';
@@ -2005,7 +2049,7 @@ button.rrow:active{transform:scale(.99)}
     [0, 1].forEach((i) => {
       const p = players[i];
       $('p' + i + 'av').innerHTML = p.opp ? B.botAvatar(p.opp, 40) : B.avatarHTML(p.name, p.photo, 40);
-      $('p' + i + 'name').textContent = p.name + (i === me ? ' (ви)' : '');
+      $('p' + i + 'name').textContent = p.name; $('pl' + i).classList.toggle('me', i === me);
       $('p' + i + 'sub').textContent = p.rating ? '🏅 ' + B.fmt(p.rating) : '';
       const card = $('pl' + i), canOpen = !p.isBot && !p.isMe && B.profileLink(p);
       card.classList.toggle('link', !!canOpen);
@@ -2025,14 +2069,14 @@ button.rrow:active{transform:scale(.99)}
         const ids = g === 'solid' ? [1, 2, 3, 4, 5, 6, 7] : [9, 10, 11, 12, 13, 14, 15];
         if (G.balls.find((b) => b.id === 8 && !b.pocketed) && ids.every((id) => G.balls.find((b) => b.id === id).pocketed)) ids.length = 0, ids.push(8);
         el.innerHTML = (g === 'solid' ? '<em>суцільні</em>' : '<em>смугасті</em>') + ids.map((id) => {
-          const pk = G.balls.find((b) => b.id === id).pocketed; return '<span class="' + (pk ? 'out' : '') + '">' + B.ballHTML(id, 15) + '</span>';
+          const pk = G.balls.find((b) => b.id === id).pocketed; return '<span class="' + (pk ? 'out' : '') + '">' + B.ballHTML(id, 17) + '</span>';
         }).join('');
       });
     } else {
       const lowest = Math.min(...G.balls.filter((b) => b.id && !b.pocketed).map((b) => b.id));
       $('nineRow').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((id) => {
         const pk = G.balls.find((b) => b.id === id).pocketed;
-        return '<span class="' + (pk ? 'out' : '') + (id === lowest ? ' next' : '') + '">' + B.ballHTML(id, 20) + '</span>';
+        return '<span class="' + (pk ? 'out' : '') + (id === lowest ? ' next' : '') + '">' + B.ballHTML(id, 22) + '</span>';
       }).join('');
       [0, 1].forEach((i) => ($('p' + i + 'tray').innerHTML = ''));
     }
@@ -2234,13 +2278,32 @@ button.rrow:active{transform:scale(.99)}
 
   /* ---------------- Верхня панель ---------------- */
   UI.refreshChips = () => { $('chipsVal').textContent = B.fmt(S().chips); };
-  function refreshToggles() {
-    const st = S();
-    [['btnMusic', 'gmMusic']].forEach(([a, b]) => [a, b].forEach((id) => { $(id).textContent = st.music ? '🎵' : '🔇'; $(id).classList.toggle('off', !st.music); }));
-    [['btnSfx', 'gmSfx']].forEach(([a, b]) => [a, b].forEach((id) => { $(id).textContent = st.sfx ? '🔊' : '🔈'; $(id).classList.toggle('off', !st.sfx); }));
-  }
-  function toggleMusic() { S().music = !S().music; B.store.save(); B.audio.unlock(); B.audio.applyMusic(); refreshToggles(); }
-  function toggleSfx() { S().sfx = !S().sfx; B.store.save(); B.audio.unlock(); refreshToggles(); B.audio.click(); }
+  function refreshToggles() { /* стан показується у вікні налаштувань */ }
+  function toggleMusic() { S().music = !S().music; B.store.save(); B.audio.unlock(); B.audio.applyMusic(); }
+  function toggleSfx() { S().sfx = !S().sfx; B.store.save(); B.audio.unlock(); B.audio.click(); }
+  function toggleHv() { S().hv = !S().hv; B.store.save(); B.Render.invalidate(); }
+
+  /* Налаштування (і пауза під час гри) */
+  UI.openSettings = (inGame) => {
+    const row = (id, label, sub) => `<button class="srow" id="${id}"><span><b>${label}</b><small>${sub}</small></span><i class="sw"></i></button>`;
+    UI.modal(`<h3>⚙ Налаштування</h3>
+      ${row('sMusic', '🎵 Музика', 'фонова лаунж-мелодія')}
+      ${row('sSfx', '🔊 Звуки гри', 'удари, кулі, лузи')}
+      ${row('sHv', '👁 Покращена видимість', 'яскраві лузи та товща лінія прицілу')}
+      ${inGame ? `<button class="btn primary wide" id="gmCont">Продовжити гру</button>
+        <button class="btn wide" id="gmRules">📖 Правила</button>
+        <button class="btn danger wide" id="gmQuit">Здатися</button>` : '<button class="btn wide" id="mClose">Закрити</button>'}`);
+    const bind = (id, key, fn) => {
+      const el = $(id), upd = () => el.classList.toggle('on', !!S()[key]);
+      upd(); el.onclick = () => { fn(); upd(); };
+    };
+    bind('sMusic', 'music', toggleMusic); bind('sSfx', 'sfx', toggleSfx); bind('sHv', 'hv', toggleHv);
+    if (inGame) {
+      $('gmCont').onclick = UI.closeModal;
+      $('gmRules').onclick = () => UI.openRules();
+      $('gmQuit').onclick = () => { UI.closeModal(); B.Game.resign(); };
+    } else $('mClose').onclick = UI.closeModal;
+  };
 
   /* ---------------- Меню ---------------- */
   function setMode(m) {
@@ -2455,8 +2518,7 @@ button.rrow:active{transform:scale(.99)}
     $('tbAvatar').innerHTML = B.avatarHTML(B.user.name, B.user.photo, 30);
     $('tbName').textContent = B.user.name;
     $('tbUser').onclick = () => UI.show('screen-profile');
-    $('btnMusic').onclick = $('gmMusic').onclick = toggleMusic;
-    $('btnSfx').onclick = $('gmSfx').onclick = toggleSfx;
+    $('btnSettings').onclick = () => { B.audio.click(); UI.openSettings(false); };
     document.querySelectorAll('#modeSeg button, #modeSeg2 button').forEach((b) => (b.onclick = () => { B.audio.click(); setMode(b.dataset.mode); }));
     document.querySelectorAll('[data-back]').forEach((b) => (b.onclick = () => { B.audio.click(); UI.back(); }));
     $('mPlay').onclick = () => { B.audio.click(); UI.show('screen-locs'); };
@@ -2467,15 +2529,7 @@ button.rrow:active{transform:scale(.99)}
     $('mRating').onclick = () => { B.audio.click(); UI.show('screen-rating'); };
     $('ratTabs').querySelectorAll('button').forEach((b) => (b.onclick = () => { ratTab = b.dataset.t; renderRating(); }));
     $('modal').addEventListener('pointerdown', (e) => { if (e.target === $('modal')) UI.closeModal(); });
-    $('gmMenu').onclick = () => {
-      UI.modal(`<h3>Пауза</h3><p class="c">Вийти з партії? Це буде зараховано як поразка, ставку буде втрачено.</p>
-        <button class="btn primary wide" id="gmCont">Продовжити</button>
-        <button class="btn wide" id="gmRules">📖 Правила</button>
-        <button class="btn danger wide" id="gmQuit">Здатися</button>`);
-      $('gmCont').onclick = UI.closeModal;
-      $('gmRules').onclick = () => UI.openRules();
-      $('gmQuit').onclick = () => { UI.closeModal(); B.Game.resign(); };
-    };
+    $('gmMenu').onclick = () => UI.openSettings(true);
     // «розблокування» звуку на першу взаємодію
     const unlock = () => { B.audio.unlock(); };
     ['pointerdown', 'touchend', 'click', 'keydown'].forEach((n) => document.addEventListener(n, unlock, { passive: true }));
