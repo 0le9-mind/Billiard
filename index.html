@@ -260,6 +260,24 @@ button.rrow:active{transform:scale(.99)}
 #screen-game.land #fine button{width:42px;height:42px;font-size:22px}
 #screen-game.land #gmMenu{width:42px;height:42px;font-size:20px}
 
+/* Горизонтально: колонки не переповнюються — шкала сили стискається, а не виїжджає за екран */
+#screen-game.land #colL,#screen-game.land #colR{overflow:hidden;gap:6px}
+#screen-game.land #powerWrap{flex:1 1 0;min-height:0;overflow:visible}
+#screen-game.land #powerBar{min-height:40px}
+#screen-game.land #powerVal{line-height:1}
+#screen-game.land #powerWrap small{display:none}
+#screen-game.land #colL>#pl0,#screen-game.land #colR>#pl1{flex:none}
+#screen-game.land #spinWrap,#screen-game.land #fine,#screen-game.land #gmMenu{flex:none}
+@media (orientation:landscape) and (max-height:440px){
+  #screen-game.land .pi>span{display:none}
+  #screen-game.land .pl .avatar{width:32px!important;height:32px!important}
+  #screen-game.land .pi b{-webkit-line-clamp:1;font-size:11px}
+  #screen-game.land #spin{width:min(50px,calc(var(--gap,60px) - 8px));height:min(50px,calc(var(--gap,60px) - 8px))}
+  #screen-game.land #fine button{width:38px;height:38px;font-size:20px}
+  #screen-game.land #gmMenu{width:38px;height:38px}
+  #screen-game.land #fine{gap:6px}
+}
+
 </style>
 </head>
 <body>
@@ -1566,7 +1584,7 @@ button.rrow:active{transform:scale(.99)}
       const gap = Math.floor((cw - tw * V.s) / 2);
       scr.style.setProperty('--gap', Math.max(54, gap) + 'px');
       // у повноекранному режимі Telegram зверху бічних проміжків є його кнопки — залишаємо місце
-      scr.style.setProperty('--ctop', Math.max(saTop + 6, B.user && B.user.inTelegram ? 56 : 10) + 'px');
+      scr.style.setProperty('--ctop', Math.max(saTop + 6, B.user && B.user.inTelegram ? 46 : 8) + 'px');
     }
     sprites = {}; tableCache = null;
   };
