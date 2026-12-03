@@ -609,7 +609,7 @@ button.rrow:active{transform:scale(.99)}
 /* Звуковий рушій на Web Audio API: ефекти + генеративна лаунж-мелодія. Жодних аудіофайлів. */
 (function () {
   const B = (window.B = window.B || {});
-  let ctx = null, master, sfxBus, musicBus, reverb, noiseBuf;
+  let ctx = null, master, sfxBus, hitBus, musicBus, reverb, noiseBuf;
   let musicTimer = null, nextTime = 0, step = 0, started = false;
 
   function init() {
@@ -621,6 +621,7 @@ button.rrow:active{transform:scale(.99)}
     const comp = ctx.createDynamicsCompressor();
     master.connect(comp); comp.connect(ctx.destination);
     sfxBus = ctx.createGain(); sfxBus.connect(master);
+    hitBus = ctx.createGain(); hitBus.gain.value = 2.4; hitBus.connect(sfxBus);   // клацання куль мають бути виразнішими за решту ефектів
     musicBus = ctx.createGain(); musicBus.gain.value = 0; musicBus.connect(master);
 
     // шум
@@ -658,6 +659,25 @@ button.rrow:active{transform:scale(.99)}
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     o.connect(g); g.connect(dest || sfxBus); o.start(t); o.stop(t + dur + 0.03);
   };
+  /* Модальний резонанс: синус, що миттєво вдаряє й швидко згасає (імітація удару по твердому тілу) */
+  const modal = (t, freq, decay, gain, slideTo, dest) => {
+    const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + decay);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(gain, t + 0.0007);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + decay);
+    o.connect(g); g.connect(dest || hitBus); o.start(t); o.stop(t + decay + 0.02);
+  };
+  /* Широкосмуговий імпульс удару (кілька мілісекунд) */
+  const transient = (t, dur, freq, gain, dest) => {
+    const src = ctx.createBufferSource(); src.buffer = noiseBuf;
+    const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = freq * 0.6;
+    const bp = ctx.createBiquadFilter(); bp.type = 'peaking'; bp.frequency.value = freq; bp.gain.value = 6; bp.Q.value = 0.8;
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(bp); bp.connect(g); g.connect(dest || hitBus);
+    src.start(t, Math.random() * 0.5); src.stop(t + dur + 0.01);
+  };
   const ok = () => ctx && S().sfx && ctx.state !== 'closed';
 
   const A = (B.audio = {
@@ -666,31 +686,57 @@ button.rrow:active{transform:scale(.99)}
       if (ctx.state === 'suspended') ctx.resume();
       if (!started) { started = true; A.applyMusic(); }
     },
+    /* Удар кия: шкіряний наконечник по обтираній крейдою кулі — короткий сухий «тик» + глухий поштовх */
     cue(p) { // p: 0..1
       if (!ok()) return; const t = ctx.currentTime, v = 0.25 + p * 0.75;
-      noise(t, 0.05 + p * 0.04, 'bandpass', 1500 + p * 1800, 1.2, 0.9 * v);
-      tone(t, 170 + p * 60, 0.09, 'sine', 0.6 * v, sfxBus, 90);
-      tone(t, 2600, 0.03, 'triangle', 0.25 * v);
+      transient(t, 0.006 + 0.004 * p, 2800, 0.9 * v);
+      modal(t, 2300 + Math.random() * 200, 0.022, 0.30 * v);
+      modal(t, 950, 0.035, 0.32 * v);
+      modal(t, 190 + p * 40, 0.055, 0.55 * v, 120);
+      noise(t, 0.03, 'bandpass', 1400, 0.9, 0.12 * v, hitBus);
     },
+    /* Куля об кулю: важка смоляна куля — дуже коротке «клац», без дзвону */
     ball(v) { // v: 0..1 сила зіткнення
       if (!ok()) return; v = Math.min(1, Math.max(0.05, v)); const t = ctx.currentTime;
-      const f = 2300 + Math.random() * 300;
-      tone(t, f, 0.05 + v * 0.04, 'sine', 0.55 * v);
-      tone(t, f * 1.52, 0.035, 'sine', 0.3 * v);
-      tone(t, f * 2.4, 0.02, 'triangle', 0.15 * v);
-      noise(t, 0.015, 'highpass', 4000, 1, 0.35 * v);
+      const a = Math.pow(v, 0.8), j = 1 + (Math.random() - 0.5) * 0.08;
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600 + 7000 * v; lp.connect(hitBus);
+      transient(t, 0.004, 3200, 1.0 * a, lp);                    // різкий початок удару
+      modal(t, 2950 * j, 0.030, 0.55 * a, 0, lp);               // основні моди смоли — швидко згасають
+      modal(t, 4900 * j, 0.016, 0.30 * a * v, 0, lp);
+      modal(t, 1180 * j, 0.048, 0.34 * a, 0, lp);
+      modal(t, 7300 * j, 0.008, 0.12 * a * v, 0, lp);
+      modal(t, 330 * j, 0.032, 0.42 * Math.pow(v, 0.6), 0, lp); // «вага» кулі — низький стук
+      if (v > 0.45) { const t2 = t + 0.0016; transient(t2, 0.003, 4200, 0.4 * a, lp); modal(t2, 3400 * j, 0.02, 0.2 * a, 0, lp); }
     },
+    /* Куля об борт: щільна гума + дерев'яна рама — глухий «туп» */
     cushion(v) {
-      if (!ok()) return; v = Math.min(1, Math.max(0.05, v)); const t = ctx.currentTime;
-      noise(t, 0.09, 'lowpass', 380, 0.8, 0.7 * v);
-      tone(t, 150, 0.11, 'sine', 0.5 * v, sfxBus, 95);
+      if (!ok()) return; v = Math.min(1, Math.max(0.05, v)); const t = ctx.currentTime, a = Math.pow(v, 0.75);
+      noise(t, 0.07, 'lowpass', 420 + 500 * v, 0.7, 0.75 * a, hitBus);
+      modal(t, 125, 0.09, 0.62 * a, 72);
+      modal(t, 260, 0.05, 0.28 * a);
+      transient(t, 0.003, 1800, 0.22 * a);
+      modal(t, 1750, 0.014, 0.10 * a);
     },
+    /* Лузa: удар об щелепи → ковзання по жолобу → «клац» об кулі в приймачі */
     pocket() {
       if (!ok()) return; const t = ctx.currentTime;
-      tone(t, 130, 0.16, 'sine', 0.6, sfxBus, 70);
-      noise(t + 0.02, 0.12, 'lowpass', 500, 1, 0.5);
-      for (let i = 0; i < 4; i++) tone(t + 0.12 + i * 0.07, 900 - i * 120, 0.05, 'triangle', 0.14 - i * 0.025);
-      noise(t + 0.15, 0.35, 'bandpass', 700, 2, 0.12);
+      const pb = ctx.createGain(); pb.gain.value = 0.7; pb.connect(sfxBus);
+      noise(t, 0.045, 'bandpass', 650, 1.1, 0.5, pb);            // глухий удар у щелепи лузи
+      modal(t, 230, 0.07, 0.3, 130, pb);
+      modal(t, 95, 0.12, 0.25, 60, pb);
+      transient(t, 0.003, 1500, 0.15, pb);
+      // кочення по жолобу: гул із легкою пульсацією
+      const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 330; bp.Q.value = 1.6;
+      const g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+      lfo.frequency.value = 17 + Math.random() * 5; lg.gain.value = 0.12; lfo.connect(lg);
+      g.gain.setValueAtTime(0.0001, t + 0.06); g.gain.exponentialRampToValueAtTime(0.14, t + 0.16);
+      g.gain.setValueAtTime(0.14, t + 0.42); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.62);
+      lg.connect(g.gain); src.connect(bp); bp.connect(g); g.connect(pb);
+      src.start(t + 0.06, 0); src.stop(t + 0.66); lfo.start(t + 0.06); lfo.stop(t + 0.66);
+      // кінцевий «клац» — куля доїхала до інших куль у приймачі
+      const te = t + 0.58, lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3800; lp.connect(hitBus);
+      transient(te, 0.004, 2600, 0.28, lp); modal(te, 2700, 0.026, 0.18, 0, lp); modal(te, 1100, 0.04, 0.15, 0, lp); modal(te, 320, 0.03, 0.17, 0, lp);
     },
     click() { if (!ok()) return; tone(ctx.currentTime, 1200, 0.04, 'triangle', 0.18); },
     foul() { if (!ok()) return; const t = ctx.currentTime; tone(t, 220, 0.18, 'sawtooth', 0.15); tone(t + 0.14, 165, 0.25, 'sawtooth', 0.15); },
@@ -1250,11 +1296,38 @@ button.rrow:active{transform:scale(.99)}
     return best || { x: Rl.HEAD.x, y: H / 2 };
   }
 
+  /* Шкала навичок: 350→0.08, 750→0.26, 1000→0.36, 1500→0.51, 2500→0.73, 4000→0.88, 8550→0.99 */
+  const skillOf = (r) => Math.max(0, 1 - Math.exp(-(r - 200) / 1800));
+  B.skillOf = skillOf;
+  const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+
+  /* Оцінка удару «в голові»: справжня симуляція фізики + правила на копії столу */
+  function evalShot(state, balls, player, angle, power, spin) {
+    const bs = P.clone(balls), st = JSON.parse(JSON.stringify(state));
+    st.turn = player; st.hand = null;
+    const shot = P.newShot();
+    P.strike(bs[0], angle, power, spin[0], spin[1]);
+    P.simulate(bs, shot, null, 14);
+    const res = Rl.evaluate(st, bs, shot);
+    if (res.winner === player) return 1e4;
+    if (res.winner !== null && res.winner !== undefined) return -1e4;
+    const own = shot.pocketed.filter((id) => id !== 0).length;
+    if (res.foul) return -420 - (shot.cuePocketed ? 60 : 0);
+    if (res.keep) {          // хід триває: чим легший наступний удар, тим краще
+      const c = candidates(bs, bs[0].x, bs[0].y, Rl.legalTargets(st, bs, player));
+      return 160 + own * 25 + 140 * (c.length ? c[0].score : 0) + (c[1] ? 20 * c[1].score : 0);
+    }
+    // хід переходить: чим важче суперникові, тим краще (захист)
+    const c = candidates(bs, bs[0].x, bs[0].y, Rl.legalTargets(st, bs, st.turn));
+    return -50 - 130 * (c.length ? c[0].score : 0);
+  }
+
   /* Рішення бота. rating 350..8550 */
   B.AI = {
+    skillOf,
     plan(state, balls, player, rating, cueLv) {
-      const skill = Math.min(1, Math.max(0, (rating - 300) / 8300));
-      const maxPow = B.CUES[Math.min(9, cueLv - 1)].maxPower;
+      const skill = skillOf(rating), t0 = now(), budget = 70 + 280 * skill;
+      const cueDef = B.CUES[Math.min(9, cueLv - 1)], maxPow = cueDef.maxPower;
       const targets = Rl.legalTargets(state, balls, player);
       let place = null;
       if (state.hand) {
@@ -1262,39 +1335,63 @@ button.rrow:active{transform:scale(.99)}
         balls[0].x = place.x; balls[0].y = place.y;
       }
       const cue = balls[0];
-      let angle, power, spin = [0, 0];
+      const opts = [];       // {angle, power, spin, val}
+      const tryShot = (angle, power, spin) => {
+        power = Math.min(maxPow, Math.max(450, power));
+        opts.push({ angle, power, spin, val: evalShot(state, balls, player, angle, power, spin) });
+      };
+      const timeUp = () => opts.length > 0 && now() - t0 > budget;
+      const spinCap = Math.min(0.45, cueDef.spin);
 
       if (state.breaking) {
         const head = balls.filter((b) => b.id !== 0).sort((a, b) => a.x - b.x)[0];
-        angle = Math.atan2(head.y - cue.y, head.x - cue.x);
-        power = maxPow * lerp(0.82, 0.97, skill);
-        spin = [0, lerp(0.0, 0.15, skill)];
+        const a0 = Math.atan2(head.y - cue.y, head.x - cue.x);
+        if (skill < 0.2) tryShot(a0, maxPow * lerp(0.82, 0.92, skill / 0.2), [0, 0]);
+        else for (const off of [0, 0.012, -0.012]) for (const f of [0.88, 1.0]) { if (!timeUp()) tryShot(a0 + off, maxPow * f, [0, 0]); }
       } else {
         const cand = candidates(balls, cue.x, cue.y, targets);
-        if (cand.length) {
-          // слабші боти іноді вибирають не найкращий варіант
-          let pick = 0;
-          if (cand.length > 1 && Math.random() < (1 - skill) * 0.55) pick = Math.min(cand.length - 1, 1 + Math.floor(Math.random() * Math.min(3, cand.length - 1)));
-          const c = cand[pick];
-          angle = c.angle;
+        const K = 2 + Math.floor(skill * 7);
+        const seen = new Set();
+        for (const c of cand) {
+          if (seen.size >= K) break;
+          seen.add(c.tid + ':' + c.pi);
           const need = Math.sqrt(2 * 190 * (c.d1 + c.d2 * 1.25)) * (1.1 + (1 - c.cos) * 0.9) + 380;
-          power = Math.min(maxPow, Math.max(650, need));
-          // легкий накат на дальні удари для кращого положення
-          spin = [0, c.d2 > 500 ? 0.1 * skill : 0];
-        } else {
-          // захисний удар: найближча «законна» куля, середня сила
+          const pf = skill < 0.15 ? [1] : skill < 0.45 ? [1, 1.3] : [0.85, 1, 1.3];
+          const sp = skill < 0.3 ? [[0, 0]] : skill < 0.55 ? [[0, 0], [0, spinCap]] : [[0, 0], [0, spinCap], [0, -spinCap]];
+          for (const f of pf) for (const s of sp) { if (!timeUp()) tryShot(c.angle, need * f, s); }
+        }
+        // захисні удари: коли немає чистого забивання або бот достатньо вправний
+        if (!cand.length || skill > 0.35) {
+          const legal = balls.filter((b) => !b.pocketed && b.id !== 0 && targets.includes(b.id))
+            .sort((a, b) => Math.hypot(a.x - cue.x, a.y - cue.y) - Math.hypot(b.x - cue.x, b.y - cue.y)).slice(0, cand.length ? 2 : 4);
+          for (const tg of legal) {
+            const d = Math.hypot(tg.x - cue.x, tg.y - cue.y);
+            const clear = !balls.some((o) => !o.pocketed && o.id !== 0 && o.id !== tg.id && segDist(o.x, o.y, cue.x, cue.y, tg.x, tg.y) < 2 * R - 1);
+            if (!clear) continue;
+            const ang = Math.atan2(tg.y - cue.y, tg.x - cue.x);
+            for (const pw of [500 + d * 0.35, 900 + d * 0.5]) if (!timeUp()) tryShot(ang, pw, [0, 0]);
+          }
+        }
+        if (!opts.length) { // запасний варіант: просто найближча «законна» куля
           const tg = balls.filter((b) => !b.pocketed && targets.includes(b.id))
             .sort((a, b) => Math.hypot(a.x - cue.x, a.y - cue.y) - Math.hypot(b.x - cue.x, b.y - cue.y))[0] || balls.find((b) => !b.pocketed && b.id !== 0);
-          angle = Math.atan2(tg.y - cue.y, tg.x - cue.x);
-          power = Math.min(maxPow, 700 + Math.hypot(tg.x - cue.x, tg.y - cue.y) * 0.45);
+          opts.push({ angle: Math.atan2(tg.y - cue.y, tg.x - cue.x), power: Math.min(maxPow, 700 + Math.hypot(tg.x - cue.x, tg.y - cue.y) * 0.45), spin: [0, 0], val: 0 });
         }
       }
-      // похибка за рейтингом
-      const sdDeg = lerp(3.4, 0.1, Math.pow(skill, 0.8));
-      angle += gauss() * sdDeg * Math.PI / 180;
-      power *= 1 + gauss() * (1 - skill) * 0.07;
+
+      // вибір: найкращий; слабші боти іноді помиляються у виборі
+      opts.sort((a, b) => b.val - a.val);
+      let pick = 0;
+      const mistake = Math.pow(1 - skill, 2) * 0.35;
+      if (opts.length > 1 && opts[0].val < 1e4 && Math.random() < mistake) pick = 1 + Math.floor(Math.random() * Math.min(2, opts.length - 1));
+      const o = opts[pick];
+
+      // виконання: похибка залежить від рейтингу (0.04° у майстрів … 1.6° у новачків)
+      const sdDeg = 0.04 + 1.9 * Math.pow(1 - skill, 3);
+      const angle = o.angle + gauss() * sdDeg * Math.PI / 180;
+      let power = o.power * (1 + gauss() * (0.01 + (1 - skill) * 0.06));
       power = Math.min(maxPow, Math.max(400, power));
-      return { angle, power, spin, place };
+      return { angle, power, spin: o.spin, place };
     }
   };
 })();
