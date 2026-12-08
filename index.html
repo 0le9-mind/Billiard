@@ -278,34 +278,43 @@ button.rrow:active{transform:scale(.99)}
   #screen-game.land #fine{gap:6px}
 }
 
+/* Вибір мови */
+.langBox{margin:10px 0 12px}
+.langT{font-weight:700;font-size:14px;margin-bottom:8px;color:#e6f2f6}
+.langGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lang{display:flex;align-items:center;gap:8px;padding:10px 10px;border-radius:12px;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#e6f2f6;font-size:14px;font-weight:600;text-align:left;cursor:pointer}
+.lang span{font-size:20px;line-height:1}
+.lang.on{border-color:#f5c542;background:rgba(245,197,66,.16);color:#fff}
+@media (max-height:480px){.langGrid{grid-template-columns:repeat(3,1fr)}.lang{padding:6px 8px;font-size:12px;gap:5px}.lang span{font-size:16px}.langBox{margin:6px 0 8px}}
+
 </style>
 </head>
 <body>
 
 <!-- Верхня панель (поза грою) -->
 <header id="topbar">
-  <button class="user" id="tbUser" aria-label="Профіль"><span id="tbAvatar"></span><span class="uname" id="tbName"></span></button>
+  <button class="user" id="tbUser" data-i18n-aria="ariaProfile" aria-label="Профіль"><span id="tbAvatar"></span><span class="uname" id="tbName"></span></button>
   <div class="chips" id="tbChips"><span class="coin">🪙</span><b id="chipsVal">0</b></div>
-  <div class="toggles"><button class="ic" id="btnSettings" aria-label="Налаштування">⚙</button></div>
+  <div class="toggles"><button class="ic" id="btnSettings" data-i18n-aria="ariaSettings" aria-label="Налаштування">⚙</button></div>
 </header>
 
 <!-- ГОЛОВНЕ МЕНЮ -->
 <section class="screen active" id="screen-menu">
-  <div class="logo"><div class="ball8">8</div><h1>Більярд<small>8 Ball · 9 Ball</small></h1></div>
+  <div class="logo"><div class="ball8">8</div><h1><span data-i18n="title">Більярд</span><small>8 Ball · 9 Ball</small></h1></div>
   <div class="seg" id="modeSeg">
-    <button data-mode="8" class="on">Вісімка</button>
-    <button data-mode="9">Дев'ятка</button>
+    <button data-mode="8" class="on" data-i18n="mode8">Вісімка</button>
+    <button data-mode="9" data-i18n="mode9">Дев'ятка</button>
   </div>
   <div class="menu">
-    <button class="big primary" id="mPlay">🎱 Грати проти ботів</button>
-    <button class="big" id="mFriend">👥 Гра з другом <small>на 50 🪙</small></button>
+    <button class="big primary" id="mPlay" data-i18n="mPlay">🎱 Грати проти ботів</button>
+    <button class="big" id="mFriend"><span data-i18n="mFriend">👥 Гра з другом</span> <small data-i18n="mFriendSub">на 50 🪙</small></button>
     <div class="row2">
-      <button class="big" id="mShop">🏆 Магазин київ</button>
-      <button class="big" id="mProfile">👤 Профіль</button>
+      <button class="big" id="mShop" data-i18n="mShop">🏆 Магазин київ</button>
+      <button class="big" id="mProfile" data-i18n="mProfile">👤 Профіль</button>
     </div>
     <div class="row2">
-      <button class="big" id="mRating">🏅 Рейтинг</button>
-      <button class="big ghost" id="mRules">📖 Правила</button>
+      <button class="big" id="mRating" data-i18n="mRating">🏅 Рейтинг</button>
+      <button class="big ghost" id="mRules" data-i18n="mRules">📖 Правила</button>
     </div>
   </div>
   <p class="ver" id="verLine"></p>
@@ -313,33 +322,33 @@ button.rrow:active{transform:scale(.99)}
 
 <!-- ЛОКАЦІЇ -->
 <section class="screen" id="screen-locs">
-  <div class="head"><button class="back" data-back>‹</button><h2>Локації</h2><div class="seg small" id="modeSeg2"><button data-mode="8">8</button><button data-mode="9">9</button></div></div>
+  <div class="head"><button class="back" data-back>‹</button><h2 data-i18n="tLocs">Локації</h2><div class="seg small" id="modeSeg2"><button data-mode="8">8</button><button data-mode="9">9</button></div></div>
   <div class="progress" id="locProgress"></div>
   <div class="locs" id="locList"></div>
 </section>
 
 <!-- МАГАЗИН -->
 <section class="screen" id="screen-shop">
-  <div class="head"><button class="back" data-back>‹</button><h2>Магазин київ</h2></div>
+  <div class="head"><button class="back" data-back>‹</button><h2 data-i18n="tShop">Магазин київ</h2></div>
   <div class="cues" id="cueList"></div>
 </section>
 
 <!-- ПРОФІЛЬ -->
 <section class="screen" id="screen-profile">
-  <div class="head"><button class="back" data-back>‹</button><h2>Профіль</h2></div>
+  <div class="head"><button class="back" data-back>‹</button><h2 data-i18n="tProfile">Профіль</h2></div>
   <div class="profile" id="profileBox"></div>
 </section>
 
 <!-- РЕЙТИНГ -->
 <section class="screen" id="screen-rating">
-  <div class="head"><button class="back" data-back>‹</button><h2>Рейтинг</h2></div>
-  <div class="seg small wide" id="ratTabs"><button data-t="p" class="on">Гравці</button><button data-t="b">Боти</button></div>
+  <div class="head"><button class="back" data-back>‹</button><h2 data-i18n="tRating">Рейтинг</h2></div>
+  <div class="seg small wide" id="ratTabs"><button data-t="p" class="on" data-i18n="ratPlayers">Гравці</button><button data-t="b" data-i18n="ratBots">Боти</button></div>
   <div id="ratingBox"></div>
 </section>
 
 <!-- ГРА З ДРУГОМ -->
 <section class="screen" id="screen-friend">
-  <div class="head"><button class="back" data-back id="friendBack">‹</button><h2>Гра з другом</h2></div>
+  <div class="head"><button class="back" data-back id="friendBack">‹</button><h2 data-i18n="tFriend">Гра з другом</h2></div>
   <div class="friend" id="friendBox"></div>
 </section>
 
@@ -353,26 +362,515 @@ button.rrow:active{transform:scale(.99)}
     <div id="powerWrap">
       <span id="powerVal">0</span>
       <div id="powerBar"><div id="powerFill"></div><div id="powerKnob"></div></div>
-      <small>сила</small>
+      <small data-i18n="power">сила</small>
     </div>
-    <div id="spinWrap"><canvas id="spin"></canvas><small>підкрутка</small></div>
+    <div id="spinWrap"><canvas id="spin"></canvas><small data-i18n="spinL">підкрутка</small></div>
   </div>
 
   <div id="colR">
     <div class="pl right" id="pl1"><div id="p1av"></div><div class="pi"><b id="p1name"></b><span id="p1sub"></span><div class="tray" id="p1tray"></div></div></div>
     <div id="nineRow"></div>
-    <div id="fine"><button id="fineL" aria-label="Повернути ліворуч">⟲</button><button id="fineR" aria-label="Повернути праворуч">⟳</button></div>
-    <button class="ic" id="gmMenu" aria-label="Налаштування">⚙</button>
+    <div id="fine"><button id="fineL" data-i18n-aria="ariaLeft" aria-label="Повернути ліворуч">⟲</button><button id="fineR" data-i18n-aria="ariaRight" aria-label="Повернути праворуч">⟳</button></div>
+    <button class="ic" id="gmMenu" data-i18n-aria="ariaSettings" aria-label="Налаштування">⚙</button>
   </div>
 
   <div id="midInfo"><span id="turnTxt"></span><span id="modeTag"></span><span id="stakeTag"></span></div>
   <div id="toast"></div>
-  <div id="rotateHint">📱↻ Поверніть телефон горизонтально — стіл буде більшим</div>
+  <div id="rotateHint" data-i18n="rotate">📱↻ Поверніть телефон горизонтально — стіл буде більшим</div>
 </section>
 
 <!-- Модальне вікно -->
 <div id="modal" class="hidden"><div class="card" id="modalCard"></div></div>
 
+<script>
+/* Мови: ядро. Словники — у js/lang/*.js (B.L.<код>) */
+(function () {
+  const B = (window.B = window.B || {});
+  const L = (B.L = B.L || {});
+
+  B.LANGS = [
+    { code: 'uk', name: 'Українська', flag: '🇺🇦' },
+    { code: 'en', name: 'English', flag: '🇬🇧' },
+    { code: 'es', name: 'Español', flag: '🇪🇸' },
+    { code: 'fr', name: 'Français', flag: '🇫🇷' },
+    { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
+    { code: 'pt', name: 'Português', flag: '🇵🇹' }
+  ];
+  const LKEY = 'ua_billiard_lang';
+  let lang = 'uk';
+  try { const s = localStorage.getItem(LKEY); if (s && B.LANGS.some((l) => l.code === s)) lang = s; } catch (e) { /* без збереження */ }
+
+  B.lang = () => lang;
+  B.setLang = (code) => {
+    if (!B.LANGS.some((l) => l.code === code)) return;
+    lang = code;
+    try { localStorage.setItem(LKEY, code); } catch (e) { /* ignore */ }
+    document.documentElement.lang = code;
+    B.applyI18n();
+  };
+
+  /* B.t('ключ', {змінна: значення}) — підставляє {змінна}; запасний варіант — українська */
+  B.t = (k, v) => {
+    let s = L[lang] && L[lang][k];
+    if (s == null) s = L.uk && L.uk[k];
+    if (s == null) return k;
+    return v ? s.replace(/\{(\w+)\}/g, (m, n) => (v[n] != null ? v[n] : m)) : s;
+  };
+
+  /* data-i18n="ключ" (текст), data-i18n-aria="ключ" (aria-label) */
+  B.applyI18n = () => {
+    document.querySelectorAll('[data-i18n]').forEach((e) => { e.textContent = B.t(e.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-aria]').forEach((e) => e.setAttribute('aria-label', B.t(e.dataset.i18nAria)));
+    document.title = B.t('appTitle');
+  };
+
+  /* Імена ботів: кирилицею — лише українською; в інших мовах — латиницею */
+  const LAT = {
+    'Інокентій Багряний': 'Innokenty Bahryany', 'Максим Задуба': 'Maksym Zaduba', 'Іван Перебийніс': 'Ivan Perebyinis', 'Альберт Краснохін': 'Albert Krasnokhin',
+    'Вацлав Новак': 'Václav Novák', 'Петра Свободова': 'Petra Svobodová', 'Томаш Дворжак': 'Tomáš Dvořák', 'Ярослав Черни': 'Jaroslav Černý',
+    'Йоганн Фоґт': 'Johann Vogt', 'Матіас Бюхель': 'Matthias Büchel', 'Ельке Марксер': 'Elke Marxer', 'Райнер Ґассер': 'Rainer Gasser',
+    'Ліна Келлер': 'Lina Keller', 'Урс Штайнер': 'Urs Steiner', 'Фабіан Ціммерман': 'Fabian Zimmermann', 'Мартін Бауманн': 'Martin Baumann',
+    'Клаус Айхер': 'Klaus Eicher', 'Гайке Фогель': 'Heike Vogel', 'Дітер Шмід': 'Dieter Schmid', 'Ульріх Віммер': 'Ulrich Wimmer',
+    'Жуан Силва': 'João Silva', 'Інеш Феррейра': 'Inês Ferreira', 'Тіагу Кошта': 'Tiago Costa', 'Рікарду Мендеш': 'Ricardo Mendes',
+    'Оливер Грант': 'Oliver Grant', 'Шарлотта Блейк': 'Charlotte Blake', 'Гарольд Пембрук': 'Harold Pembroke', 'Едвард Лоусон': 'Edward Lawson',
+    'Етьєн Леклер': 'Étienne Leclerc', 'Камілла Дюбуа': 'Camille Dubois', 'Жюльєн Моро': 'Julien Moreau', 'Анрі Бофор': 'Henri Beaufort',
+    'Карлос Ремірес': 'Carlos Ramírez', 'Меґан Холлоуей': 'Megan Holloway', 'Ділан Ривера': 'Dylan Rivera', 'Тоні Маркес': 'Tony Márquez',
+    'Джек Макензі': 'Jack McKenzie', 'Ґрейс Салліван': 'Grace Sullivan', 'Ліам О\'Брайєн': 'Liam O\'Brien', 'Ной Бекер': 'Noah Baker',
+    'Лі Вей': 'Li Wei', 'Чень Мейлін': 'Chen Meilin', 'Чжан Хао': 'Zhang Hao', 'Ван Цзюнь': 'Wang Jun',
+    'Арджун Кападія': 'Arjun Kapadia', 'Прія Шарма': 'Priya Sharma', 'Вікрам Сінгх': 'Vikram Singh', 'Раджеш Мехта': 'Rajesh Mehta'
+  };
+  B.botName = (uk) => (lang === 'uk' ? uk : LAT[uk] || uk);
+
+  /* Повідомлення правил — це серіалізовані коди {k, ...}; текст будується під мову того, хто дивиться */
+  B.msgText = (m, viewer) => {
+    if (!m) return '';
+    if (typeof m === 'string') return m;
+    const reason = (r, n) => B.t('fr_' + r, { n });
+    switch (m.k) {
+      case 'foul': return B.t('foul', { r: reason(m.r, m.n) });
+      case 'eightFoul': return B.t('eightFoul', { r: reason(m.r, m.n) });
+      case 'groups': return B.t(m.who === viewer ? 'groupYou' : 'groupOpp', { g: B.t(m.g === 'solid' ? 'gSolid' : 'gStripe') });
+      default: return B.t(m.k);
+    }
+  };
+
+  document.documentElement.lang = lang;
+})();
+
+</script>
+<script>
+(function () {
+  const B = (window.B = window.B || {}); B.L = B.L || {};
+  B.L.uk = {
+    appTitle: 'Більярд — 8 Ball & 9 Ball',
+    title: 'Більярд', close: 'Закрити', ok: 'Ок', player: 'Гравець',
+    mode8: 'Вісімка', mode9: 'Дев\'ятка',
+    ariaProfile: 'Профіль', ariaSettings: 'Налаштування', ariaLeft: 'Повернути ліворуч', ariaRight: 'Повернути праворуч',
+    mPlay: '🎱 Грати проти ботів', mFriend: '👥 Гра з другом', mFriendSub: 'на 50 🪙', mShop: '🏆 Магазин київ', mProfile: '👤 Профіль', mRating: '🏅 Рейтинг', mRules: '📖 Правила',
+    tLocs: 'Локації', tShop: 'Магазин київ', tProfile: 'Профіль', tRating: 'Рейтинг', tFriend: 'Гра з другом',
+    ratPlayers: 'Гравці', ratBots: 'Боти',
+    power: 'сила', spinL: 'підкрутка', rotate: '📱↻ Поверніть телефон горизонтально — стіл буде більшим',
+    outside: 'Відкрито поза Telegram — гостьовий режим',
+    // налаштування
+    setTitle: '⚙ Налаштування', sMusic: '🎵 Музика', sMusicSub: 'фонова лаунж-мелодія', sSfx: '🔊 Звуки гри', sSfxSub: 'удари, кулі, лузи',
+    sHv: '👁 Покращена видимість', sHvSub: 'яскраві лузи та товща лінія прицілу', sLang: '🌐 Мова',
+    gCont: 'Продовжити гру', gRules: '📖 Правила', gQuit: 'Здатися',
+    bonus: '🎁 Безкоштовний бонус +{n} 🪙',
+    // локації
+    locProg: 'Перемог: <b>{w}</b> · наступна локація «{name}» — <b>{w} / {n}</b> перемог',
+    locProgAll: 'Перемог: <b>{w}</b> · усі локації відкрито 🎉',
+    locRating: 'Рейтинг {r}', locNeed: '{w} / {n} перемог', locNeedToast: 'Потрібно {n} перемог (зараз {w})',
+    oppStake: 'Внесок {a} → нагорода {b}', oppPlay: 'Грати', oppPoor: 'Мало 🪙',
+    // магазин
+    shLvl: 'Рівень {n} · {name}', shEq: '✔ Обрано', shPick: 'Обрати', shBuy: 'Купити',
+    stLen: 'Довжина прогнозу', stPow: 'Сила удару', stSpin: 'Підкрутка', stAcc: 'Точність', shHint: 'Підказка: {p}',
+    pr1: 'траєкторія прицільної кулі', pr2: '+ відхилення битка', pr3: '+ відскок битка від борту',
+    shLack: 'Не вистачає {n} 🪙',
+    // профіль
+    pBadge: '🏅 Рейтинг {n}', pNoUser: 'username не вказано', pGuest: 'Гість (поза Telegram)', pOpen: 'Профіль у Telegram', pShare: 'Поділитися',
+    pChips: '🪙 фішок', pWins: 'перемог', pLosses: 'поразок', pGames: 'ігор', pCue: 'Обраний кий', pLocs: 'Відкрито локацій',
+    pTo: 'До «{name}»', pProg: 'Прогрес', pAll: 'усе відкрито', pPct: 'Процент перемог',
+    shareProfile: 'Мій профіль — грай зі мною в більярд! 🎱',
+    // рейтинг
+    ratHead: 'Ваш рейтинг <b>{r}</b> · місце <b>{p}</b> із {n}', ratTg: 'профіль Telegram', ratNoUn: 'без @username',
+    ratScore: ' · рахунок {w}:{l}', ratYou: ' (ви)', ratMine: 'ваш рейтинг',
+    ratEmpty: 'Тут з\'являться друзі, з якими ви зіграєте. Натисніть на гравця — відкриється його профіль у Telegram.',
+    noPublic: 'У цього гравця немає публічного @username',
+    // гра
+    handHead: 'Можна перемістити биток (за лінією)', handAny: 'Куля в руках — поставте биток куди завгодно', noPlace: 'Биток не можна ставити сюди',
+    timeout: 'Час вийшов — хід переходить', trBreak: 'розбиття', trOpen: 'відкритий стіл', trSolid: 'суцільні', trStripe: 'смугасті',
+    yourTurn: 'Ваш хід', turnOf: 'Хід: {name}',
+    whyResign: 'Ви здалися', whyLeft: 'Суперник покинув гру', whyLink: 'Зв\'язок із суперником втрачено',
+    // повідомлення правил
+    foul: 'Фол: {r}.', fr_cue: 'биток у лузі', fr_nohit: 'не торкнулись жодної кулі', fr_low: 'першим має бути шар №{n}', fr_wrong: 'невірний перший шар', fr_cush: 'жодна куля не торкнулась борту',
+    nineWon: 'Дев\'ятку забито!', eightWon: 'Чорну вісімку забито!', eightFoul: 'Вісімка забита з фолом ({r}).', eightEarly: 'Вісімку забито передчасно.',
+    groupYou: 'Ви граєте {g}.', groupOpp: 'Суперник грає {g}.', gSolid: 'суцільними (1–7)', gStripe: 'смугастими (9–15)',
+    // матчі
+    noChipsT: 'Недостатньо фішок', noChipsB: 'Потрібно {n} 🪙 для цього столу.',
+    rWin: 'Перемога!', rLose: 'Поразка', rUnlock: '🔓 Відкрито локацію «{name}»!', rBal: 'Баланс: {c} 🪙 · Перемог: {w}',
+    rPeer: '✈️ Профіль {name} у Telegram', rAgain: 'Реванш', rMenu: 'До меню',
+    fCreateT: 'Створити партію', fStake: 'Ставка: <b>50 🪙</b> з кожного. Переможець +50, програвший −50.',
+    fNeed: 'Потрібно щонайменше 50 🪙 (зараз {n}).', fCreate: '🔗 Створити посилання-запрошення',
+    fJoinT: 'Приєднатися за кодом', fCodePh: 'Вставте посилання або код (напр. r8abc123)', fJoin: 'Приєднатися',
+    fNoCode: 'Не знайдено код кімнати у тексті.', fCreating: 'Створюю кімнату…', fNetErr: 'Помилка мережі: {e}', fNetErrDef: 'не вдалося створити кімнату',
+    fWait: '{mode} · очікуємо друга', fWaitInfo: 'Надішліть посилання другові. Не закривайте цей екран, доки він не приєднається.',
+    fCopy: 'Копіювати', fCopied: 'Скопійовано ✔', fShare: 'Поділитися в Telegram', fCancel: 'Скасувати',
+    fShareMsg: 'Грай зі мною в більярд 🎱 ({mode}, ставка 50 🪙)',
+    fRejGuest: 'У вас недостатньо фішок (потрібно 50).', fRejHost: 'У господаря недостатньо фішок.', fRejected: 'Кімнату відхилено.',
+    fBadCode: 'Невірний код кімнати.', fNeedPlay: 'Потрібно щонайменше 50 🪙, щоб грати з другом.', fConnecting: 'Підключаюсь до друга…',
+    fGone: 'Кімнату не знайдено або друг уже закрив її. Попросіть нове посилання.', fNoChips: 'Недостатньо фішок.',
+    unfinT: 'Незавершена гра', unfinB: 'Минулу гру з другом було перервано — її зараховано як поразку (−50 🪙).',
+    netLoad: 'Не вдалося завантажити мережевий модуль. Перевірте інтернет.',
+    // правила
+    rulesT: '📖 Правила гри', tabE: 'Нагороди та керування',
+    rules8: '<h4>Мета</h4><p>Забити всі кулі своєї групи (суцільні 1–7 або смугасті 9–15), а потім чорну <b>№8</b>.</p><h4>Розбиття</h4><p>Розбиття виконує перший гравець (биток можна поставити за лінією). Забита на розбитті «вісімка» повертається на стіл. Якщо на розбитті нічого не забито — хід переходить без фолу.</p><h4>Розподіл груп</h4><p>Стіл відкритий, доки хтось не забиває першу кулю (не №8) після розбиття — ця група стає вашою, а суперник отримує протилежну.</p><h4>Хід</h4><p>Забили свою кулю без фолу — б\'єте далі. Не забили або забили чужу — хід переходить.</p><h4>Фоли</h4><ul><li>Биток забито в лузу.</li><li>Перший дотик — не до кулі своєї групи (до «вісімки» — лише коли вся група забита).</li><li>Жодного дотику до кулі (промах).</li><li>Після дотику жодна куля не забита і не торкнулась борту.</li></ul><p>Після фолу суперник отримує <b>кулю в руках</b> — ставить биток де завгодно.</p><h4>Перемога і поразка</h4><p>Ви виграєте, забивши №8 після всієї своєї групи без фолу. Програєте, якщо №8 забито раніше, разом із фолом (наприклад, биток у лузу) або при здачі.</p>',
+    rules9: '<h4>Мета</h4><p>Куль 9 (№1–9). Першим торкатись потрібно <b>найменшої кулі на столі</b>. Виграє той, хто забив <b>№9</b> легальним ударом.</p><h4>Розбиття</h4><p>Першим має бути торкнутий шар №1. Якщо на розбитті забито №9 — перемога.</p><h4>Хід</h4><p>Забили будь-яку кулю без фолу — б\'єте далі. Якщо ні — хід переходить.</p><h4>Комбінації</h4><p>Дев\'ятку можна забити після першого дотику до найменшої кулі: прямо, комбінацією або «вдалим» відскоком — усе це перемога, якщо удар без фолу.</p><h4>Фоли</h4><ul><li>Биток у лузі.</li><li>Перший дотик не до найменшої кулі.</li><li>Промах або жодна куля не забита/не торкнулась борту після дотику.</li></ul><p>Після фолу суперник ставить биток де завгодно. Якщо №9 забито з фолом — вона повертається на стіл.</p>',
+    rulesE: '<h4>Економіка</h4><ul><li>Старт: <b>50 🪙</b> та кий 1-го рівня.</li><li>Проти ботів: кожен вносить ставку, переможець забирає банк (нагорода = 2 × ставка).</li><li>Гра з другом: перемога <b>+50 🪙</b>, поразка <b>−50 🪙</b>. Потрібно мати щонайменше 50 🪙.</li><li>Вихід із гри під час партії зараховується як поразка.</li><li>Нові локації відкриваються за кількістю перемог ({city} — {n}).</li></ul><h4>Керування</h4><ul><li><b>Прицілювання:</b> проведіть пальцем по столу; кнопки ⟲ ⟳ — тонке налаштування.</li><li><b>Сила:</b> потягніть повзунок ліворуч вниз і відпустіть.</li><li><b>Підкрутка:</b> червона точка на білому колі (накат/відтяжка, бокова). Подвійний тап — скинути.</li><li><b>Куля в руках:</b> перетягніть биток у зручне місце.</li><li>Кращі киї — довший прогноз траєкторії куль, сильніший удар, більше підкрутки, точніший удар. Лінія прицілу до першого контакту доступна з усіма киями.</li></ul>',
+    // кии
+    cue1: 'Новачок', cue2: 'Клен', cue3: 'Ясен', cue4: 'Горіх', cue5: 'Ебен', cue6: 'Карбон', cue7: 'Золотий', cue8: 'Рубіновий', cue9: 'Діамантовий', cue10: 'Легенда',
+    // локації
+    loc_lviv: 'Львів', loc_prague: 'Прага', loc_vaduz: 'Вадуц', loc_zurich: 'Цюріх', loc_stuttgart: 'Штутгарт', loc_porto: 'Порту', loc_london: 'Лондон', loc_paris: 'Париж', loc_miami: 'Майамі', loc_melbourne: 'Мельбурн', loc_beijing: 'Пекін', loc_delhi: 'Делі',
+    tag_lviv: 'Кав\'ярня в старому місті', tag_prague: 'Бар на Влтаві', tag_vaduz: 'Клуб біля альпійських вершин', tag_zurich: 'Приватний салон над озером', tag_stuttgart: 'Автомобільний клуб', tag_porto: 'Погріб з портвейном',
+    tag_london: 'Паб біля Темзи', tag_paris: 'Салон біля Ейфелевої вежі', tag_miami: 'Пляжний клуб', tag_melbourne: 'Рівер-клуб', tag_beijing: 'Імператорський зал', tag_delhi: 'Палац махараджі'
+  };
+})();
+
+</script>
+<script>
+(function () {
+  const B = (window.B = window.B || {}); B.L = B.L || {};
+  B.L.en = {
+    appTitle: 'Billiards — 8 Ball & 9 Ball',
+    title: 'Billiards', close: 'Close', ok: 'OK', player: 'Player',
+    mode8: '8 Ball', mode9: '9 Ball',
+    ariaProfile: 'Profile', ariaSettings: 'Settings', ariaLeft: 'Rotate left', ariaRight: 'Rotate right',
+    mPlay: '🎱 Play vs bots', mFriend: '👥 Play with a friend', mFriendSub: 'for 50 🪙', mShop: '🏆 Cue shop', mProfile: '👤 Profile', mRating: '🏅 Rating', mRules: '📖 Rules',
+    tLocs: 'Locations', tShop: 'Cue shop', tProfile: 'Profile', tRating: 'Rating', tFriend: 'Play with a friend',
+    ratPlayers: 'Players', ratBots: 'Bots',
+    power: 'power', spinL: 'spin', rotate: '📱↻ Rotate your phone to landscape — the table will be bigger',
+    outside: 'Opened outside Telegram — guest mode',
+    setTitle: '⚙ Settings', sMusic: '🎵 Music', sMusicSub: 'background lounge melody', sSfx: '🔊 Game sounds', sSfxSub: 'hits, balls, pockets',
+    sHv: '👁 Better visibility', sHvSub: 'bright pockets and a thicker aim line', sLang: '🌐 Language',
+    gCont: 'Resume game', gRules: '📖 Rules', gQuit: 'Resign',
+    bonus: '🎁 Free bonus +{n} 🪙',
+    locProg: 'Wins: <b>{w}</b> · next location “{name}” — <b>{w} / {n}</b> wins',
+    locProgAll: 'Wins: <b>{w}</b> · all locations unlocked 🎉',
+    locRating: 'Rating {r}', locNeed: '{w} / {n} wins', locNeedToast: '{n} wins needed (you have {w})',
+    oppStake: 'Stake {a} → prize {b}', oppPlay: 'Play', oppPoor: 'Not enough 🪙',
+    shLvl: 'Level {n} · {name}', shEq: '✔ Selected', shPick: 'Select', shBuy: 'Buy',
+    stLen: 'Prediction length', stPow: 'Shot power', stSpin: 'Spin', stAcc: 'Accuracy', shHint: 'Guide: {p}',
+    pr1: 'target ball path', pr2: '+ cue ball deflection', pr3: '+ cue ball cushion bounce',
+    shLack: 'You need {n} more 🪙',
+    pBadge: '🏅 Rating {n}', pNoUser: 'no username set', pGuest: 'Guest (outside Telegram)', pOpen: 'Telegram profile', pShare: 'Share',
+    pChips: '🪙 chips', pWins: 'wins', pLosses: 'losses', pGames: 'games', pCue: 'Selected cue', pLocs: 'Locations unlocked',
+    pTo: 'To “{name}”', pProg: 'Progress', pAll: 'all unlocked', pPct: 'Win rate',
+    shareProfile: 'My profile — play billiards with me! 🎱',
+    ratHead: 'Your rating <b>{r}</b> · rank <b>{p}</b> of {n}', ratTg: 'Telegram profile', ratNoUn: 'no @username',
+    ratScore: ' · score {w}:{l}', ratYou: ' (you)', ratMine: 'your rating',
+    ratEmpty: 'Friends you play with will appear here. Tap a player to open their Telegram profile.',
+    noPublic: 'This player has no public @username',
+    handHead: 'You can move the cue ball (behind the line)', handAny: 'Ball in hand — place the cue ball anywhere', noPlace: 'You can’t place the cue ball here',
+    timeout: 'Time’s up — turn passes', trBreak: 'break', trOpen: 'open table', trSolid: 'solids', trStripe: 'stripes',
+    yourTurn: 'Your turn', turnOf: 'Turn: {name}',
+    whyResign: 'You resigned', whyLeft: 'Your opponent left the game', whyLink: 'Connection to your opponent was lost',
+    foul: 'Foul: {r}.', fr_cue: 'cue ball pocketed', fr_nohit: 'no ball was hit', fr_low: 'ball №{n} must be hit first', fr_wrong: 'wrong ball hit first', fr_cush: 'no ball reached a cushion',
+    nineWon: 'The 9 ball is pocketed!', eightWon: 'The black 8 is pocketed!', eightFoul: 'The 8 ball was pocketed with a foul ({r}).', eightEarly: 'The 8 ball was pocketed too early.',
+    groupYou: 'You play {g}.', groupOpp: 'Your opponent plays {g}.', gSolid: 'solids (1–7)', gStripe: 'stripes (9–15)',
+    noChipsT: 'Not enough chips', noChipsB: 'You need {n} 🪙 for this table.',
+    rWin: 'Victory!', rLose: 'Defeat', rUnlock: '🔓 Location “{name}” unlocked!', rBal: 'Balance: {c} 🪙 · Wins: {w}',
+    rPeer: '✈️ {name}’s Telegram profile', rAgain: 'Rematch', rMenu: 'To menu',
+    fCreateT: 'Create a game', fStake: 'Stake: <b>50 🪙</b> each. Winner +50, loser −50.',
+    fNeed: 'You need at least 50 🪙 (you have {n}).', fCreate: '🔗 Create invite link',
+    fJoinT: 'Join with a code', fCodePh: 'Paste a link or code (e.g. r8abc123)', fJoin: 'Join',
+    fNoCode: 'No room code found in the text.', fCreating: 'Creating room…', fNetErr: 'Network error: {e}', fNetErrDef: 'could not create the room',
+    fWait: '{mode} · waiting for a friend', fWaitInfo: 'Send the link to your friend. Keep this screen open until they join.',
+    fCopy: 'Copy', fCopied: 'Copied ✔', fShare: 'Share in Telegram', fCancel: 'Cancel',
+    fShareMsg: 'Play billiards with me 🎱 ({mode}, stake 50 🪙)',
+    fRejGuest: 'You don’t have enough chips (50 needed).', fRejHost: 'The host doesn’t have enough chips.', fRejected: 'The room rejected you.',
+    fBadCode: 'Invalid room code.', fNeedPlay: 'You need at least 50 🪙 to play with a friend.', fConnecting: 'Connecting to your friend…',
+    fGone: 'Room not found or your friend already closed it. Ask for a new link.', fNoChips: 'Not enough chips.',
+    unfinT: 'Unfinished game', unfinB: 'Your last game with a friend was interrupted — it counts as a loss (−50 🪙).',
+    netLoad: 'Could not load the network module. Check your internet connection.',
+    rulesT: '📖 Game rules', tabE: 'Rewards & controls',
+    rules8: '<h4>Goal</h4><p>Pocket all balls of your group (solids 1–7 or stripes 9–15), then the black <b>8 ball</b>.</p><h4>Break</h4><p>The first player breaks (the cue ball may be placed behind the line). An 8 ball pocketed on the break is re-spotted. If nothing is pocketed on the break, the turn passes without a foul.</p><h4>Choosing groups</h4><p>The table stays open until someone legally pockets a ball (not the 8) after the break — that group becomes yours and your opponent gets the other one.</p><h4>Turn</h4><p>Pocket one of your balls without a foul and you shoot again. Otherwise the turn passes.</p><h4>Fouls</h4><ul><li>Cue ball pocketed.</li><li>First contact is not with a ball of your group (the 8 only once your whole group is cleared).</li><li>No ball is touched (a miss).</li><li>After contact, no ball is pocketed and none reaches a cushion.</li></ul><p>After a foul your opponent gets <b>ball in hand</b> — they place the cue ball anywhere.</p><h4>Winning and losing</h4><p>You win by pocketing the 8 after your whole group, without a foul. You lose if the 8 is pocketed early, together with a foul (e.g. the cue ball), or if you resign.</p>',
+    rules9: '<h4>Goal</h4><p>There are 9 balls (1–9). You must hit the <b>lowest-numbered ball on the table</b> first. Whoever legally pockets the <b>9 ball</b> wins.</p><h4>Break</h4><p>Ball 1 must be hit first. Pocketing the 9 on the break wins the game.</p><h4>Turn</h4><p>Pocket any ball without a foul and you shoot again. Otherwise the turn passes.</p><h4>Combinations</h4><p>After first hitting the lowest ball you may pocket the 9 directly, with a combination or a lucky bounce — all of it wins if the shot is foul-free.</p><h4>Fouls</h4><ul><li>Cue ball pocketed.</li><li>First contact is not with the lowest ball.</li><li>A miss, or no ball pocketed / reaching a cushion after contact.</li></ul><p>After a foul your opponent places the cue ball anywhere. If the 9 is pocketed on a foul, it is re-spotted.</p>',
+    rulesE: '<h4>Economy</h4><ul><li>Start: <b>50 🪙</b> and a level 1 cue.</li><li>Versus bots: each side pays a stake and the winner takes the pot (prize = 2 × stake).</li><li>Friend game: win <b>+50 🪙</b>, lose <b>−50 🪙</b>. You need at least 50 🪙.</li><li>Leaving a game in progress counts as a loss.</li><li>New locations unlock by number of wins ({city} — {n}).</li></ul><h4>Controls</h4><ul><li><b>Aiming:</b> drag your finger across the table; the ⟲ ⟳ buttons fine-tune.</li><li><b>Power:</b> drag the left slider down and release.</li><li><b>Spin:</b> the red dot on the white circle (follow/draw, side). Double-tap to reset.</li><li><b>Ball in hand:</b> drag the cue ball to a good spot.</li><li>Better cues give a longer trajectory preview, more power, more spin and better accuracy. The aim line to first contact is available with every cue.</li></ul>',
+    cue1: 'Beginner', cue2: 'Maple', cue3: 'Ash', cue4: 'Walnut', cue5: 'Ebony', cue6: 'Carbon', cue7: 'Golden', cue8: 'Ruby', cue9: 'Diamond', cue10: 'Legend',
+    loc_lviv: 'Lviv', loc_prague: 'Prague', loc_vaduz: 'Vaduz', loc_zurich: 'Zurich', loc_stuttgart: 'Stuttgart', loc_porto: 'Porto', loc_london: 'London', loc_paris: 'Paris', loc_miami: 'Miami', loc_melbourne: 'Melbourne', loc_beijing: 'Beijing', loc_delhi: 'Delhi',
+    tag_lviv: 'Café in the old town', tag_prague: 'Bar on the Vltava', tag_vaduz: 'Club below the Alpine peaks', tag_zurich: 'Private lounge above the lake', tag_stuttgart: 'Automobile club', tag_porto: 'Port wine cellar',
+    tag_london: 'Pub by the Thames', tag_paris: 'Salon by the Eiffel Tower', tag_miami: 'Beach club', tag_melbourne: 'Riverside club', tag_beijing: 'Imperial hall', tag_delhi: 'Maharaja’s palace'
+  };
+})();
+
+</script>
+<script>
+(function () {
+  const B = (window.B = window.B || {}); B.L = B.L || {};
+  B.L.es = {
+    appTitle: 'Billar — 8 Ball y 9 Ball',
+    title: 'Billar', close: 'Cerrar', ok: 'Aceptar', player: 'Jugador',
+    mode8: 'Bola 8', mode9: 'Bola 9',
+    ariaProfile: 'Perfil', ariaSettings: 'Ajustes', ariaLeft: 'Girar a la izquierda', ariaRight: 'Girar a la derecha',
+    mPlay: '🎱 Jugar contra bots', mFriend: '👥 Jugar con un amigo', mFriendSub: 'por 50 🪙', mShop: '🏆 Tienda de tacos', mProfile: '👤 Perfil', mRating: '🏅 Clasificación', mRules: '📖 Reglas',
+    tLocs: 'Ubicaciones', tShop: 'Tienda de tacos', tProfile: 'Perfil', tRating: 'Clasificación', tFriend: 'Jugar con un amigo',
+    ratPlayers: 'Jugadores', ratBots: 'Bots',
+    power: 'fuerza', spinL: 'efecto', rotate: '📱↻ Gira el teléfono en horizontal: la mesa será más grande',
+    outside: 'Abierto fuera de Telegram — modo invitado',
+    setTitle: '⚙ Ajustes', sMusic: '🎵 Música', sMusicSub: 'melodía lounge de fondo', sSfx: '🔊 Sonidos del juego', sSfxSub: 'golpes, bolas, troneras',
+    sHv: '👁 Mejor visibilidad', sHvSub: 'troneras brillantes y línea de puntería más gruesa', sLang: '🌐 Idioma',
+    gCont: 'Continuar partida', gRules: '📖 Reglas', gQuit: 'Rendirse',
+    bonus: '🎁 Bono gratis +{n} 🪙',
+    locProg: 'Victorias: <b>{w}</b> · próxima ubicación «{name}» — <b>{w} / {n}</b> victorias',
+    locProgAll: 'Victorias: <b>{w}</b> · todas las ubicaciones desbloqueadas 🎉',
+    locRating: 'Nivel {r}', locNeed: '{w} / {n} victorias', locNeedToast: 'Se necesitan {n} victorias (tienes {w})',
+    oppStake: 'Apuesta {a} → premio {b}', oppPlay: 'Jugar', oppPoor: 'Faltan 🪙',
+    shLvl: 'Nivel {n} · {name}', shEq: '✔ Elegido', shPick: 'Elegir', shBuy: 'Comprar',
+    stLen: 'Longitud de la guía', stPow: 'Fuerza del golpe', stSpin: 'Efecto', stAcc: 'Precisión', shHint: 'Guía: {p}',
+    pr1: 'trayectoria de la bola objetivo', pr2: '+ desvío de la blanca', pr3: '+ rebote de la blanca en la banda',
+    shLack: 'Te faltan {n} 🪙',
+    pBadge: '🏅 Nivel {n}', pNoUser: 'sin nombre de usuario', pGuest: 'Invitado (fuera de Telegram)', pOpen: 'Perfil de Telegram', pShare: 'Compartir',
+    pChips: '🪙 fichas', pWins: 'victorias', pLosses: 'derrotas', pGames: 'partidas', pCue: 'Taco elegido', pLocs: 'Ubicaciones abiertas',
+    pTo: 'Hasta «{name}»', pProg: 'Progreso', pAll: 'todo abierto', pPct: 'Porcentaje de victorias',
+    shareProfile: 'Mi perfil: ¡juega al billar conmigo! 🎱',
+    ratHead: 'Tu nivel <b>{r}</b> · puesto <b>{p}</b> de {n}', ratTg: 'perfil de Telegram', ratNoUn: 'sin @usuario',
+    ratScore: ' · marcador {w}:{l}', ratYou: ' (tú)', ratMine: 'tu nivel',
+    ratEmpty: 'Aquí aparecerán los amigos con los que juegues. Toca a un jugador para abrir su perfil de Telegram.',
+    noPublic: 'Este jugador no tiene @usuario público',
+    handHead: 'Puedes mover la blanca (detrás de la línea)', handAny: 'Bola en mano: coloca la blanca donde quieras', noPlace: 'No se puede colocar la blanca aquí',
+    timeout: 'Se acabó el tiempo: pasa el turno', trBreak: 'saque', trOpen: 'mesa abierta', trSolid: 'lisas', trStripe: 'rayadas',
+    yourTurn: 'Tu turno', turnOf: 'Turno: {name}',
+    whyResign: 'Te has rendido', whyLeft: 'Tu rival abandonó la partida', whyLink: 'Se perdió la conexión con tu rival',
+    foul: 'Falta: {r}.', fr_cue: 'blanca embocada', fr_nohit: 'no se tocó ninguna bola', fr_low: 'primero hay que tocar la bola n.º {n}', fr_wrong: 'primera bola tocada incorrecta', fr_cush: 'ninguna bola tocó la banda',
+    nineWon: '¡La bola 9 está embocada!', eightWon: '¡La bola 8 negra está embocada!', eightFoul: 'La bola 8 se embocó con falta ({r}).', eightEarly: 'La bola 8 se embocó antes de tiempo.',
+    groupYou: 'Juegas con {g}.', groupOpp: 'Tu rival juega con {g}.', gSolid: 'las lisas (1–7)', gStripe: 'las rayadas (9–15)',
+    noChipsT: 'Fichas insuficientes', noChipsB: 'Necesitas {n} 🪙 para esta mesa.',
+    rWin: '¡Victoria!', rLose: 'Derrota', rUnlock: '🔓 ¡Ubicación «{name}» desbloqueada!', rBal: 'Saldo: {c} 🪙 · Victorias: {w}',
+    rPeer: '✈️ Perfil de {name} en Telegram', rAgain: 'Revancha', rMenu: 'Al menú',
+    fCreateT: 'Crear partida', fStake: 'Apuesta: <b>50 🪙</b> cada uno. El ganador +50, el perdedor −50.',
+    fNeed: 'Necesitas al menos 50 🪙 (tienes {n}).', fCreate: '🔗 Crear enlace de invitación',
+    fJoinT: 'Unirse con un código', fCodePh: 'Pega un enlace o código (p. ej. r8abc123)', fJoin: 'Unirse',
+    fNoCode: 'No se encontró ningún código de sala en el texto.', fCreating: 'Creando sala…', fNetErr: 'Error de red: {e}', fNetErrDef: 'no se pudo crear la sala',
+    fWait: '{mode} · esperando a un amigo', fWaitInfo: 'Envía el enlace a tu amigo. No cierres esta pantalla hasta que se una.',
+    fCopy: 'Copiar', fCopied: 'Copiado ✔', fShare: 'Compartir en Telegram', fCancel: 'Cancelar',
+    fShareMsg: 'Juega al billar conmigo 🎱 ({mode}, apuesta 50 🪙)',
+    fRejGuest: 'No tienes fichas suficientes (se necesitan 50).', fRejHost: 'El anfitrión no tiene fichas suficientes.', fRejected: 'La sala te ha rechazado.',
+    fBadCode: 'Código de sala no válido.', fNeedPlay: 'Necesitas al menos 50 🪙 para jugar con un amigo.', fConnecting: 'Conectando con tu amigo…',
+    fGone: 'Sala no encontrada o tu amigo ya la cerró. Pide un enlace nuevo.', fNoChips: 'Fichas insuficientes.',
+    unfinT: 'Partida sin terminar', unfinB: 'La última partida con un amigo se interrumpió: cuenta como derrota (−50 🪙).',
+    netLoad: 'No se pudo cargar el módulo de red. Comprueba tu conexión a internet.',
+    rulesT: '📖 Reglas del juego', tabE: 'Premios y controles',
+    rules8: '<h4>Objetivo</h4><p>Embocar todas las bolas de tu grupo (lisas 1–7 o rayadas 9–15) y después la <b>bola 8</b> negra.</p><h4>Saque</h4><p>Saca el primer jugador (la blanca puede colocarse detrás de la línea). Si la 8 se emboca en el saque, vuelve a la mesa. Si en el saque no se emboca nada, el turno pasa sin falta.</p><h4>Reparto de grupos</h4><p>La mesa está abierta hasta que alguien emboca legalmente una bola (que no sea la 8) tras el saque: ese grupo será el tuyo y tu rival tendrá el otro.</p><h4>Turno</h4><p>Si embocas una bola tuya sin falta, sigues tirando. Si no, el turno pasa.</p><h4>Faltas</h4><ul><li>Embocar la blanca.</li><li>El primer contacto no es con una bola de tu grupo (con la 8 solo cuando todo tu grupo está embocado).</li><li>No tocar ninguna bola (fallo).</li><li>Tras el contacto, ninguna bola se emboca ni toca la banda.</li></ul><p>Tras una falta, tu rival tiene <b>bola en mano</b>: coloca la blanca donde quiera.</p><h4>Ganar y perder</h4><p>Ganas al embocar la 8 después de todo tu grupo y sin falta. Pierdes si la 8 se emboca antes de tiempo, con una falta (por ejemplo, la blanca) o si te rindes.</p>',
+    rules9: '<h4>Objetivo</h4><p>Hay 9 bolas (1–9). Siempre hay que tocar primero la <b>bola de menor número de la mesa</b>. Gana quien emboque legalmente la <b>bola 9</b>.</p><h4>Saque</h4><p>Primero hay que tocar la bola 1. Si se emboca la 9 en el saque, se gana.</p><h4>Turno</h4><p>Si embocas cualquier bola sin falta, sigues tirando. Si no, el turno pasa.</p><h4>Combinaciones</h4><p>Tras tocar primero la bola más baja, puedes embocar la 9 directamente, con una combinación o con un rebote afortunado: todo vale si el tiro no tiene falta.</p><h4>Faltas</h4><ul><li>Embocar la blanca.</li><li>El primer contacto no es con la bola más baja.</li><li>Fallo, o ninguna bola embocada ni en banda tras el contacto.</li></ul><p>Tras una falta, tu rival coloca la blanca donde quiera. Si la 9 se emboca con falta, vuelve a la mesa.</p>',
+    rulesE: '<h4>Economía</h4><ul><li>Inicio: <b>50 🪙</b> y un taco de nivel 1.</li><li>Contra bots: cada uno pone una apuesta y el ganador se lleva el bote (premio = 2 × apuesta).</li><li>Partida con un amigo: victoria <b>+50 🪙</b>, derrota <b>−50 🪙</b>. Hacen falta al menos 50 🪙.</li><li>Abandonar una partida en curso cuenta como derrota.</li><li>Las nuevas ubicaciones se abren según las victorias ({city} — {n}).</li></ul><h4>Controles</h4><ul><li><b>Puntería:</b> desliza el dedo por la mesa; los botones ⟲ ⟳ afinan.</li><li><b>Fuerza:</b> arrastra hacia abajo el control de la izquierda y suéltalo.</li><li><b>Efecto:</b> punto rojo en el círculo blanco (alto/bajo, lateral). Doble toque para restablecer.</li><li><b>Bola en mano:</b> arrastra la blanca a un buen sitio.</li><li>Los mejores tacos dan una guía más larga, más fuerza, más efecto y más precisión. La línea de puntería hasta el primer contacto está disponible con todos.</li></ul>',
+    cue1: 'Novato', cue2: 'Arce', cue3: 'Fresno', cue4: 'Nogal', cue5: 'Ébano', cue6: 'Carbono', cue7: 'Dorado', cue8: 'Rubí', cue9: 'Diamante', cue10: 'Leyenda',
+    loc_lviv: 'Leópolis', loc_prague: 'Praga', loc_vaduz: 'Vaduz', loc_zurich: 'Zúrich', loc_stuttgart: 'Stuttgart', loc_porto: 'Oporto', loc_london: 'Londres', loc_paris: 'París', loc_miami: 'Miami', loc_melbourne: 'Melbourne', loc_beijing: 'Pekín', loc_delhi: 'Delhi',
+    tag_lviv: 'Café en el casco antiguo', tag_prague: 'Bar junto al Moldava', tag_vaduz: 'Club bajo las cumbres alpinas', tag_zurich: 'Salón privado sobre el lago', tag_stuttgart: 'Club del automóvil', tag_porto: 'Bodega de oporto',
+    tag_london: 'Pub junto al Támesis', tag_paris: 'Salón junto a la Torre Eiffel', tag_miami: 'Club de playa', tag_melbourne: 'Club junto al río', tag_beijing: 'Salón imperial', tag_delhi: 'Palacio del marajá'
+  };
+})();
+
+</script>
+<script>
+(function () {
+  const B = (window.B = window.B || {}); B.L = B.L || {};
+  B.L.fr = {
+    appTitle: 'Billard — 8 Ball et 9 Ball',
+    title: 'Billard', close: 'Fermer', ok: 'OK', player: 'Joueur',
+    mode8: 'Bille 8', mode9: 'Bille 9',
+    ariaProfile: 'Profil', ariaSettings: 'Paramètres', ariaLeft: 'Tourner à gauche', ariaRight: 'Tourner à droite',
+    mPlay: '🎱 Jouer contre des bots', mFriend: '👥 Jouer avec un ami', mFriendSub: 'pour 50 🪙', mShop: '🏆 Boutique de queues', mProfile: '👤 Profil', mRating: '🏅 Classement', mRules: '📖 Règles',
+    tLocs: 'Lieux', tShop: 'Boutique de queues', tProfile: 'Profil', tRating: 'Classement', tFriend: 'Jouer avec un ami',
+    ratPlayers: 'Joueurs', ratBots: 'Bots',
+    power: 'force', spinL: 'effet', rotate: '📱↻ Tournez le téléphone à l’horizontale : la table sera plus grande',
+    outside: 'Ouvert hors de Telegram — mode invité',
+    setTitle: '⚙ Paramètres', sMusic: '🎵 Musique', sMusicSub: 'mélodie lounge en fond', sSfx: '🔊 Sons du jeu', sSfxSub: 'coups, billes, poches',
+    sHv: '👁 Meilleure visibilité', sHvSub: 'poches lumineuses et ligne de visée plus épaisse', sLang: '🌐 Langue',
+    gCont: 'Reprendre la partie', gRules: '📖 Règles', gQuit: 'Abandonner',
+    bonus: '🎁 Bonus gratuit +{n} 🪙',
+    locProg: 'Victoires : <b>{w}</b> · prochain lieu « {name} » — <b>{w} / {n}</b> victoires',
+    locProgAll: 'Victoires : <b>{w}</b> · tous les lieux sont débloqués 🎉',
+    locRating: 'Classement {r}', locNeed: '{w} / {n} victoires', locNeedToast: '{n} victoires nécessaires (vous en avez {w})',
+    oppStake: 'Mise {a} → gain {b}', oppPlay: 'Jouer', oppPoor: 'Pas assez 🪙',
+    shLvl: 'Niveau {n} · {name}', shEq: '✔ Choisie', shPick: 'Choisir', shBuy: 'Acheter',
+    stLen: 'Longueur de la prévision', stPow: 'Puissance du coup', stSpin: 'Effet', stAcc: 'Précision', shHint: 'Aide : {p}',
+    pr1: 'trajectoire de la bille visée', pr2: '+ déviation de la blanche', pr3: '+ rebond de la blanche sur la bande',
+    shLack: 'Il vous manque {n} 🪙',
+    pBadge: '🏅 Classement {n}', pNoUser: 'pas de nom d’utilisateur', pGuest: 'Invité (hors Telegram)', pOpen: 'Profil Telegram', pShare: 'Partager',
+    pChips: '🪙 jetons', pWins: 'victoires', pLosses: 'défaites', pGames: 'parties', pCue: 'Queue choisie', pLocs: 'Lieux débloqués',
+    pTo: 'Jusqu’à « {name} »', pProg: 'Progression', pAll: 'tout est débloqué', pPct: 'Taux de victoire',
+    shareProfile: 'Mon profil — joue au billard avec moi ! 🎱',
+    ratHead: 'Votre classement <b>{r}</b> · rang <b>{p}</b> sur {n}', ratTg: 'profil Telegram', ratNoUn: 'sans @pseudo',
+    ratScore: ' · score {w}:{l}', ratYou: ' (vous)', ratMine: 'votre classement',
+    ratEmpty: 'Les amis avec qui vous jouez apparaîtront ici. Touchez un joueur pour ouvrir son profil Telegram.',
+    noPublic: 'Ce joueur n’a pas de @pseudo public',
+    handHead: 'Vous pouvez déplacer la blanche (derrière la ligne)', handAny: 'Bille en main — placez la blanche où vous voulez', noPlace: 'Impossible de placer la blanche ici',
+    timeout: 'Temps écoulé — le tour passe', trBreak: 'casse', trOpen: 'table ouverte', trSolid: 'pleines', trStripe: 'rayées',
+    yourTurn: 'À vous de jouer', turnOf: 'Tour : {name}',
+    whyResign: 'Vous avez abandonné', whyLeft: 'Votre adversaire a quitté la partie', whyLink: 'La connexion avec votre adversaire a été perdue',
+    foul: 'Faute : {r}.', fr_cue: 'blanche empochée', fr_nohit: 'aucune bille touchée', fr_low: 'il faut toucher d’abord la bille n° {n}', fr_wrong: 'mauvaise première bille touchée', fr_cush: 'aucune bille n’a touché une bande',
+    nineWon: 'La bille 9 est empochée !', eightWon: 'La bille 8 noire est empochée !', eightFoul: 'La bille 8 a été empochée avec une faute ({r}).', eightEarly: 'La bille 8 a été empochée trop tôt.',
+    groupYou: 'Vous jouez les {g}.', groupOpp: 'Votre adversaire joue les {g}.', gSolid: 'pleines (1–7)', gStripe: 'rayées (9–15)',
+    noChipsT: 'Jetons insuffisants', noChipsB: 'Il faut {n} 🪙 pour cette table.',
+    rWin: 'Victoire !', rLose: 'Défaite', rUnlock: '🔓 Lieu « {name} » débloqué !', rBal: 'Solde : {c} 🪙 · Victoires : {w}',
+    rPeer: '✈️ Profil Telegram de {name}', rAgain: 'Revanche', rMenu: 'Au menu',
+    fCreateT: 'Créer une partie', fStake: 'Mise : <b>50 🪙</b> chacun. Le gagnant +50, le perdant −50.',
+    fNeed: 'Il faut au moins 50 🪙 (vous avez {n}).', fCreate: '🔗 Créer un lien d’invitation',
+    fJoinT: 'Rejoindre avec un code', fCodePh: 'Collez un lien ou un code (ex. r8abc123)', fJoin: 'Rejoindre',
+    fNoCode: 'Aucun code de salle trouvé dans le texte.', fCreating: 'Création de la salle…', fNetErr: 'Erreur réseau : {e}', fNetErrDef: 'impossible de créer la salle',
+    fWait: '{mode} · en attente d’un ami', fWaitInfo: 'Envoyez le lien à votre ami. Gardez cet écran ouvert jusqu’à son arrivée.',
+    fCopy: 'Copier', fCopied: 'Copié ✔', fShare: 'Partager sur Telegram', fCancel: 'Annuler',
+    fShareMsg: 'Joue au billard avec moi 🎱 ({mode}, mise 50 🪙)',
+    fRejGuest: 'Vous n’avez pas assez de jetons (50 nécessaires).', fRejHost: 'L’hôte n’a pas assez de jetons.', fRejected: 'La salle vous a refusé.',
+    fBadCode: 'Code de salle invalide.', fNeedPlay: 'Il faut au moins 50 🪙 pour jouer avec un ami.', fConnecting: 'Connexion à votre ami…',
+    fGone: 'Salle introuvable ou votre ami l’a déjà fermée. Demandez un nouveau lien.', fNoChips: 'Jetons insuffisants.',
+    unfinT: 'Partie inachevée', unfinB: 'Votre dernière partie avec un ami a été interrompue — elle compte comme une défaite (−50 🪙).',
+    netLoad: 'Impossible de charger le module réseau. Vérifiez votre connexion internet.',
+    rulesT: '📖 Règles du jeu', tabE: 'Gains et commandes',
+    rules8: '<h4>But</h4><p>Empocher toutes les billes de votre groupe (pleines 1–7 ou rayées 9–15), puis la <b>bille 8</b> noire.</p><h4>Casse</h4><p>Le premier joueur casse (la blanche peut être placée derrière la ligne). Une 8 empochée à la casse est remise sur la table. Si rien n’est empoché à la casse, le tour passe sans faute.</p><h4>Choix des groupes</h4><p>La table reste ouverte jusqu’à ce que quelqu’un empoche régulièrement une bille (pas la 8) après la casse : ce groupe devient le vôtre, l’adversaire reçoit l’autre.</p><h4>Tour</h4><p>Si vous empochez une de vos billes sans faute, vous rejouez. Sinon, le tour passe.</p><h4>Fautes</h4><ul><li>Blanche empochée.</li><li>Le premier contact n’est pas avec une bille de votre groupe (avec la 8 seulement quand tout votre groupe est empoché).</li><li>Aucune bille touchée (raté).</li><li>Après le contact, aucune bille n’est empochée et aucune ne touche une bande.</li></ul><p>Après une faute, l’adversaire a la <b>bille en main</b> : il place la blanche où il veut.</p><h4>Victoire et défaite</h4><p>Vous gagnez en empochant la 8 après tout votre groupe, sans faute. Vous perdez si la 8 est empochée trop tôt, avec une faute (par ex. la blanche) ou si vous abandonnez.</p>',
+    rules9: '<h4>But</h4><p>Il y a 9 billes (1–9). Il faut toujours toucher d’abord la <b>bille au plus petit numéro de la table</b>. Celui qui empoche régulièrement la <b>bille 9</b> gagne.</p><h4>Casse</h4><p>La bille 1 doit être touchée en premier. Empocher la 9 à la casse fait gagner la partie.</p><h4>Tour</h4><p>Si vous empochez n’importe quelle bille sans faute, vous rejouez. Sinon, le tour passe.</p><h4>Combinaisons</h4><p>Après avoir touché d’abord la plus petite bille, vous pouvez empocher la 9 directement, par combinaison ou grâce à un rebond chanceux : tout cela gagne si le coup est sans faute.</p><h4>Fautes</h4><ul><li>Blanche empochée.</li><li>Le premier contact n’est pas avec la plus petite bille.</li><li>Raté, ou aucune bille empochée ni à la bande après le contact.</li></ul><p>Après une faute, l’adversaire place la blanche où il veut. Si la 9 est empochée avec une faute, elle est remise sur la table.</p>',
+    rulesE: '<h4>Économie</h4><ul><li>Départ : <b>50 🪙</b> et une queue de niveau 1.</li><li>Contre les bots : chacun mise, le gagnant remporte la cagnotte (gain = 2 × mise).</li><li>Partie avec un ami : victoire <b>+50 🪙</b>, défaite <b>−50 🪙</b>. Il faut au moins 50 🪙.</li><li>Quitter une partie en cours compte comme une défaite.</li><li>Les nouveaux lieux s’ouvrent selon le nombre de victoires ({city} — {n}).</li></ul><h4>Commandes</h4><ul><li><b>Visée :</b> glissez le doigt sur la table ; les boutons ⟲ ⟳ permettent d’affiner.</li><li><b>Force :</b> tirez le curseur de gauche vers le bas puis relâchez.</li><li><b>Effet :</b> point rouge sur le cercle blanc (coulé/rétro, latéral). Double tap pour réinitialiser.</li><li><b>Bille en main :</b> faites glisser la blanche à un bon endroit.</li><li>Les meilleures queues offrent une prévision plus longue, plus de puissance, plus d’effet et plus de précision. La ligne de visée jusqu’au premier contact est disponible avec toutes.</li></ul>',
+    cue1: 'Débutant', cue2: 'Érable', cue3: 'Frêne', cue4: 'Noyer', cue5: 'Ébène', cue6: 'Carbone', cue7: 'Doré', cue8: 'Rubis', cue9: 'Diamant', cue10: 'Légende',
+    loc_lviv: 'Lviv', loc_prague: 'Prague', loc_vaduz: 'Vaduz', loc_zurich: 'Zurich', loc_stuttgart: 'Stuttgart', loc_porto: 'Porto', loc_london: 'Londres', loc_paris: 'Paris', loc_miami: 'Miami', loc_melbourne: 'Melbourne', loc_beijing: 'Pékin', loc_delhi: 'Delhi',
+    tag_lviv: 'Café dans la vieille ville', tag_prague: 'Bar sur la Vltava', tag_vaduz: 'Club au pied des sommets alpins', tag_zurich: 'Salon privé au-dessus du lac', tag_stuttgart: 'Club automobile', tag_porto: 'Cave à porto',
+    tag_london: 'Pub au bord de la Tamise', tag_paris: 'Salon près de la tour Eiffel', tag_miami: 'Club de plage', tag_melbourne: 'Club au bord du fleuve', tag_beijing: 'Salle impériale', tag_delhi: 'Palais du maharaja'
+  };
+})();
+
+</script>
+<script>
+(function () {
+  const B = (window.B = window.B || {}); B.L = B.L || {};
+  B.L.de = {
+    appTitle: 'Billard — 8 Ball & 9 Ball',
+    title: 'Billard', close: 'Schließen', ok: 'OK', player: 'Spieler',
+    mode8: '8-Ball', mode9: '9-Ball',
+    ariaProfile: 'Profil', ariaSettings: 'Einstellungen', ariaLeft: 'Nach links drehen', ariaRight: 'Nach rechts drehen',
+    mPlay: '🎱 Gegen Bots spielen', mFriend: '👥 Mit Freund spielen', mFriendSub: 'um 50 🪙', mShop: '🏆 Queue-Shop', mProfile: '👤 Profil', mRating: '🏅 Rangliste', mRules: '📖 Regeln',
+    tLocs: 'Orte', tShop: 'Queue-Shop', tProfile: 'Profil', tRating: 'Rangliste', tFriend: 'Mit Freund spielen',
+    ratPlayers: 'Spieler', ratBots: 'Bots',
+    power: 'Kraft', spinL: 'Effet', rotate: '📱↻ Drehe das Handy quer — der Tisch wird größer',
+    outside: 'Außerhalb von Telegram geöffnet — Gastmodus',
+    setTitle: '⚙ Einstellungen', sMusic: '🎵 Musik', sMusicSub: 'Lounge-Melodie im Hintergrund', sSfx: '🔊 Spielgeräusche', sSfxSub: 'Stöße, Kugeln, Taschen',
+    sHv: '👁 Bessere Sichtbarkeit', sHvSub: 'helle Taschen und dickere Ziellinie', sLang: '🌐 Sprache',
+    gCont: 'Spiel fortsetzen', gRules: '📖 Regeln', gQuit: 'Aufgeben',
+    bonus: '🎁 Gratis-Bonus +{n} 🪙',
+    locProg: 'Siege: <b>{w}</b> · nächster Ort „{name}“ — <b>{w} / {n}</b> Siege',
+    locProgAll: 'Siege: <b>{w}</b> · alle Orte freigeschaltet 🎉',
+    locRating: 'Rang {r}', locNeed: '{w} / {n} Siege', locNeedToast: '{n} Siege nötig (du hast {w})',
+    oppStake: 'Einsatz {a} → Gewinn {b}', oppPlay: 'Spielen', oppPoor: 'Zu wenig 🪙',
+    shLvl: 'Stufe {n} · {name}', shEq: '✔ Gewählt', shPick: 'Wählen', shBuy: 'Kaufen',
+    stLen: 'Länge der Vorschau', stPow: 'Stoßkraft', stSpin: 'Effet', stAcc: 'Genauigkeit', shHint: 'Hilfe: {p}',
+    pr1: 'Bahn der Zielkugel', pr2: '+ Ablenkung der weißen Kugel', pr3: '+ Bandenabprall der weißen Kugel',
+    shLack: 'Dir fehlen {n} 🪙',
+    pBadge: '🏅 Rang {n}', pNoUser: 'kein Benutzername', pGuest: 'Gast (außerhalb von Telegram)', pOpen: 'Telegram-Profil', pShare: 'Teilen',
+    pChips: '🪙 Chips', pWins: 'Siege', pLosses: 'Niederlagen', pGames: 'Spiele', pCue: 'Gewählter Queue', pLocs: 'Orte freigeschaltet',
+    pTo: 'Bis „{name}“', pProg: 'Fortschritt', pAll: 'alles freigeschaltet', pPct: 'Siegquote',
+    shareProfile: 'Mein Profil — spiel Billard mit mir! 🎱',
+    ratHead: 'Dein Rang <b>{r}</b> · Platz <b>{p}</b> von {n}', ratTg: 'Telegram-Profil', ratNoUn: 'ohne @Benutzername',
+    ratScore: ' · Stand {w}:{l}', ratYou: ' (du)', ratMine: 'dein Rang',
+    ratEmpty: 'Hier erscheinen Freunde, mit denen du spielst. Tippe auf einen Spieler, um sein Telegram-Profil zu öffnen.',
+    noPublic: 'Dieser Spieler hat keinen öffentlichen @Benutzernamen',
+    handHead: 'Du kannst die weiße Kugel verschieben (hinter der Linie)', handAny: 'Ball in der Hand — setze die weiße Kugel beliebig', noPlace: 'Die weiße Kugel kann hier nicht platziert werden',
+    timeout: 'Zeit abgelaufen — Zug geht über', trBreak: 'Anstoß', trOpen: 'offener Tisch', trSolid: 'Volle', trStripe: 'Halbe',
+    yourTurn: 'Du bist dran', turnOf: 'Am Zug: {name}',
+    whyResign: 'Du hast aufgegeben', whyLeft: 'Dein Gegner hat das Spiel verlassen', whyLink: 'Die Verbindung zum Gegner ging verloren',
+    foul: 'Foul: {r}.', fr_cue: 'weiße Kugel versenkt', fr_nohit: 'keine Kugel berührt', fr_low: 'zuerst muss Kugel Nr. {n} getroffen werden', fr_wrong: 'falsche Kugel zuerst getroffen', fr_cush: 'keine Kugel hat die Bande berührt',
+    nineWon: 'Die 9 ist versenkt!', eightWon: 'Die schwarze 8 ist versenkt!', eightFoul: 'Die 8 wurde mit einem Foul versenkt ({r}).', eightEarly: 'Die 8 wurde zu früh versenkt.',
+    groupYou: 'Du spielst {g}.', groupOpp: 'Dein Gegner spielt {g}.', gSolid: 'die Vollen (1–7)', gStripe: 'die Halben (9–15)',
+    noChipsT: 'Nicht genug Chips', noChipsB: 'Für diesen Tisch brauchst du {n} 🪙.',
+    rWin: 'Sieg!', rLose: 'Niederlage', rUnlock: '🔓 Ort „{name}“ freigeschaltet!', rBal: 'Guthaben: {c} 🪙 · Siege: {w}',
+    rPeer: '✈️ Telegram-Profil von {name}', rAgain: 'Revanche', rMenu: 'Zum Menü',
+    fCreateT: 'Partie erstellen', fStake: 'Einsatz: je <b>50 🪙</b>. Gewinner +50, Verlierer −50.',
+    fNeed: 'Du brauchst mindestens 50 🪙 (du hast {n}).', fCreate: '🔗 Einladungslink erstellen',
+    fJoinT: 'Mit Code beitreten', fCodePh: 'Link oder Code einfügen (z. B. r8abc123)', fJoin: 'Beitreten',
+    fNoCode: 'Im Text wurde kein Raumcode gefunden.', fCreating: 'Raum wird erstellt …', fNetErr: 'Netzwerkfehler: {e}', fNetErrDef: 'Raum konnte nicht erstellt werden',
+    fWait: '{mode} · warte auf einen Freund', fWaitInfo: 'Sende den Link an deinen Freund. Lass diesen Bildschirm offen, bis er beitritt.',
+    fCopy: 'Kopieren', fCopied: 'Kopiert ✔', fShare: 'In Telegram teilen', fCancel: 'Abbrechen',
+    fShareMsg: 'Spiel Billard mit mir 🎱 ({mode}, Einsatz 50 🪙)',
+    fRejGuest: 'Du hast nicht genug Chips (50 nötig).', fRejHost: 'Der Gastgeber hat nicht genug Chips.', fRejected: 'Der Raum hat dich abgelehnt.',
+    fBadCode: 'Ungültiger Raumcode.', fNeedPlay: 'Du brauchst mindestens 50 🪙, um mit einem Freund zu spielen.', fConnecting: 'Verbinde mit deinem Freund …',
+    fGone: 'Raum nicht gefunden oder dein Freund hat ihn schon geschlossen. Bitte um einen neuen Link.', fNoChips: 'Nicht genug Chips.',
+    unfinT: 'Unbeendetes Spiel', unfinB: 'Dein letztes Spiel mit einem Freund wurde unterbrochen — es zählt als Niederlage (−50 🪙).',
+    netLoad: 'Das Netzwerkmodul konnte nicht geladen werden. Prüfe deine Internetverbindung.',
+    rulesT: '📖 Spielregeln', tabE: 'Preise & Steuerung',
+    rules8: '<h4>Ziel</h4><p>Versenke alle Kugeln deiner Gruppe (Volle 1–7 oder Halbe 9–15) und danach die schwarze <b>8</b>.</p><h4>Anstoß</h4><p>Der erste Spieler stößt an (die weiße Kugel darf hinter der Linie platziert werden). Eine beim Anstoß versenkte 8 kommt zurück auf den Tisch. Wird beim Anstoß nichts versenkt, wechselt der Zug ohne Foul.</p><h4>Gruppenwahl</h4><p>Der Tisch bleibt offen, bis jemand nach dem Anstoß regulär eine Kugel (nicht die 8) versenkt — diese Gruppe gehört dir, dein Gegner bekommt die andere.</p><h4>Zug</h4><p>Versenkst du eine eigene Kugel ohne Foul, spielst du weiter. Sonst wechselt der Zug.</p><h4>Fouls</h4><ul><li>Weiße Kugel versenkt.</li><li>Erster Kontakt nicht mit einer Kugel deiner Gruppe (mit der 8 erst, wenn deine ganze Gruppe versenkt ist).</li><li>Keine Kugel berührt (Fehlstoß).</li><li>Nach dem Kontakt wird keine Kugel versenkt und keine berührt die Bande.</li></ul><p>Nach einem Foul bekommt dein Gegner den <b>Ball in der Hand</b> — er setzt die weiße Kugel beliebig.</p><h4>Sieg und Niederlage</h4><p>Du gewinnst, wenn du nach deiner ganzen Gruppe die 8 ohne Foul versenkst. Du verlierst, wenn die 8 zu früh, mit einem Foul (z. B. weiße Kugel) oder bei Aufgabe fällt.</p>',
+    rules9: '<h4>Ziel</h4><p>Es gibt 9 Kugeln (1–9). Zuerst muss immer die <b>Kugel mit der niedrigsten Nummer auf dem Tisch</b> getroffen werden. Wer die <b>9</b> regulär versenkt, gewinnt.</p><h4>Anstoß</h4><p>Zuerst muss die Kugel 1 getroffen werden. Fällt die 9 beim Anstoß, ist das Spiel gewonnen.</p><h4>Zug</h4><p>Versenkst du eine beliebige Kugel ohne Foul, spielst du weiter. Sonst wechselt der Zug.</p><h4>Kombinationen</h4><p>Nach dem ersten Kontakt mit der niedrigsten Kugel darf die 9 direkt, per Kombination oder durch einen glücklichen Abpraller fallen — alles gewinnt, wenn der Stoß foulfrei ist.</p><h4>Fouls</h4><ul><li>Weiße Kugel versenkt.</li><li>Erster Kontakt nicht mit der niedrigsten Kugel.</li><li>Fehlstoß oder nach dem Kontakt keine Kugel versenkt / an der Bande.</li></ul><p>Nach einem Foul setzt der Gegner die weiße Kugel beliebig. Fällt die 9 bei einem Foul, kommt sie zurück auf den Tisch.</p>',
+    rulesE: '<h4>Wirtschaft</h4><ul><li>Start: <b>50 🪙</b> und ein Queue der Stufe 1.</li><li>Gegen Bots: Jeder zahlt einen Einsatz, der Gewinner nimmt den Pot (Gewinn = 2 × Einsatz).</li><li>Spiel mit Freund: Sieg <b>+50 🪙</b>, Niederlage <b>−50 🪙</b>. Mindestens 50 🪙 nötig.</li><li>Das Verlassen eines laufenden Spiels zählt als Niederlage.</li><li>Neue Orte werden durch Siege freigeschaltet ({city} — {n}).</li></ul><h4>Steuerung</h4><ul><li><b>Zielen:</b> mit dem Finger über den Tisch ziehen; die Tasten ⟲ ⟳ für die Feinjustierung.</li><li><b>Kraft:</b> den linken Schieber nach unten ziehen und loslassen.</li><li><b>Effet:</b> roter Punkt auf dem weißen Kreis (Roll/Zug, seitlich). Doppeltipp setzt zurück.</li><li><b>Ball in der Hand:</b> weiße Kugel an eine gute Stelle ziehen.</li><li>Bessere Queues bieten eine längere Bahnvorschau, mehr Kraft, mehr Effet und höhere Genauigkeit. Die Ziellinie bis zum ersten Kontakt gibt es mit jedem Queue.</li></ul>',
+    cue1: 'Anfänger', cue2: 'Ahorn', cue3: 'Esche', cue4: 'Nuss', cue5: 'Ebenholz', cue6: 'Carbon', cue7: 'Golden', cue8: 'Rubin', cue9: 'Diamant', cue10: 'Legende',
+    loc_lviv: 'Lemberg', loc_prague: 'Prag', loc_vaduz: 'Vaduz', loc_zurich: 'Zürich', loc_stuttgart: 'Stuttgart', loc_porto: 'Porto', loc_london: 'London', loc_paris: 'Paris', loc_miami: 'Miami', loc_melbourne: 'Melbourne', loc_beijing: 'Peking', loc_delhi: 'Delhi',
+    tag_lviv: 'Café in der Altstadt', tag_prague: 'Bar an der Moldau', tag_vaduz: 'Club unter den Alpengipfeln', tag_zurich: 'Privatsalon über dem See', tag_stuttgart: 'Automobilclub', tag_porto: 'Portweinkeller',
+    tag_london: 'Pub an der Themse', tag_paris: 'Salon am Eiffelturm', tag_miami: 'Beach-Club', tag_melbourne: 'Club am Fluss', tag_beijing: 'Kaisersaal', tag_delhi: 'Palast des Maharadschas'
+  };
+})();
+
+</script>
+<script>
+(function () {
+  const B = (window.B = window.B || {}); B.L = B.L || {};
+  B.L.pt = {
+    appTitle: 'Bilhar — 8 Ball e 9 Ball',
+    title: 'Bilhar', close: 'Fechar', ok: 'OK', player: 'Jogador',
+    mode8: 'Bola 8', mode9: 'Bola 9',
+    ariaProfile: 'Perfil', ariaSettings: 'Definições', ariaLeft: 'Rodar para a esquerda', ariaRight: 'Rodar para a direita',
+    mPlay: '🎱 Jogar contra bots', mFriend: '👥 Jogar com um amigo', mFriendSub: 'por 50 🪙', mShop: '🏆 Loja de tacos', mProfile: '👤 Perfil', mRating: '🏅 Classificação', mRules: '📖 Regras',
+    tLocs: 'Locais', tShop: 'Loja de tacos', tProfile: 'Perfil', tRating: 'Classificação', tFriend: 'Jogar com um amigo',
+    ratPlayers: 'Jogadores', ratBots: 'Bots',
+    power: 'força', spinL: 'efeito', rotate: '📱↻ Rode o telemóvel na horizontal — a mesa fica maior',
+    outside: 'Aberto fora do Telegram — modo convidado',
+    setTitle: '⚙ Definições', sMusic: '🎵 Música', sMusicSub: 'melodia lounge de fundo', sSfx: '🔊 Sons do jogo', sSfxSub: 'tacadas, bolas, caçapas',
+    sHv: '👁 Melhor visibilidade', sHvSub: 'caçapas brilhantes e linha de mira mais grossa', sLang: '🌐 Idioma',
+    gCont: 'Continuar o jogo', gRules: '📖 Regras', gQuit: 'Desistir',
+    bonus: '🎁 Bónus grátis +{n} 🪙',
+    locProg: 'Vitórias: <b>{w}</b> · próximo local «{name}» — <b>{w} / {n}</b> vitórias',
+    locProgAll: 'Vitórias: <b>{w}</b> · todos os locais desbloqueados 🎉',
+    locRating: 'Classificação {r}', locNeed: '{w} / {n} vitórias', locNeedToast: 'São precisas {n} vitórias (tem {w})',
+    oppStake: 'Aposta {a} → prémio {b}', oppPlay: 'Jogar', oppPoor: 'Faltam 🪙',
+    shLvl: 'Nível {n} · {name}', shEq: '✔ Escolhido', shPick: 'Escolher', shBuy: 'Comprar',
+    stLen: 'Comprimento da previsão', stPow: 'Força da tacada', stSpin: 'Efeito', stAcc: 'Precisão', shHint: 'Ajuda: {p}',
+    pr1: 'trajetória da bola alvo', pr2: '+ desvio da branca', pr3: '+ ressalto da branca na tabela',
+    shLack: 'Faltam-lhe {n} 🪙',
+    pBadge: '🏅 Classificação {n}', pNoUser: 'sem nome de utilizador', pGuest: 'Convidado (fora do Telegram)', pOpen: 'Perfil do Telegram', pShare: 'Partilhar',
+    pChips: '🪙 fichas', pWins: 'vitórias', pLosses: 'derrotas', pGames: 'jogos', pCue: 'Taco escolhido', pLocs: 'Locais desbloqueados',
+    pTo: 'Até «{name}»', pProg: 'Progresso', pAll: 'tudo desbloqueado', pPct: 'Taxa de vitórias',
+    shareProfile: 'O meu perfil — joga bilhar comigo! 🎱',
+    ratHead: 'A sua classificação <b>{r}</b> · posição <b>{p}</b> de {n}', ratTg: 'perfil do Telegram', ratNoUn: 'sem @utilizador',
+    ratScore: ' · resultado {w}:{l}', ratYou: ' (você)', ratMine: 'a sua classificação',
+    ratEmpty: 'Aqui aparecerão os amigos com quem jogar. Toque num jogador para abrir o perfil dele no Telegram.',
+    noPublic: 'Este jogador não tem @utilizador público',
+    handHead: 'Pode mover a branca (atrás da linha)', handAny: 'Bola na mão — coloque a branca onde quiser', noPlace: 'Não pode colocar a branca aqui',
+    timeout: 'Tempo esgotado — a vez passa', trBreak: 'abertura', trOpen: 'mesa aberta', trSolid: 'lisas', trStripe: 'listradas',
+    yourTurn: 'A sua vez', turnOf: 'Vez de: {name}',
+    whyResign: 'Desistiu', whyLeft: 'O adversário abandonou o jogo', whyLink: 'A ligação ao adversário foi perdida',
+    foul: 'Falta: {r}.', fr_cue: 'branca embolsada', fr_nohit: 'nenhuma bola foi tocada', fr_low: 'primeiro tem de tocar a bola n.º {n}', fr_wrong: 'primeira bola tocada incorreta', fr_cush: 'nenhuma bola tocou na tabela',
+    nineWon: 'A bola 9 foi embolsada!', eightWon: 'A bola 8 preta foi embolsada!', eightFoul: 'A bola 8 foi embolsada com falta ({r}).', eightEarly: 'A bola 8 foi embolsada antes do tempo.',
+    groupYou: 'Joga com {g}.', groupOpp: 'O adversário joga com {g}.', gSolid: 'as lisas (1–7)', gStripe: 'as listradas (9–15)',
+    noChipsT: 'Fichas insuficientes', noChipsB: 'Precisa de {n} 🪙 para esta mesa.',
+    rWin: 'Vitória!', rLose: 'Derrota', rUnlock: '🔓 Local «{name}» desbloqueado!', rBal: 'Saldo: {c} 🪙 · Vitórias: {w}',
+    rPeer: '✈️ Perfil de {name} no Telegram', rAgain: 'Desforra', rMenu: 'Ao menu',
+    fCreateT: 'Criar partida', fStake: 'Aposta: <b>50 🪙</b> cada. Vencedor +50, perdedor −50.',
+    fNeed: 'Precisa de pelo menos 50 🪙 (tem {n}).', fCreate: '🔗 Criar ligação de convite',
+    fJoinT: 'Entrar com um código', fCodePh: 'Cole uma ligação ou código (ex.: r8abc123)', fJoin: 'Entrar',
+    fNoCode: 'Não foi encontrado nenhum código de sala no texto.', fCreating: 'A criar a sala…', fNetErr: 'Erro de rede: {e}', fNetErrDef: 'não foi possível criar a sala',
+    fWait: '{mode} · à espera de um amigo', fWaitInfo: 'Envie a ligação ao seu amigo. Não feche este ecrã até ele entrar.',
+    fCopy: 'Copiar', fCopied: 'Copiado ✔', fShare: 'Partilhar no Telegram', fCancel: 'Cancelar',
+    fShareMsg: 'Joga bilhar comigo 🎱 ({mode}, aposta 50 🪙)',
+    fRejGuest: 'Não tem fichas suficientes (são precisas 50).', fRejHost: 'O anfitrião não tem fichas suficientes.', fRejected: 'A sala rejeitou-o.',
+    fBadCode: 'Código de sala inválido.', fNeedPlay: 'Precisa de pelo menos 50 🪙 para jogar com um amigo.', fConnecting: 'A ligar ao seu amigo…',
+    fGone: 'Sala não encontrada ou o seu amigo já a fechou. Peça uma nova ligação.', fNoChips: 'Fichas insuficientes.',
+    unfinT: 'Jogo inacabado', unfinB: 'O último jogo com um amigo foi interrompido — conta como derrota (−50 🪙).',
+    netLoad: 'Não foi possível carregar o módulo de rede. Verifique a ligação à internet.',
+    rulesT: '📖 Regras do jogo', tabE: 'Prémios e controlos',
+    rules8: '<h4>Objetivo</h4><p>Embolsar todas as bolas do seu grupo (lisas 1–7 ou listradas 9–15) e depois a <b>bola 8</b> preta.</p><h4>Abertura</h4><p>O primeiro jogador abre (a branca pode ser colocada atrás da linha). Uma 8 embolsada na abertura volta à mesa. Se nada for embolsado na abertura, a vez passa sem falta.</p><h4>Escolha dos grupos</h4><p>A mesa fica aberta até alguém embolsar legalmente uma bola (que não seja a 8) após a abertura — esse grupo passa a ser seu e o adversário fica com o outro.</p><h4>Vez</h4><p>Se embolsar uma bola sua sem falta, joga outra vez. Caso contrário, a vez passa.</p><h4>Faltas</h4><ul><li>Branca embolsada.</li><li>O primeiro contacto não é com uma bola do seu grupo (com a 8 só quando todo o grupo estiver embolsado).</li><li>Nenhuma bola tocada (falhanço).</li><li>Após o contacto, nenhuma bola é embolsada nem toca na tabela.</li></ul><p>Após uma falta, o adversário tem <b>bola na mão</b> — coloca a branca onde quiser.</p><h4>Vitória e derrota</h4><p>Ganha ao embolsar a 8 depois de todo o seu grupo, sem falta. Perde se a 8 for embolsada antes do tempo, com falta (por exemplo, a branca) ou se desistir.</p>',
+    rules9: '<h4>Objetivo</h4><p>Há 9 bolas (1–9). Tem sempre de tocar primeiro na <b>bola de menor número na mesa</b>. Ganha quem embolsar legalmente a <b>bola 9</b>.</p><h4>Abertura</h4><p>Tem de tocar primeiro na bola 1. Se a 9 for embolsada na abertura, ganha-se o jogo.</p><h4>Vez</h4><p>Se embolsar qualquer bola sem falta, joga outra vez. Caso contrário, a vez passa.</p><h4>Combinações</h4><p>Depois de tocar primeiro na bola mais baixa, pode embolsar a 9 diretamente, por combinação ou com um ressalto feliz — tudo vale se a tacada não tiver falta.</p><h4>Faltas</h4><ul><li>Branca embolsada.</li><li>O primeiro contacto não é com a bola mais baixa.</li><li>Falhanço, ou nenhuma bola embolsada nem na tabela após o contacto.</li></ul><p>Após uma falta, o adversário coloca a branca onde quiser. Se a 9 for embolsada com falta, volta à mesa.</p>',
+    rulesE: '<h4>Economia</h4><ul><li>Início: <b>50 🪙</b> e um taco de nível 1.</li><li>Contra bots: cada um paga uma aposta e o vencedor leva o bolo (prémio = 2 × aposta).</li><li>Jogo com um amigo: vitória <b>+50 🪙</b>, derrota <b>−50 🪙</b>. São precisas pelo menos 50 🪙.</li><li>Sair de um jogo a decorrer conta como derrota.</li><li>Os novos locais abrem pelo número de vitórias ({city} — {n}).</li></ul><h4>Controlos</h4><ul><li><b>Pontaria:</b> deslize o dedo pela mesa; os botões ⟲ ⟳ servem para ajuste fino.</li><li><b>Força:</b> arraste o controlo da esquerda para baixo e solte.</li><li><b>Efeito:</b> ponto vermelho no círculo branco (corrido/puxado, lateral). Toque duplo para repor.</li><li><b>Bola na mão:</b> arraste a branca para um bom sítio.</li><li>Melhores tacos dão uma previsão mais longa, mais força, mais efeito e mais precisão. A linha de mira até ao primeiro contacto existe com todos.</li></ul>',
+    cue1: 'Principiante', cue2: 'Bordo', cue3: 'Freixo', cue4: 'Nogueira', cue5: 'Ébano', cue6: 'Carbono', cue7: 'Dourado', cue8: 'Rubi', cue9: 'Diamante', cue10: 'Lenda',
+    loc_lviv: 'Lviv', loc_prague: 'Praga', loc_vaduz: 'Vaduz', loc_zurich: 'Zurique', loc_stuttgart: 'Estugarda', loc_porto: 'Porto', loc_london: 'Londres', loc_paris: 'Paris', loc_miami: 'Miami', loc_melbourne: 'Melbourne', loc_beijing: 'Pequim', loc_delhi: 'Deli',
+    tag_lviv: 'Café na cidade velha', tag_prague: 'Bar no Moldava', tag_vaduz: 'Clube junto aos cumes alpinos', tag_zurich: 'Salão privado sobre o lago', tag_stuttgart: 'Clube automóvel', tag_porto: 'Cave de vinho do Porto',
+    tag_london: 'Pub junto ao Tamisa', tag_paris: 'Salão junto à Torre Eiffel', tag_miami: 'Clube de praia', tag_melbourne: 'Clube junto ao rio', tag_beijing: 'Salão imperial', tag_delhi: 'Palácio do marajá'
+  };
+})();
+
+</script>
 <script>
 /* Конфігурація: налаштування бота, киї, локації, суперники */
 (function () {
@@ -401,16 +899,16 @@ button.rrow:active{transform:scale(.99)}
      err     – випадкова похибка удару, градуси
      predict – 1: траєкторія прицільної кулі; 2: + відхилення битка; 3: + відскок від борту */
   B.CUES = [
-    { lv: 1,  name: 'Новачок',      price: 0,     aimLen: 260,  maxPower: 3000, spin: 0.20, err: 0.60, predict: 1, c: ['#c58a4a', '#e8c89a', '#7a4a1e', '#f5f0e0'] },
-    { lv: 2,  name: 'Клен',         price: 500,   aimLen: 340,  maxPower: 3250, spin: 0.32, err: 0.45, predict: 1, c: ['#b8763a', '#f0d8a8', '#8a5524', '#ffffff'] },
-    { lv: 3,  name: 'Ясен',         price: 1000,  aimLen: 430,  maxPower: 3500, spin: 0.44, err: 0.30, predict: 2, c: ['#9c6b3c', '#ecd9b0', '#3b6ea5', '#ffffff'] },
-    { lv: 4,  name: 'Горіх',        price: 1500,  aimLen: 530,  maxPower: 3750, spin: 0.56, err: 0.20, predict: 2, c: ['#5a3a22', '#e6cfa0', '#c0392b', '#f1c40f'] },
-    { lv: 5,  name: 'Ебен',         price: 2000,  aimLen: 640,  maxPower: 4000, spin: 0.68, err: 0.10, predict: 2, c: ['#1f1a17', '#e3c9a0', '#b8892e', '#f7e7b0'] },
-    { lv: 6,  name: 'Карбон',       price: 2500,  aimLen: 760,  maxPower: 4250, spin: 0.78, err: 0.05, predict: 3, c: ['#222831', '#8fa3b5', '#2ecc71', '#d6ffe8'] },
-    { lv: 7,  name: 'Золотий',      price: 3000,  aimLen: 880,  maxPower: 4500, spin: 0.86, err: 0.0,  predict: 3, c: ['#3a2a14', '#f2d98a', '#e0a82e', '#fff3c4'] },
-    { lv: 8,  name: 'Рубіновий',    price: 4000,  aimLen: 1000, maxPower: 4750, spin: 0.92, err: 0.0,  predict: 3, c: ['#4a0f1a', '#f0d0c0', '#e0194a', '#ffc2d1'] },
-    { lv: 9,  name: 'Діамантовий',  price: 5000,  aimLen: 1150, maxPower: 5000, spin: 0.97, err: 0.0,  predict: 3, c: ['#0f2a44', '#dff3ff', '#4cc9f0', '#ffffff'] },
-    { lv: 10, name: 'Легенда',      price: 10000, aimLen: 1400, maxPower: 5300, spin: 1.0,  err: 0.0,  predict: 3, c: ['#2a0f3f', '#fff1c1', '#ffd700', '#ff7bff'] }
+    { lv: 1,  price: 0,     aimLen: 260,  maxPower: 3000, spin: 0.20, err: 0.60, predict: 1, c: ['#c58a4a', '#e8c89a', '#7a4a1e', '#f5f0e0'] },
+    { lv: 2,  price: 500,   aimLen: 340,  maxPower: 3250, spin: 0.32, err: 0.45, predict: 1, c: ['#b8763a', '#f0d8a8', '#8a5524', '#ffffff'] },
+    { lv: 3,  price: 1000,  aimLen: 430,  maxPower: 3500, spin: 0.44, err: 0.30, predict: 2, c: ['#9c6b3c', '#ecd9b0', '#3b6ea5', '#ffffff'] },
+    { lv: 4,  price: 1500,  aimLen: 530,  maxPower: 3750, spin: 0.56, err: 0.20, predict: 2, c: ['#5a3a22', '#e6cfa0', '#c0392b', '#f1c40f'] },
+    { lv: 5,  price: 2000,  aimLen: 640,  maxPower: 4000, spin: 0.68, err: 0.10, predict: 2, c: ['#1f1a17', '#e3c9a0', '#b8892e', '#f7e7b0'] },
+    { lv: 6,  price: 2500,  aimLen: 760,  maxPower: 4250, spin: 0.78, err: 0.05, predict: 3, c: ['#222831', '#8fa3b5', '#2ecc71', '#d6ffe8'] },
+    { lv: 7,  price: 3000,  aimLen: 880,  maxPower: 4500, spin: 0.86, err: 0.0,  predict: 3, c: ['#3a2a14', '#f2d98a', '#e0a82e', '#fff3c4'] },
+    { lv: 8,  price: 4000,  aimLen: 1000, maxPower: 4750, spin: 0.92, err: 0.0,  predict: 3, c: ['#4a0f1a', '#f0d0c0', '#e0194a', '#ffc2d1'] },
+    { lv: 9,  price: 5000,  aimLen: 1150, maxPower: 5000, spin: 0.97, err: 0.0,  predict: 3, c: ['#0f2a44', '#dff3ff', '#4cc9f0', '#ffffff'] },
+    { lv: 10, price: 10000, aimLen: 1400, maxPower: 5300, spin: 1.0,  err: 0.0,  predict: 3, c: ['#2a0f3f', '#fff1c1', '#ffd700', '#ff7bff'] }
   ];
 
   /* ---------------- Локації ---------------- */
@@ -444,17 +942,22 @@ button.rrow:active{transform:scale(.99)}
       opp: [['Арджун Кападія', 8100, 60000], ['Прія Шарма', 8250, 72000], ['Вікрам Сінгх', 8400, 85000], ['Раджеш Мехта', 8550, 100000]] }
   ];
 
+  B.CUES.forEach((c) => Object.defineProperty(c, 'name', { enumerable: true, get() { return B.t('cue' + c.lv); } }));
+
   LOC.forEach((l, i) => {
+    l.uk = l.name; l.tagUk = l.tag;
+    Object.defineProperty(l, 'name', { enumerable: true, get() { return B.t('loc_' + this.id); } });
+    Object.defineProperty(l, 'tag', { enumerable: true, get() { return B.t('tag_' + this.id); } });
     l.index = i;
     l.needWins = WINS[i];
-    l.opponents = l.opp.map((o, k) => ({
-      name: o[0], rating: o[1], stake: o[2], reward: o[2] * 2,
+    l.opponents = l.opp.map((o, k) => Object.defineProperty({
+      uk: o[0], rating: o[1], stake: o[2], reward: o[2] * 2,
       cueLevel: Math.min(10, Math.max(1, Math.round(o[1] / 900) + 1)),
       ua: i === 0 && k === 0,
       female: FEMALE.has(o[0]),
       loc: l.id, locIndex: i, idx: k,
       key: l.id + '_' + k
-    }));
+    }, 'name', { enumerable: true, get() { return B.botName(this.uk); } }));
   });
   B.LOC = LOC;
 
@@ -550,7 +1053,9 @@ button.rrow:active{transform:scale(.99)}
     photo: u ? (u.photo_url || '') : '',
     inTelegram: !!(tg && tg.initData)
   };
-  B.user.name = (B.user.first + ' ' + B.user.last).trim() || B.user.username || 'Гравець';
+  B.user.name = (B.user.first + ' ' + B.user.last).trim() || B.user.username || '';
+  B.user.anon = !B.user.name;
+  if (B.user.anon) B.user.name = B.t('player');
   B.user.link = B.user.username ? 'https://t.me/' + B.user.username : (B.user.id ? 'tg://user?id=' + B.user.id : '');
 
   B.startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) ||
@@ -558,7 +1063,7 @@ button.rrow:active{transform:scale(.99)}
 
   /* Безпечні дані про гравця з мережі та посилання на його профіль у Telegram */
   B.cleanPeer = (m) => ({
-    name: String(m.name || 'Гравець').slice(0, 40),
+    name: String(m.name || B.t('player')).slice(0, 40),
     username: /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(m.username || '') ? m.username : '',
     id: Number.isFinite(+m.id) && +m.id > 0 ? Math.floor(+m.id) : 0,
     photo: typeof m.photo === 'string' ? m.photo.slice(0, 300) : '',
@@ -568,7 +1073,7 @@ button.rrow:active{transform:scale(.99)}
   B.profileLink = (p) => (p.username ? 'https://t.me/' + p.username : (p.id ? 'tg://user?id=' + p.id : ''));
   B.openProfile = (p) => {
     const l = B.profileLink(p);
-    if (!l) { B.ui && B.ui.toast && B.ui.toast('У цього гравця немає публічного @username'); return; }
+    if (!l) { B.ui && B.ui.toast && B.ui.toast(B.t('noPublic')); return; }
     B.openLink(l);
   };
 
@@ -1127,8 +1632,8 @@ button.rrow:active{transform:scale(.99)}
     const nonCue = shot.pocketed.filter((id) => id !== 0);
     const res = { foul: false, msg: '', keep: false, winner: null };
     const reasons = [];
-    if (shot.cuePocketed) reasons.push('биток у лузі');
-    if (shot.first === null) reasons.push('не торкнулись жодної кулі');
+    if (shot.cuePocketed) reasons.push({ r: 'cue' });
+    if (shot.first === null) reasons.push({ r: 'nohit' });
 
     let legalFirst;
     // «до удару» кулі на столі = ті, що є зараз + забиті цим ударом
@@ -1137,7 +1642,7 @@ button.rrow:active{transform:scale(.99)}
     if (state.mode === '9') {
       const low = Math.min(...before);
       legalFirst = (id) => id === low;
-      if (shot.first !== null && !legalFirst(shot.first)) reasons.push('першим має бути шар №' + low);
+      if (shot.first !== null && !legalFirst(shot.first)) reasons.push({ r: 'low', n: low });
     } else {
       const g = state.groups[me];
       if (!g) legalFirst = (id) => id !== 8;
@@ -1145,23 +1650,23 @@ button.rrow:active{transform:scale(.99)}
         const ownBefore = before.filter((id) => groupOf(id) === g);
         legalFirst = ownBefore.length ? (id) => groupOf(id) === g : (id) => id === 8;
       }
-      if (shot.first !== null && !legalFirst(shot.first)) reasons.push('невірний перший шар');
+      if (shot.first !== null && !legalFirst(shot.first)) reasons.push({ r: 'wrong' });
     }
 
     // після дотику хоч одна куля має бути забита або торкнутись борту (на розбитті — поблажка)
     if (!state.breaking && shot.first !== null && nonCue.length === 0 && shot.cushionAfter === 0) {
-      reasons.push('жодна куля не торкнулась борту');
+      reasons.push({ r: 'cush' });
     }
 
     const foul = reasons.length > 0;
     res.foul = foul;
-    if (foul) res.msg = 'Фол: ' + reasons[0] + '.';
+    if (foul) res.msg = Object.assign({ k: 'foul' }, reasons[0]);
 
     /* ---------- Дев'ятка ---------- */
     if (state.mode === '9') {
       state.out.push(...nonCue);
       if (nonCue.includes(9)) {
-        if (!foul) { res.winner = me; res.msg = 'Дев\'ятку забито!'; }
+        if (!foul) { res.winner = me; res.msg = { k: 'nineWon' }; }
         else { respot(balls, 9); state.out = state.out.filter((i) => i !== 9); }
       }
       if (!res.winner) res.keep = !foul && nonCue.some((i) => i !== 9);
@@ -1176,10 +1681,10 @@ button.rrow:active{transform:scale(.99)}
         } else {
           const g = state.groups[me];
           const ownBefore = g ? before.filter((id) => groupOf(id) === g).length : 7;
-          if (g && ownBefore === 0 && !foul) { res.winner = me; res.msg = 'Чорну вісімку забито!'; }
+          if (g && ownBefore === 0 && !foul) { res.winner = me; res.msg = { k: 'eightWon' }; }
           else {
             res.winner = opp;
-            res.msg = foul ? ('Вісімка забита з фолом (' + reasons[0] + ').') : 'Вісімку забито передчасно.';
+            res.msg = foul ? Object.assign({ k: 'eightFoul' }, reasons[0]) : { k: 'eightEarly' };
           }
         }
       }
@@ -1190,7 +1695,7 @@ button.rrow:active{transform:scale(.99)}
           if (first) {
             const gm = groupOf(first);
             state.groups[me] = gm; state.groups[opp] = gm === 'solid' ? 'stripe' : 'solid';
-            res.msg = (me === 0 ? 'Ви граєте ' : 'Суперник грає ') + (gm === 'solid' ? 'суцільними (1–7)' : 'смугастими (9–15)') + '.';
+            res.msg = { k: 'groups', who: me, g: gm };
           }
         }
         state.out.push(...nonCue);
@@ -1423,7 +1928,7 @@ button.rrow:active{transform:scale(.99)}
   };
 
   B.botSVG = (o) => {
-    const r = mk(hash(o.key + o.name));
+    const r = mk(hash(o.key + (o.uk || o.name)));
     const f = !!o.female, loc = o.loc, acc = ACC[loc] || '#2d6cdf';
     const L = B.LOC[o.locIndex], bg = L ? L.bg : ['#234', '#468'];
     const skin = pick(r, SKIN[SKINSET[loc] || 'light']), skinD = dk(skin, 0.82);
@@ -1902,7 +2407,7 @@ button.rrow:active{transform:scale(.99)}
     leaveLandscape();
     G.running = false; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = []; G.phase = 'idle'; G.aimVisible = G.cueVisible = false;
   };
-  G.resign = () => { if (G.phase === 'over') return; if (cfg.net) cfg.net.send({ t: 'leave' }); finish(1 - me, 'Ви здалися'); };
+  G.resign = () => { if (G.phase === 'over') return; if (cfg.net) cfg.net.send({ t: 'leave' }); finish(1 - me, { k: 'whyResign' }); };
 
   /* ---------------- Цикл ---------------- */
   function loop(now) {
@@ -1923,6 +2428,7 @@ button.rrow:active{transform:scale(.99)}
     Rn.draw(G, dt);
   }
 
+  G.myIndex = () => me;
   const isMyInput = () => G.state && G.state.turn === me && !players[me].isBot && !G.state.winner;
 
   /* ---------------- Початок ходу ---------------- */
@@ -1940,7 +2446,7 @@ button.rrow:active{transform:scale(.99)}
     if (isMyInput()) {
       turnLeft = B.CFG.TURN_SECONDS; G.aimVisible = true; G.placing = !!st.hand; G.placeValid = true; lastValidPos = { x: cue.x, y: cue.y };
       lockControls(false);
-      if (st.hand) toast(st.hand === 'head' ? 'Можна перемістити биток (за лінією)' : 'Куля в руках — поставте биток куди завгодно');
+      if (st.hand) toast(B.t(st.hand === 'head' ? 'handHead' : 'handAny'));
     } else {
       lockControls(true);
       if (players[st.turn].isBot) later(botTurn, 800);
@@ -2020,14 +2526,14 @@ button.rrow:active{transform:scale(.99)}
   function afterResult(res) {
     const st = G.state;
     if (res.foul) { B.audio.foul(); }
-    if (st.msg) toast(st.msg, res.foul);
+    if (st.msg) toast(B.msgText(st.msg, me), res.foul);
     updateHUD();
     if (st.winner !== null) { later(() => finish(st.winner, st.msg), 1100); return; }
     later(() => { if (G.running) beginTurn(false); }, st.msg ? 1000 : 450);
   }
   function onTimeout() {
-    turnLeft = 99; G.state.foul = true; G.state.hand = 'any'; G.state.turn = 1 - me; G.state.msg = 'Час вийшов — хід переходить';
-    toast(G.state.msg, true); B.audio.foul();
+    turnLeft = 99; G.state.foul = true; G.state.hand = 'any'; G.state.turn = 1 - me; G.state.msg = { k: 'timeout' };
+    toast(B.msgText(G.state.msg, me), true); B.audio.foul();
     if (cfg.net) cfg.net.send({ t: 'timeout', snap: Rl.snapshot(G.state, G.balls) });
     G.aimVisible = false; lockControls(true);
     later(() => beginTurn(false), 800);
@@ -2054,10 +2560,10 @@ button.rrow:active{transform:scale(.99)}
     } else if (m.t === 'result') {
       if (G.phase === 'waitResult') applyRemote(m); else pendingResult = m;
     } else if (m.t === 'timeout') {
-      Rl.restore(m.snap, G.state, G.balls); toast(G.state.msg, true); B.audio.foul(); tweenFn = null; later(() => beginTurn(false), 800);
-    } else if (m.t === 'leave') finish(me, 'Суперник покинув гру');
+      Rl.restore(m.snap, G.state, G.balls); toast(B.msgText(G.state.msg, me), true); B.audio.foul(); tweenFn = null; later(() => beginTurn(false), 800);
+    } else if (m.t === 'leave') finish(me, { k: 'whyLeft' });
   };
-  G.onNetClosed = () => { if (G.running && G.phase !== 'over' && G.state.winner === null) finish(me, "Зв'язок із суперником втрачено"); };
+  G.onNetClosed = () => { if (G.running && G.phase !== 'over' && G.state.winner === null) finish(me, { k: 'whyLink' }); };
 
   /* ---------------- Керування ---------------- */
   const stage = () => $('stage');
@@ -2115,7 +2621,7 @@ button.rrow:active{transform:scale(.99)}
     if (!powerDrag) return; powerDrag = false;
     if (G.phase !== 'aim') return;
     if (power < 0.04) { power = 0; setPowerUI(0); G.aim.pull = 0; return; }
-    if (G.state.hand && !G.placeValid) { toast('Биток не можна ставити сюди', true); G.aim.pull = 0; setPowerUI(0); return; }
+    if (G.state.hand && !G.placeValid) { toast(B.t('noPlace'), true); G.aim.pull = 0; setPowerUI(0); return; }
     fire();
   }
   function fire() {
@@ -2180,10 +2686,10 @@ button.rrow:active{transform:scale(.99)}
     if (cfg.mode === '8') {
       [0, 1].forEach((i) => {
         const g = st.groups[i], el = $('p' + i + 'tray');
-        if (!g) { el.innerHTML = '<em>' + (st.breaking ? 'розбиття' : 'відкритий стіл') + '</em>'; return; }
+        if (!g) { el.innerHTML = '<em>' + B.t(st.breaking ? 'trBreak' : 'trOpen') + '</em>'; return; }
         const ids = g === 'solid' ? [1, 2, 3, 4, 5, 6, 7] : [9, 10, 11, 12, 13, 14, 15];
         if (G.balls.find((b) => b.id === 8 && !b.pocketed) && ids.every((id) => G.balls.find((b) => b.id === id).pocketed)) ids.length = 0, ids.push(8);
-        el.innerHTML = (g === 'solid' ? '<em>суцільні</em>' : '<em>смугасті</em>') + ids.map((id) => {
+        el.innerHTML = '<em>' + B.t(g === 'solid' ? 'trSolid' : 'trStripe') + '</em>' + ids.map((id) => {
           const pk = G.balls.find((b) => b.id === id).pocketed; return '<span class="' + (pk ? 'out' : '') + '">' + B.ballHTML(id, 17) + '</span>';
         }).join('');
       });
@@ -2200,13 +2706,20 @@ button.rrow:active{transform:scale(.99)}
   function updateTimer() {
     const on = isMyInput() && G.phase === 'aim';
     $('tbar').style.width = on ? Math.max(0, turnLeft / B.CFG.TURN_SECONDS * 100) + '%' : '0%';
-    $('turnTxt').textContent = G.state.winner !== null ? '' : (G.state.turn === me ? 'Ваш хід' : 'Хід: ' + players[G.state.turn].name);
+    $('turnTxt').textContent = G.state.winner !== null ? '' : (G.state.turn === me ? B.t('yourTurn') : B.t('turnOf', { name: players[G.state.turn].name }));
   }
   function toast(t, bad) {
     const el = $('toast'); el.textContent = t; el.classList.toggle('bad', !!bad); el.classList.add('show');
     clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200);
   }
   G.toast = toast;
+  /* Зміна мови під час гри: імена ботів, підписи, табло */
+  G.relang = () => {
+    if (!cfg || !G.running) return;
+    players.forEach((p) => { if (p.opp) p.name = p.opp.name; });
+    if (players[me] && players[me].isMe) players[me].name = B.user.name;
+    setupHUD(); updateHUD();
+  };
 
   /* ---------------- Горизонтальний режим ---------------- */
   const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -2276,7 +2789,7 @@ button.rrow:active{transform:scale(.99)}
     if (loading) return loading;
     const urls = [B.CFG.PEER_CDN, 'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js'];
     const tryLoad = (i) => new Promise((res, rej) => {
-      if (i >= urls.length) return rej(new Error('Не вдалося завантажити мережевий модуль. Перевірте інтернет.'));
+      if (i >= urls.length) return rej(new Error(B.t('netLoad')));
       const s = document.createElement('script'); s.src = urls[i];
       s.onload = () => (window.Peer ? res() : tryLoad(i + 1).then(res, rej));
       s.onerror = () => { s.remove(); tryLoad(i + 1).then(res, rej); };
@@ -2355,7 +2868,7 @@ button.rrow:active{transform:scale(.99)}
 
   const UI = (B.ui = {});
   const stack = ['screen-menu'];
-  let current = 'screen-menu';
+  let current = 'screen-menu', settingsOpen = null;
 
   /* ---------------- Навігація ---------------- */
   UI.show = (id, push) => {
@@ -2389,7 +2902,7 @@ button.rrow:active{transform:scale(.99)}
     $('modalCard').innerHTML = html; $('modal').classList.remove('hidden');
     $('modal')._onClose = onClose || null;
   };
-  UI.closeModal = () => { const m = $('modal'); m.classList.add('hidden'); const f = m._onClose; m._onClose = null; f && f(); };
+  UI.closeModal = () => { settingsOpen = null; const m = $('modal'); m.classList.add('hidden'); const f = m._onClose; m._onClose = null; f && f(); };
 
   /* ---------------- Верхня панель ---------------- */
   UI.refreshChips = () => { $('chipsVal').textContent = B.fmt(S().chips); };
@@ -2400,24 +2913,43 @@ button.rrow:active{transform:scale(.99)}
 
   /* Налаштування (і пауза під час гри) */
   UI.openSettings = (inGame) => {
+    const t = B.t;
     const row = (id, label, sub) => `<button class="srow" id="${id}"><span><b>${label}</b><small>${sub}</small></span><i class="sw"></i></button>`;
-    UI.modal(`<h3>⚙ Налаштування</h3>
-      ${row('sMusic', '🎵 Музика', 'фонова лаунж-мелодія')}
-      ${row('sSfx', '🔊 Звуки гри', 'удари, кулі, лузи')}
-      ${row('sHv', '👁 Покращена видимість', 'яскраві лузи та товща лінія прицілу')}
-      ${inGame ? `<button class="btn primary wide" id="gmCont">Продовжити гру</button>
-        <button class="btn wide" id="gmRules">📖 Правила</button>
-        <button class="btn danger wide" id="gmQuit">Здатися</button>` : '<button class="btn wide" id="mClose">Закрити</button>'}`);
+    UI.modal(`<h3>${t('setTitle')}</h3>
+      ${row('sMusic', t('sMusic'), t('sMusicSub'))}
+      ${row('sSfx', t('sSfx'), t('sSfxSub'))}
+      ${row('sHv', t('sHv'), t('sHvSub'))}
+      <div class="langBox"><div class="langT">${t('sLang')}</div>
+        <div class="langGrid">${B.LANGS.map((l) => `<button class="lang ${l.code === B.lang() ? 'on' : ''}" data-l="${l.code}"><span>${l.flag}</span>${l.name}</button>`).join('')}</div></div>
+      ${inGame ? `<button class="btn primary wide" id="gmCont">${t('gCont')}</button>
+        <button class="btn wide" id="gmRules">${t('gRules')}</button>
+        <button class="btn danger wide" id="gmQuit">${t('gQuit')}</button>` : `<button class="btn wide" id="mClose">${t('close')}</button>`}`);
+    settingsOpen = !!inGame;
     const bind = (id, key, fn) => {
       const el = $(id), upd = () => el.classList.toggle('on', !!S()[key]);
       upd(); el.onclick = () => { fn(); upd(); };
     };
     bind('sMusic', 'music', toggleMusic); bind('sSfx', 'sfx', toggleSfx); bind('sHv', 'hv', toggleHv);
+    $('modalCard').querySelectorAll('.lang').forEach((b) => (b.onclick = () => { if (b.dataset.l === B.lang()) return; B.audio.click(); UI.setLang(b.dataset.l); }));
     if (inGame) {
       $('gmCont').onclick = UI.closeModal;
       $('gmRules').onclick = () => UI.openRules();
       $('gmQuit').onclick = () => { UI.closeModal(); B.Game.resign(); };
     } else $('mClose').onclick = UI.closeModal;
+  };
+
+  /* Зміна мови: оновити весь інтерфейс без перезавантаження */
+  UI.setLang = (code) => {
+    const wasOpen = settingsOpen, scroll = $('modalCard').scrollTop;
+    B.setLang(code);
+    if (B.user.anon) B.user.name = B.t('player');
+    $('tbName').textContent = B.user.name; $('tbAvatar').innerHTML = B.avatarHTML(B.user.name, B.user.photo, 30);
+    const bb = $('bonusBtn'); if (bb) bb.remove();
+    if (current !== 'screen-friend' && current !== 'screen-game') UI.show(current, false);
+    if (B.Game && B.Game.relang) B.Game.relang();
+    renderMenu();
+    $('verLine').textContent = B.user.inTelegram ? '' : B.t('outside');
+    if (wasOpen !== null) { UI.openSettings(wasOpen); $('modalCard').scrollTop = scroll; }
   };
 
   /* ---------------- Меню ---------------- */
@@ -2431,7 +2963,7 @@ button.rrow:active{transform:scale(.99)}
     if (B.store.bonusReady()) {
       if (!extra) {
         extra = document.createElement('button'); extra.id = 'bonusBtn'; extra.className = 'big gold';
-        extra.textContent = '🎁 Безкоштовний бонус +' + B.CFG.BONUS_AMOUNT + ' 🪙';
+        extra.textContent = B.t('bonus', { n: B.CFG.BONUS_AMOUNT });
         extra.onclick = () => { if (B.store.claimBonus()) { B.audio.buy(); UI.refreshChips(); extra.remove(); } };
         document.querySelector('#screen-menu .menu').prepend(extra);
       }
@@ -2443,21 +2975,21 @@ button.rrow:active{transform:scale(.99)}
     const wins = S().wins, un = B.store.unlockedIndex();
     const next = B.LOC[un];
     $('locProgress').innerHTML = next
-      ? `Перемог: <b>${wins}</b> · наступна локація «${next.name}» — <b>${wins} / ${next.needWins}</b> перемог`
-      : `Перемог: <b>${wins}</b> · усі локації відкрито 🎉`;
+      ? B.t('locProg', { w: wins, name: esc(next.name), n: next.needWins })
+      : B.t('locProgAll', { w: wins });
     $('locList').innerHTML = B.LOC.map((l, i) => {
       const open = B.store.isUnlocked(l);
       const pct = Math.min(100, Math.round(wins / Math.max(1, l.needWins) * 100));
       const rng = l.opponents[0].rating + '–' + l.opponents[3].rating;
       return `<button class="loc ${open ? '' : 'locked'}" data-i="${i}" style="--a:${l.bg[0]};--b:${l.bg[1]};--felt:${l.felt}">
         <span class="em">${l.emoji}</span>
-        <span class="lt"><b>${l.name}</b><small>${l.tag}</small><small class="rt">Рейтинг ${rng}</small></span>
-        ${open ? '<span class="go">›</span>' : `<span class="lock"><i>🔒</i><span class="need">${wins} / ${l.needWins} перемог</span><span class="pb"><span style="width:${pct}%"></span></span></span>`}
+        <span class="lt"><b>${l.name}</b><small>${l.tag}</small><small class="rt">${B.t('locRating', { r: rng })}</small></span>
+        ${open ? '<span class="go">›</span>' : `<span class="lock"><i>🔒</i><span class="need">${B.t('locNeed', { w: wins, n: l.needWins })}</span><span class="pb"><span style="width:${pct}%"></span></span></span>`}
       </button>`;
     }).join('');
     $('locList').querySelectorAll('.loc').forEach((b) => (b.onclick = () => {
       const l = B.LOC[+b.dataset.i];
-      if (!B.store.isUnlocked(l)) { B.haptic('err'); B.audio.foul(); UI.toastIn(b, `Потрібно ${l.needWins} перемог (зараз ${S().wins})`); return; }
+      if (!B.store.isUnlocked(l)) { B.haptic('err'); B.audio.foul(); UI.toastIn(b, B.t('locNeedToast', { n: l.needWins, w: S().wins })); return; }
       B.audio.click(); openOpponents(l);
     }));
   }
@@ -2469,15 +3001,15 @@ button.rrow:active{transform:scale(.99)}
 
   function openOpponents(loc) {
     const mode = S().mode;
-    UI.modal(`<h3>${loc.emoji} ${loc.name} <small>· ${mode === '8' ? 'Вісімка' : 'Дев\'ятка'}</small></h3>
+    UI.modal(`<h3>${loc.emoji} ${loc.name} <small>· ${B.t('mode' + mode)}</small></h3>
       <div class="opps">${loc.opponents.map((o, i) => `
         <div class="opp">
           ${B.botAvatar(o, 50)}
-          <div class="oi"><b>${esc(o.name)}</b><small>Рейтинг ${o.rating}</small>
-            <small>Внесок ${chipHTML(o.stake, o.ua)} → нагорода ${chipHTML(o.reward, o.ua)}</small></div>
-          <button class="btn ${S().chips >= o.stake ? 'primary' : ''}" data-i="${i}" ${S().chips >= o.stake ? '' : 'disabled'}>${S().chips >= o.stake ? 'Грати' : 'Мало 🪙'}</button>
+          <div class="oi"><b>${esc(o.name)}</b><small>${B.t('locRating', { r: o.rating })}</small>
+            <small>${B.t('oppStake', { a: chipHTML(o.stake, o.ua), b: chipHTML(o.reward, o.ua) })}</small></div>
+          <button class="btn ${S().chips >= o.stake ? 'primary' : ''}" data-i="${i}" ${S().chips >= o.stake ? '' : 'disabled'}>${B.t(S().chips >= o.stake ? 'oppPlay' : 'oppPoor')}</button>
         </div>`).join('')}</div>
-      <button class="btn wide" id="mClose">Закрити</button>`);
+      <button class="btn wide" id="mClose">${B.t('close')}</button>`);
     $('modalCard').querySelectorAll('.opp .btn').forEach((b) => (b.onclick = () => { UI.closeModal(); B.match.startBot(loc, loc.opponents[+b.dataset.i]); }));
     $('mClose').onclick = UI.closeModal;
   }
@@ -2488,26 +3020,26 @@ button.rrow:active{transform:scale(.99)}
     const st = S();
     $('cueList').innerHTML = B.CUES.map((c) => {
       const owned = st.ownedCues.includes(c.lv), eq = st.cue === c.lv;
-      const btn = eq ? '<button class="btn" disabled>✔ Обрано</button>'
-        : owned ? `<button class="btn primary" data-act="eq" data-lv="${c.lv}">Обрати</button>`
-        : `<button class="btn ${st.chips >= c.price ? 'gold' : ''}" data-act="buy" data-lv="${c.lv}">${chipHTML(c.price)} Купити</button>`;
-      const pr = ['', 'траєкторія прицільної кулі', '+ відхилення битка', '+ відскок битка від борту'][c.predict];
+      const btn = eq ? '<button class="btn" disabled>' + B.t('shEq') + '</button>'
+        : owned ? `<button class="btn primary" data-act="eq" data-lv="${c.lv}">${B.t('shPick')}</button>`
+        : `<button class="btn ${st.chips >= c.price ? 'gold' : ''}" data-act="buy" data-lv="${c.lv}">${chipHTML(c.price)} ${B.t('shBuy')}</button>`;
+      const pr = B.t('pr' + c.predict);
       return `<div class="cue ${eq ? 'eq' : ''}">
-        <div class="ch"><b>Рівень ${c.lv} · ${c.name}</b>${btn}</div>
+        <div class="ch"><b>${B.t('shLvl', { n: c.lv, name: c.name })}</b>${btn}</div>
         <canvas class="cp" data-lv="${c.lv}"></canvas>
         <div class="stats">
-          <div><label>Довжина прогнозу</label>${bar(c.aimLen, 1400)}</div>
-          <div><label>Сила удару</label>${bar(c.maxPower, 5300)}</div>
-          <div><label>Підкрутка</label>${bar(c.spin, 1)}</div>
-          <div><label>Точність</label>${bar(1 - c.err / 0.7, 1)}</div>
-        </div><small class="pr">Підказка: ${pr}</small>
+          <div><label>${B.t('stLen')}</label>${bar(c.aimLen, 1400)}</div>
+          <div><label>${B.t('stPow')}</label>${bar(c.maxPower, 5300)}</div>
+          <div><label>${B.t('stSpin')}</label>${bar(c.spin, 1)}</div>
+          <div><label>${B.t('stAcc')}</label>${bar(1 - c.err / 0.7, 1)}</div>
+        </div><small class="pr">${B.t('shHint', { p: pr })}</small>
       </div>`;
     }).join('');
     $('cueList').querySelectorAll('canvas.cp').forEach((cv) => B.renderCuePreview(cv, B.CUES[+cv.dataset.lv - 1]));
     $('cueList').querySelectorAll('button[data-act]').forEach((b) => (b.onclick = () => {
       const lv = +b.dataset.lv, c = B.CUES[lv - 1];
       if (b.dataset.act === 'eq') { st.cue = lv; B.store.save(); B.audio.click(); renderShop(); return; }
-      if (!B.store.spend(c.price)) { B.audio.foul(); B.haptic('err'); UI.toastIn(b.parentElement, `Не вистачає ${B.fmt(c.price - st.chips)} 🪙`); return; }
+      if (!B.store.spend(c.price)) { B.audio.foul(); B.haptic('err'); UI.toastIn(b.parentElement, B.t('shLack', { n: B.fmt(c.price - st.chips) })); return; }
       st.ownedCues.push(lv); st.cue = lv; B.store.save(); B.audio.buy(); B.haptic('ok'); renderShop();
     }));
   }
@@ -2520,29 +3052,29 @@ button.rrow:active{transform:scale(.99)}
       <div class="pcard">
         ${B.avatarHTML(u.name, u.photo, 84)}
         <h3>${esc(u.name)}</h3>
-        <div class="ratingBadge">🏅 Рейтинг ${B.fmt(st.rating)}</div>
-        <div class="handle">${u.username ? '@' + esc(u.username) : (u.inTelegram ? 'username не вказано' : 'Гість (поза Telegram)')}</div>
+        <div class="ratingBadge">${B.t('pBadge', { n: B.fmt(st.rating) })}</div>
+        <div class="handle">${u.username ? '@' + esc(u.username) : B.t(u.inTelegram ? 'pNoUser' : 'pGuest')}</div>
         <div class="prow">
-          <button class="btn primary" id="pOpen" ${u.link ? '' : 'disabled'}>Профіль у Telegram</button>
-          <button class="btn" id="pShare" ${u.link ? '' : 'disabled'}>Поділитися</button>
+          <button class="btn primary" id="pOpen" ${u.link ? '' : 'disabled'}>${B.t('pOpen')}</button>
+          <button class="btn" id="pShare" ${u.link ? '' : 'disabled'}>${B.t('pShare')}</button>
         </div>
       </div>
       <div class="grid4">
-        <div><b>${B.fmt(st.chips)}</b><small>🪙 фішок</small></div>
-        <div><b>${st.wins}</b><small>перемог</small></div>
-        <div><b>${st.losses}</b><small>поразок</small></div>
-        <div><b>${st.games}</b><small>ігор</small></div>
+        <div><b>${B.fmt(st.chips)}</b><small>${B.t('pChips')}</small></div>
+        <div><b>${st.wins}</b><small>${B.t('pWins')}</small></div>
+        <div><b>${st.losses}</b><small>${B.t('pLosses')}</small></div>
+        <div><b>${st.games}</b><small>${B.t('pGames')}</small></div>
       </div>
-      <div class="pline"><span>Обраний кий</span><b>Рівень ${c.lv} · ${c.name}</b></div>
+      <div class="pline"><span>${B.t('pCue')}</span><b>${B.t('shLvl', { n: c.lv, name: c.name })}</b></div>
       <canvas class="cp wide" id="pCue"></canvas>
-      <div class="pline"><span>Відкрито локацій</span><b>${un} / ${B.LOC.length}</b></div>
-      <div class="pline"><span>${nxt ? 'До «' + nxt.name + '»' : 'Прогрес'}</span><b>${nxt ? st.wins + ' / ' + nxt.needWins + ' перемог' : 'усе відкрито'}</b></div>
-      <div class="pline"><span>Процент перемог</span><b>${st.games ? Math.round(st.wins / st.games * 100) : 0}%</b></div>`;
+      <div class="pline"><span>${B.t('pLocs')}</span><b>${un} / ${B.LOC.length}</b></div>
+      <div class="pline"><span>${nxt ? B.t('pTo', { name: esc(nxt.name) }) : B.t('pProg')}</span><b>${nxt ? B.t('locNeed', { w: st.wins, n: nxt.needWins }) : B.t('pAll')}</b></div>
+      <div class="pline"><span>${B.t('pPct')}</span><b>${st.games ? Math.round(st.wins / st.games * 100) : 0}%</b></div>`;
     B.renderCuePreview($('pCue'), c);
     $('pOpen').onclick = () => u.link && B.openLink(u.link.startsWith('tg://') ? u.link : u.link);
     $('pShare').onclick = () => {
       if (!u.link) return;
-      B.openLink('https://t.me/share/url?url=' + encodeURIComponent(u.link) + '&text=' + encodeURIComponent('Мій профіль — грай зі мною в більярд! 🎱'));
+      B.openLink('https://t.me/share/url?url=' + encodeURIComponent(u.link) + '&text=' + encodeURIComponent(B.t('shareProfile')));
     };
   }
 
@@ -2556,15 +3088,15 @@ button.rrow:active{transform:scale(.99)}
     if (ratTab === 'p') {
       rows.sort((a, b) => (b.rating || 0) - (a.rating || 0));
       const place = rows.findIndex((r) => r.me) + 1;
-      let h = `<div class="ratHead">Ваш рейтинг <b>${B.fmt(st.rating)}</b> · місце <b>${place}</b> із ${rows.length}</div>`;
+      let h = `<div class="ratHead">${B.t('ratHead', { r: B.fmt(st.rating), p: place, n: rows.length })}</div>`;
       h += rows.map((r, i) => {
-        const link = B.profileLink(r), sub = r.username ? '@' + esc(r.username) : (r.id ? 'профіль Telegram' : 'без @username');
+        const link = B.profileLink(r), sub = r.username ? '@' + esc(r.username) : B.t(r.id ? 'ratTg' : 'ratNoUn');
         return `<button class="rrow ${r.me ? 'me' : ''}" data-i="${i}" ${link ? '' : 'data-nolink="1"'}>
           <span class="rk">${i + 1}</span>${B.avatarHTML(r.name, r.photo, 40)}
-          <span class="ri"><b>${esc(r.name)}${r.me ? ' (ви)' : ''}</b><small>${sub}${r.me ? '' : ' · рахунок ' + r.w + ':' + r.l}</small></span>
+          <span class="ri"><b>${esc(r.name)}${r.me ? B.t('ratYou') : ''}</b><small>${sub}${r.me ? '' : B.t('ratScore', { w: r.w, l: r.l })}</small></span>
           <span class="rv">${B.fmt(r.rating || 0)}</span><span class="tg">${link ? '✈️' : ''}</span></button>`;
       }).join('');
-      if (rows.length === 1) h += '<p class="c small mut">Тут з\'являться друзі, з якими ви зіграєте. Натисніть на гравця — відкриється його профіль у Telegram.</p>';
+      if (rows.length === 1) h += '<p class="c small mut">' + B.t('ratEmpty') + '</p>';
       $('ratingBox').innerHTML = h;
       $('ratingBox').querySelectorAll('.rrow').forEach((b) => (b.onclick = () => { const r = rows[+b.dataset.i]; B.audio.click(); B.openProfile(r); }));
     } else {
@@ -2573,46 +3105,18 @@ button.rrow:active{transform:scale(.99)}
       bots.sort((a, b) => b.o.rating - a.o.rating);
       $('ratingBox').innerHTML = bots.map((r, i) => `<div class="rrow ${r.me ? 'me' : ''} ${!r.me && !B.store.isUnlocked(r.l) ? 'dim' : ''}">
         <span class="rk">${i + 1}</span>${r.me ? B.avatarHTML(u.name, u.photo, 40) : B.botAvatar(r.o, 40)}
-        <span class="ri"><b>${esc(r.o.name)}${r.me ? ' (ви)' : ''}</b><small>${r.me ? 'ваш рейтинг' : r.l.emoji + ' ' + r.l.name}</small></span><span class="rv">${B.fmt(r.o.rating)}</span></div>`).join('');
+        <span class="ri"><b>${esc(r.o.name)}${r.me ? B.t('ratYou') : ''}</b><small>${r.me ? B.t('ratMine') : r.l.emoji + ' ' + r.l.name}</small></span><span class="rv">${B.fmt(r.o.rating)}</span></div>`).join('');
     }
   }
 
   /* ---------------- Правила ---------------- */
   UI.openRules = (tab) => {
-    const t8 = `
-      <h4>Мета</h4><p>Забити всі кулі своєї групи (суцільні 1–7 або смугасті 9–15), а потім чорну <b>№8</b>.</p>
-      <h4>Розбиття</h4><p>Розбиття виконує перший гравець (биток можна поставити за лінією). Забита на розбитті «вісімка» повертається на стіл. Якщо на розбитті нічого не забито — хід переходить без фолу.</p>
-      <h4>Розподіл груп</h4><p>Стіл відкритий, доки хтось не забиває першу кулю (не №8) після розбиття — ця група стає вашою, а суперник отримує протилежну.</p>
-      <h4>Хід</h4><p>Забили свою кулю без фолу — б'єте далі. Не забили або забили чужу — хід переходить.</p>
-      <h4>Фоли</h4><ul><li>Биток забито в лузу.</li><li>Перший дотик — не до кулі своєї групи (до «вісімки» — лише коли вся група забита).</li><li>Жодного дотику до кулі (промах).</li><li>Після дотику жодна куля не забита і не торкнулась борту.</li></ul>
-      <p>Після фолу суперник отримує <b>кулю в руках</b> — ставить биток де завгодно.</p>
-      <h4>Перемога і поразка</h4><p>Ви виграєте, забивши №8 після всієї своєї групи без фолу. Програєте, якщо №8 забито раніше, разом із фолом (наприклад, биток у лузу) або при здачі.</p>`;
-    const t9 = `
-      <h4>Мета</h4><p>Куль 9 (№1–9). Першим торкатись потрібно <b>найменшої кулі на столі</b>. Виграє той, хто забив <b>№9</b> легальним ударом.</p>
-      <h4>Розбиття</h4><p>Першим має бути торкнутий шар №1. Якщо на розбитті забито №9 — перемога.</p>
-      <h4>Хід</h4><p>Забили будь-яку кулю без фолу — б'єте далі. Якщо ні — хід переходить.</p>
-      <h4>Комбінації</h4><p>Дев'ятку можна забити після першого дотику до найменшої кулі: прямо, комбінацією або «вдалим» відскоком — усе це перемога, якщо удар без фолу.</p>
-      <h4>Фоли</h4><ul><li>Биток у лузі.</li><li>Перший дотик не до найменшої кулі.</li><li>Промах або жодна куля не забита/не торкнулась борту після дотику.</li></ul>
-      <p>Після фолу суперник ставить биток де завгодно. Якщо №9 забито з фолом — вона повертається на стіл.</p>`;
-    const reward = `
-      <h4>Економіка</h4>
-      <ul><li>Старт: <b>50 🪙</b> та кий 1-го рівня.</li>
-      <li>Проти ботів: кожен вносить ставку, переможець забирає банк (нагорода = 2 × ставка).</li>
-      <li>Гра з другом: перемога <b>+50 🪙</b>, поразка <b>−50 🪙</b>. Потрібно мати щонайменше 50 🪙.</li>
-      <li>Вихід із гри під час партії зараховується як поразка.</li>
-      <li>Нові локації відкриваються за кількістю перемог (Прага — 10).</li></ul>
-      <h4>Керування</h4>
-      <ul><li><b>Прицілювання:</b> проведіть пальцем по столу; кнопки ⟲ ⟳ — тонке налаштування.</li>
-      <li><b>Сила:</b> потягніть повзунок праворуч вниз і відпустіть.</li>
-      <li><b>Підкрутка:</b> червона точка на білому колі (накат/відтяжка, бокова). Подвійний тап — скинути.</li>
-      <li><b>Куля в руках:</b> перетягніть биток у зручне місце.</li>
-      <li>Кращі киї — довший прогноз траєкторії куль, сильніший удар, більше підкрутки, точніший удар. Лінія прицілу до першого контакту доступна з усіма киями.</li></ul>`;
-    const tabs = [['8', 'Вісімка', t8], ['9', 'Дев\'ятка', t9], ['e', 'Нагороди та керування', reward]];
+    const tabs = [['8', B.t('mode8'), B.t('rules8')], ['9', B.t('mode9'), B.t('rules9')], ['e', B.t('tabE'), B.t('rulesE', { city: esc(B.LOC[1].name), n: B.LOC[1].needWins })]];
     const cur = tab || S().mode;
-    UI.modal(`<h3>📖 Правила гри</h3>
+    UI.modal(`<h3>${B.t('rulesT')}</h3>
       <div class="tabs">${tabs.map((t) => `<button data-t="${t[0]}" class="${t[0] === cur ? 'on' : ''}">${t[1]}</button>`).join('')}</div>
       <div class="rules" id="rulesBody">${tabs.find((t) => t[0] === cur)[2]}</div>
-      <button class="btn wide" id="mClose">Закрити</button>`);
+      <button class="btn wide" id="mClose">${B.t('close')}</button>`);
     $('modalCard').querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => {
       $('modalCard').querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
       $('rulesBody').innerHTML = tabs.find((t) => t[0] === b.dataset.t)[2];
@@ -2652,7 +3156,8 @@ button.rrow:active{transform:scale(.99)}
     document.addEventListener('contextmenu', (e) => e.preventDefault());
     B.Game.bind();
     refreshToggles(); UI.refreshChips(); renderMenu();
-    $('verLine').textContent = B.user.inTelegram ? '' : 'Відкрито поза Telegram — гостьовий режим';
+    B.applyI18n();
+    $('verLine').textContent = B.user.inTelegram ? '' : B.t('outside');
     B.match && B.match.boot();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
@@ -2675,7 +3180,7 @@ button.rrow:active{transform:scale(.99)}
   /* ---------------- Бот ---------------- */
   M.startBot = (loc, opp, modeOverride) => {
     const mode = modeOverride || S().mode;
-    if (!B.store.spend(opp.stake)) { B.ui.modal('<h3>Недостатньо фішок</h3><p class="c">Потрібно ' + opp.stake + ' 🪙 для цього столу.</p><button class="btn wide" id="mClose">Ок</button>'); $('mClose').onclick = B.ui.closeModal; return; }
+    if (!B.store.spend(opp.stake)) { B.ui.modal('<h3>' + B.t('noChipsT') + '</h3><p class="c">' + B.t('noChipsB', { n: opp.stake }) + '</p><button class="btn wide" id="mClose">' + B.t('ok') + '</button>'); $('mClose').onclick = B.ui.closeModal; return; }
     last = { kind: 'bot', loc, opp, mode };
     const first = Math.random() < 0.5 ? 0 : 1;
     B.ui.show('screen-game');
@@ -2700,15 +3205,15 @@ button.rrow:active{transform:scale(.99)}
     const nextLoc = B.LOC.find((l) => l.needWins === S().wins && l.needWins > 0);
     B.ui.modal(`<div class="res ${win ? 'win' : 'lose'}">
       <div class="big">${win ? '🏆' : '😔'}</div>
-      <h3>${win ? 'Перемога!' : 'Поразка'}</h3>
-      <p class="c">${esc(r.why || '')}</p>
+      <h3>${B.t(win ? 'rWin' : 'rLose')}</h3>
+      <p class="c">${esc(B.msgText(r.why, B.Game.myIndex()))}</p>
       <div class="delta ${net >= 0 ? 'plus' : 'minus'}">${net >= 0 ? '+' : '−'}${B.fmt(Math.abs(net))} 🪙</div>
-      ${nextLoc && win ? `<p class="c">🔓 Відкрито локацію «${nextLoc.name}»!</p>` : ''}
-      <p class="c small">Баланс: ${B.fmt(S().chips)} 🪙 · Перемог: ${S().wins}</p>
+      ${nextLoc && win ? `<p class="c">${B.t('rUnlock', { name: esc(nextLoc.name) })}</p>` : ''}
+      <p class="c small">${B.t('rBal', { c: B.fmt(S().chips), w: S().wins })}</p>
       <p class="c"><span class="ratingBadge">🏅 ${B.fmt(S().rating)} <b class="${dr >= 0 ? 'up' : 'down'}">${dr >= 0 ? '+' : '−'}${Math.abs(dr)}</b></span></p>
-      ${peer && B.profileLink(peer) ? '<button class="btn wide" id="rPeer">✈️ Профіль ' + esc(peer.name) + ' у Telegram</button>' : ''}
-      ${canAgain ? '<button class="btn primary wide" id="rAgain">Реванш</button>' : ''}
-      <button class="btn wide" id="rMenu">До меню</button></div>`, () => {});
+      ${peer && B.profileLink(peer) ? '<button class="btn wide" id="rPeer">' + B.t('rPeer', { name: esc(peer.name) }) + '</button>' : ''}
+      ${canAgain ? '<button class="btn primary wide" id="rAgain">' + B.t('rAgain') + '</button>' : ''}
+      <button class="btn wide" id="rMenu">${B.t('rMenu')}</button></div>`, () => {});
     if ($('rPeer')) $('rPeer').onclick = () => B.openProfile(peer);
     if ($('rAgain')) $('rAgain').onclick = () => { B.ui.closeModal(); M.startBot(last.loc, last.opp, last.mode); };
     $('rMenu').onclick = () => { B.ui.closeModal(); B.Game.stop(); B.ui.home(); };
@@ -2722,23 +3227,23 @@ button.rrow:active{transform:scale(.99)}
     const box = $('friendBox'), st = S(), ok = st.chips >= B.CFG.FRIEND_STAKE;
     box.innerHTML = `
       <div class="card2">
-        <h3>Створити партію</h3>
-        <div class="seg" id="fSeg"><button data-mode="8" class="${friend.mode === '8' ? 'on' : ''}">Вісімка</button><button data-mode="9" class="${friend.mode === '9' ? 'on' : ''}">Дев'ятка</button></div>
-        <p class="c">Ставка: <b>50 🪙</b> з кожного. Переможець +50, програвший −50.</p>
-        ${ok ? '' : '<p class="warn">Потрібно щонайменше 50 🪙 (зараз ' + B.fmt(st.chips) + ').</p>'}
-        <button class="btn primary wide" id="fCreate" ${ok ? '' : 'disabled'}>🔗 Створити посилання-запрошення</button>
+        <h3>${B.t('fCreateT')}</h3>
+        <div class="seg" id="fSeg"><button data-mode="8" class="${friend.mode === '8' ? 'on' : ''}">${B.t('mode8')}</button><button data-mode="9" class="${friend.mode === '9' ? 'on' : ''}">${B.t('mode9')}</button></div>
+        <p class="c">${B.t('fStake')}</p>
+        ${ok ? '' : '<p class="warn">' + B.t('fNeed', { n: B.fmt(st.chips) }) + '</p>'}
+        <button class="btn primary wide" id="fCreate" ${ok ? '' : 'disabled'}>${B.t('fCreate')}</button>
       </div>
       <div class="card2">
-        <h3>Приєднатися за кодом</h3>
-        <input id="fCode" placeholder="Вставте посилання або код (напр. r8abc123)" autocomplete="off" autocapitalize="off">
-        <button class="btn wide" id="fJoin" ${ok ? '' : 'disabled'}>Приєднатися</button>
+        <h3>${B.t('fJoinT')}</h3>
+        <input id="fCode" placeholder="${B.t('fCodePh')}" autocomplete="off" autocapitalize="off">
+        <button class="btn wide" id="fJoin" ${ok ? '' : 'disabled'}>${B.t('fJoin')}</button>
       </div>
       ${msg ? '<p class="warn c">' + esc(msg) + '</p>' : ''}`;
     $('fSeg').querySelectorAll('button').forEach((b) => (b.onclick = () => { friend.mode = b.dataset.mode; drawFriendHome(); }));
     $('fCreate').onclick = createRoom;
     $('fJoin').onclick = () => {
       const m = /r[89][a-z0-9]{6}/i.exec($('fCode').value || '');
-      if (!m) return drawFriendHome('Не знайдено код кімнати у тексті.');
+      if (!m) return drawFriendHome(B.t('fNoCode'));
       joinRoom(m[0].toLowerCase());
     };
   }
@@ -2749,13 +3254,13 @@ button.rrow:active{transform:scale(.99)}
     B.audio.click();
     const param = B.Net.makeParam(friend.mode);
     friend.param = param; friend.role = 'host';
-    $('friendBox').innerHTML = '<div class="card2 c"><div class="spin"></div><p>Створюю кімнату…</p></div>';
+    $('friendBox').innerHTML = '<div class="card2 c"><div class="spin"></div><p>' + B.t('fCreating') + '</p></div>';
     try {
       await B.Net.host(param, {
         onReady: () => showInvite(param),
         onData: (m) => onHostData(m),
         onClose: () => onNetClosed(),
-        onError: (e) => drawFriendHome('Помилка мережі: ' + (e && e.type ? e.type : 'не вдалося створити кімнату'))
+        onError: (e) => drawFriendHome(B.t('fNetErr', { e: e && e.type ? e.type : B.t('fNetErrDef') }))
       });
     } catch (e) { drawFriendHome(e.message); }
   }
@@ -2763,17 +3268,17 @@ button.rrow:active{transform:scale(.99)}
   function showInvite(param) {
     const link = B.Net.linkFor(param);
     $('friendBox').innerHTML = `<div class="card2 c">
-      <h3>${friend.mode === '8' ? 'Вісімка' : 'Дев\'ятка'} · очікуємо друга</h3>
+      <h3>${B.t('fWait', { mode: B.t('mode' + friend.mode) })}</h3>
       <div class="spin"></div>
-      <p class="c small">Надішліть посилання другові. Не закривайте цей екран, доки він не приєднається.</p>
+      <p class="c small">${B.t('fWaitInfo')}</p>
       <input id="fLink" readonly value="${esc(link)}">
-      <div class="prow"><button class="btn" id="fCopy">Копіювати</button><button class="btn primary" id="fShare">Поділитися в Telegram</button></div>
-      <button class="btn danger wide" id="fCancel">Скасувати</button></div>`;
+      <div class="prow"><button class="btn" id="fCopy">${B.t('fCopy')}</button><button class="btn primary" id="fShare">${B.t('fShare')}</button></div>
+      <button class="btn danger wide" id="fCancel">${B.t('fCancel')}</button></div>`;
     $('fCopy').onclick = async () => {
       try { await navigator.clipboard.writeText(link); } catch (e) { $('fLink').select(); document.execCommand && document.execCommand('copy'); }
-      $('fCopy').textContent = 'Скопійовано ✔';
+      $('fCopy').textContent = B.t('fCopied');
     };
-    $('fShare').onclick = () => B.openLink('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Грай зі мною в більярд 🎱 (' + (friend.mode === '8' ? 'Вісімка' : 'Дев\'ятка') + ', ставка 50 🪙)'));
+    $('fShare').onclick = () => B.openLink('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(B.t('fShareMsg', { mode: B.t('mode' + friend.mode) })));
     $('fCancel').onclick = () => { B.Net.close(); friend = null; B.ui.back(); };
   }
 
@@ -2781,8 +3286,8 @@ button.rrow:active{transform:scale(.99)}
     if (!friend) return;
     if (m.t === 'hello') {
       if (friend.playing) return;
-      if (!(m.chips >= B.CFG.FRIEND_STAKE)) { B.Net.send({ t: 'reject', why: 'У вас недостатньо фішок (потрібно 50).' }); return; }
-      if (S().chips < B.CFG.FRIEND_STAKE) { B.Net.send({ t: 'reject', why: 'У господаря недостатньо фішок.' }); return; }
+      if (!(m.chips >= B.CFG.FRIEND_STAKE)) { B.Net.send({ t: 'reject', why: 'guest' }); return; }
+      if (S().chips < B.CFG.FRIEND_STAKE) { B.Net.send({ t: 'reject', why: 'host' }); return; }
       const seed = (Math.random() * 1e9) | 0, first = seed % 2;
       B.Net.send({ t: 'start', mode: friend.mode, seed, first, host: { name: B.user.name, photo: B.user.photo, username: B.user.username, id: B.user.id, rating: S().rating, cueLv: S().cue } });
       const guest = Object.assign(B.cleanPeer(m), { cueLv: clampLv(m.cueLv), isMe: false });
@@ -2793,18 +3298,18 @@ button.rrow:active{transform:scale(.99)}
   async function joinRoom(param) {
     B.audio.click();
     const p = B.Net.parseParam(param);
-    if (!p) return drawFriendHome('Невірний код кімнати.');
-    if (S().chips < B.CFG.FRIEND_STAKE) return drawFriendHome('Потрібно щонайменше 50 🪙, щоб грати з другом.');
+    if (!p) return drawFriendHome(B.t('fBadCode'));
+    if (S().chips < B.CFG.FRIEND_STAKE) return drawFriendHome(B.t('fNeedPlay'));
     friend = friend || {}; friend.mode = p.mode; friend.param = param; friend.role = 'guest';
     B.ui.show('screen-friend', false);
-    $('friendBox').innerHTML = '<div class="card2 c"><div class="spin"></div><p>Підключаюсь до друга…</p><button class="btn wide" id="fCancel">Скасувати</button></div>';
+    $('friendBox').innerHTML = '<div class="card2 c"><div class="spin"></div><p>' + B.t('fConnecting') + '</p><button class="btn wide" id="fCancel">' + B.t('fCancel') + '</button></div>';
     $('fCancel').onclick = () => { B.Net.close(); friend = null; B.ui.home(); };
     try {
       await B.Net.join(param, {
         onOpen: () => B.Net.send(hello()),
         onData: (m) => onGuestData(m),
         onClose: () => onNetClosed(),
-        onError: () => { B.Net.close(); B.ui.show('screen-friend', false); friend = { mode: p.mode }; drawFriendHome('Кімнату не знайдено або друг уже закрив її. Попросіть нове посилання.'); }
+        onError: () => { B.Net.close(); B.ui.show('screen-friend', false); friend = { mode: p.mode }; drawFriendHome(B.t('fGone')); }
       });
     } catch (e) { drawFriendHome(e.message); }
   }
@@ -2813,9 +3318,9 @@ button.rrow:active{transform:scale(.99)}
     if (!friend) return;
     if (m.t === 'start' && !friend.playing) {
       const host = Object.assign(B.cleanPeer(m.host || {}), { cueLv: clampLv((m.host || {}).cueLv), isMe: false });
-      if (S().chips < B.CFG.FRIEND_STAKE) { B.Net.send({ t: 'leave' }); return drawFriendHome('Недостатньо фішок.'); }
+      if (S().chips < B.CFG.FRIEND_STAKE) { B.Net.send({ t: 'leave' }); return drawFriendHome(B.t('fNoChips')); }
       startFriend({ mode: m.mode === '9' ? '9' : '8', seed: m.seed | 0, first: m.first ? 1 : 0, me: 1, players: [host, me()] });
-    } else if (m.t === 'reject') { B.Net.close(); friend = { mode: friend.mode }; drawFriendHome(m.why || 'Кімнату відхилено.'); }
+    } else if (m.t === 'reject') { B.Net.close(); friend = { mode: friend.mode }; drawFriendHome(m.why === 'guest' ? B.t('fRejGuest') : m.why === 'host' ? B.t('fRejHost') : B.t('fRejected')); }
     else if (friend.playing) B.Game.onNet(m);
   }
   const clampLv = (n) => Math.max(1, Math.min(10, n | 0 || 1));
@@ -2855,7 +3360,7 @@ button.rrow:active{transform:scale(.99)}
     const st = S();
     if (st.escrow > 0) {    // додаток закрито під час гри з другом — зараховуємо поразку
       st.escrow = 0; st.games++; st.losses++; B.store.save();
-      B.ui.modal('<h3>Незавершена гра</h3><p class="c">Минулу гру з другом було перервано — її зараховано як поразку (−50 🪙).</p><button class="btn wide" id="mClose">Ок</button>');
+      B.ui.modal('<h3>' + B.t('unfinT') + '</h3><p class="c">' + B.t('unfinB') + '</p><button class="btn wide" id="mClose">' + B.t('ok') + '</button>');
       $('mClose').onclick = B.ui.closeModal;
     }
     const p = B.Net.parseParam(B.startParam);
