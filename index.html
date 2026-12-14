@@ -477,9 +477,9 @@ button.rrow:active{transform:scale(.99)}
     gCont: 'Продовжити гру', gRules: '📖 Правила', gQuit: 'Здатися',
     bonus: '🎁 Безкоштовний бонус +{n} 🪙',
     // локації
-    locProg: 'Перемог: <b>{w}</b> · наступна локація «{name}» — <b>{w} / {n}</b> перемог',
+    locProg: 'Перемог: <b>{w}</b> · щоб відкрити «{name}», вигравайте в «{prev}»: <b>{k} / {n}</b>',
     locProgAll: 'Перемог: <b>{w}</b> · усі локації відкрито 🎉',
-    locRating: 'Рейтинг {r}', locNeed: '{w} / {n} перемог', locNeedToast: 'Потрібно {n} перемог (зараз {w})',
+    locRating: 'Рейтинг {r}', locNeed: '{w} / {n} перемог у «{prev}»', locNeedToast: 'Потрібно {n} перемог у «{prev}» (зараз {w})',
     oppStake: 'Внесок {a} → нагорода {b}', oppPlay: 'Грати', oppPoor: 'Мало 🪙',
     // магазин
     shLvl: 'Рівень {n} · {name}', shEq: '✔ Обрано', shPick: 'Обрати', shBuy: 'Купити',
@@ -525,7 +525,7 @@ button.rrow:active{transform:scale(.99)}
     rulesT: '📖 Правила гри', tabE: 'Нагороди та керування',
     rules8: '<h4>Мета</h4><p>Забити всі кулі своєї групи (суцільні 1–7 або смугасті 9–15), а потім чорну <b>№8</b>.</p><h4>Розбиття</h4><p>Розбиття виконує перший гравець (биток можна поставити за лінією). Забита на розбитті «вісімка» повертається на стіл. Якщо на розбитті нічого не забито — хід переходить без фолу.</p><h4>Розподіл груп</h4><p>Стіл відкритий, доки хтось не забиває першу кулю (не №8) після розбиття — ця група стає вашою, а суперник отримує протилежну.</p><h4>Хід</h4><p>Забили свою кулю без фолу — б\'єте далі. Не забили або забили чужу — хід переходить.</p><h4>Фоли</h4><ul><li>Биток забито в лузу.</li><li>Перший дотик — не до кулі своєї групи (до «вісімки» — лише коли вся група забита).</li><li>Жодного дотику до кулі (промах).</li><li>Після дотику жодна куля не забита і не торкнулась борту.</li></ul><p>Після фолу суперник отримує <b>кулю в руках</b> — ставить биток де завгодно.</p><h4>Перемога і поразка</h4><p>Ви виграєте, забивши №8 після всієї своєї групи без фолу. Програєте, якщо №8 забито раніше, разом із фолом (наприклад, биток у лузу) або при здачі.</p>',
     rules9: '<h4>Мета</h4><p>Куль 9 (№1–9). Першим торкатись потрібно <b>найменшої кулі на столі</b>. Виграє той, хто забив <b>№9</b> легальним ударом.</p><h4>Розбиття</h4><p>Першим має бути торкнутий шар №1. Якщо на розбитті забито №9 — перемога.</p><h4>Хід</h4><p>Забили будь-яку кулю без фолу — б\'єте далі. Якщо ні — хід переходить.</p><h4>Комбінації</h4><p>Дев\'ятку можна забити після першого дотику до найменшої кулі: прямо, комбінацією або «вдалим» відскоком — усе це перемога, якщо удар без фолу.</p><h4>Фоли</h4><ul><li>Биток у лузі.</li><li>Перший дотик не до найменшої кулі.</li><li>Промах або жодна куля не забита/не торкнулась борту після дотику.</li></ul><p>Після фолу суперник ставить биток де завгодно. Якщо №9 забито з фолом — вона повертається на стіл.</p>',
-    rulesE: '<h4>Економіка</h4><ul><li>Старт: <b>50 🪙</b> та кий 1-го рівня.</li><li>Проти ботів: кожен вносить ставку, переможець забирає банк (нагорода = 2 × ставка).</li><li>Гра з другом: перемога <b>+50 🪙</b>, поразка <b>−50 🪙</b>. Потрібно мати щонайменше 50 🪙.</li><li>Вихід із гри під час партії зараховується як поразка.</li><li>Нові локації відкриваються за кількістю перемог ({city} — {n}).</li></ul><h4>Керування</h4><ul><li><b>Прицілювання:</b> проведіть пальцем по столу; кнопки ⟲ ⟳ — тонке налаштування.</li><li><b>Сила:</b> потягніть повзунок ліворуч вниз і відпустіть.</li><li><b>Підкрутка:</b> червона точка на білому колі (накат/відтяжка, бокова). Подвійний тап — скинути.</li><li><b>Куля в руках:</b> перетягніть биток у зручне місце.</li><li>Кращі киї — довший прогноз траєкторії куль, сильніший удар, більше підкрутки, точніший удар. Лінія прицілу до першого контакту доступна з усіма киями.</li></ul>',
+    rulesE: '<h4>Економіка</h4><ul><li>Старт: <b>50 🪙</b> та кий 1-го рівня.</li><li>Проти ботів: кожен вносить ставку, переможець забирає банк (нагорода = 2 × ставка).</li><li>Гра з другом: перемога <b>+50 🪙</b>, поразка <b>−50 🪙</b>. Потрібно мати щонайменше 50 🪙.</li><li>Вихід із гри під час партії зараховується як поразка.</li><li>Кожна наступна локація відкривається перемогами в попередній (наприклад, «{city}» — після {n} перемог у «{prev}»).</li></ul><h4>Керування</h4><ul><li><b>Прицілювання:</b> проведіть пальцем по столу; кнопки ⟲ ⟳ — тонке налаштування.</li><li><b>Сила:</b> потягніть повзунок ліворуч вниз і відпустіть.</li><li><b>Підкрутка:</b> червона точка на білому колі (накат/відтяжка, бокова). Подвійний тап — скинути.</li><li><b>Куля в руках:</b> перетягніть биток у зручне місце.</li><li>Кращі киї — довший прогноз траєкторії куль, сильніший удар, більше підкрутки, точніший удар. Лінія прицілу до першого контакту доступна з усіма киями.</li></ul>',
     // кии
     cue1: 'Новачок', cue2: 'Клен', cue3: 'Ясен', cue4: 'Горіх', cue5: 'Ебен', cue6: 'Карбон', cue7: 'Золотий', cue8: 'Рубіновий', cue9: 'Діамантовий', cue10: 'Легенда',
     // локації
@@ -553,9 +553,9 @@ button.rrow:active{transform:scale(.99)}
     sHv: '👁 Better visibility', sHvSub: 'bright pockets and a thicker aim line', sLang: '🌐 Language',
     gCont: 'Resume game', gRules: '📖 Rules', gQuit: 'Resign',
     bonus: '🎁 Free bonus +{n} 🪙',
-    locProg: 'Wins: <b>{w}</b> · next location “{name}” — <b>{w} / {n}</b> wins',
+    locProg: 'Wins: <b>{w}</b> · to unlock “{name}”, win in “{prev}”: <b>{k} / {n}</b>',
     locProgAll: 'Wins: <b>{w}</b> · all locations unlocked 🎉',
-    locRating: 'Rating {r}', locNeed: '{w} / {n} wins', locNeedToast: '{n} wins needed (you have {w})',
+    locRating: 'Rating {r}', locNeed: '{w} / {n} wins in “{prev}”', locNeedToast: '{n} wins in “{prev}” needed (you have {w})',
     oppStake: 'Stake {a} → prize {b}', oppPlay: 'Play', oppPoor: 'Not enough 🪙',
     shLvl: 'Level {n} · {name}', shEq: '✔ Selected', shPick: 'Select', shBuy: 'Buy',
     stLen: 'Prediction length', stPow: 'Shot power', stSpin: 'Spin', stAcc: 'Accuracy', shHint: 'Guide: {p}',
@@ -594,7 +594,7 @@ button.rrow:active{transform:scale(.99)}
     rulesT: '📖 Game rules', tabE: 'Rewards & controls',
     rules8: '<h4>Goal</h4><p>Pocket all balls of your group (solids 1–7 or stripes 9–15), then the black <b>8 ball</b>.</p><h4>Break</h4><p>The first player breaks (the cue ball may be placed behind the line). An 8 ball pocketed on the break is re-spotted. If nothing is pocketed on the break, the turn passes without a foul.</p><h4>Choosing groups</h4><p>The table stays open until someone legally pockets a ball (not the 8) after the break — that group becomes yours and your opponent gets the other one.</p><h4>Turn</h4><p>Pocket one of your balls without a foul and you shoot again. Otherwise the turn passes.</p><h4>Fouls</h4><ul><li>Cue ball pocketed.</li><li>First contact is not with a ball of your group (the 8 only once your whole group is cleared).</li><li>No ball is touched (a miss).</li><li>After contact, no ball is pocketed and none reaches a cushion.</li></ul><p>After a foul your opponent gets <b>ball in hand</b> — they place the cue ball anywhere.</p><h4>Winning and losing</h4><p>You win by pocketing the 8 after your whole group, without a foul. You lose if the 8 is pocketed early, together with a foul (e.g. the cue ball), or if you resign.</p>',
     rules9: '<h4>Goal</h4><p>There are 9 balls (1–9). You must hit the <b>lowest-numbered ball on the table</b> first. Whoever legally pockets the <b>9 ball</b> wins.</p><h4>Break</h4><p>Ball 1 must be hit first. Pocketing the 9 on the break wins the game.</p><h4>Turn</h4><p>Pocket any ball without a foul and you shoot again. Otherwise the turn passes.</p><h4>Combinations</h4><p>After first hitting the lowest ball you may pocket the 9 directly, with a combination or a lucky bounce — all of it wins if the shot is foul-free.</p><h4>Fouls</h4><ul><li>Cue ball pocketed.</li><li>First contact is not with the lowest ball.</li><li>A miss, or no ball pocketed / reaching a cushion after contact.</li></ul><p>After a foul your opponent places the cue ball anywhere. If the 9 is pocketed on a foul, it is re-spotted.</p>',
-    rulesE: '<h4>Economy</h4><ul><li>Start: <b>50 🪙</b> and a level 1 cue.</li><li>Versus bots: each side pays a stake and the winner takes the pot (prize = 2 × stake).</li><li>Friend game: win <b>+50 🪙</b>, lose <b>−50 🪙</b>. You need at least 50 🪙.</li><li>Leaving a game in progress counts as a loss.</li><li>New locations unlock by number of wins ({city} — {n}).</li></ul><h4>Controls</h4><ul><li><b>Aiming:</b> drag your finger across the table; the ⟲ ⟳ buttons fine-tune.</li><li><b>Power:</b> drag the left slider down and release.</li><li><b>Spin:</b> the red dot on the white circle (follow/draw, side). Double-tap to reset.</li><li><b>Ball in hand:</b> drag the cue ball to a good spot.</li><li>Better cues give a longer trajectory preview, more power, more spin and better accuracy. The aim line to first contact is available with every cue.</li></ul>',
+    rulesE: '<h4>Economy</h4><ul><li>Start: <b>50 🪙</b> and a level 1 cue.</li><li>Versus bots: each side pays a stake and the winner takes the pot (prize = 2 × stake).</li><li>Friend game: win <b>+50 🪙</b>, lose <b>−50 🪙</b>. You need at least 50 🪙.</li><li>Leaving a game in progress counts as a loss.</li><li>Each new location is unlocked by winning in the previous one (for example, “{city}” after {n} wins in “{prev}”).</li></ul><h4>Controls</h4><ul><li><b>Aiming:</b> drag your finger across the table; the ⟲ ⟳ buttons fine-tune.</li><li><b>Power:</b> drag the left slider down and release.</li><li><b>Spin:</b> the red dot on the white circle (follow/draw, side). Double-tap to reset.</li><li><b>Ball in hand:</b> drag the cue ball to a good spot.</li><li>Better cues give a longer trajectory preview, more power, more spin and better accuracy. The aim line to first contact is available with every cue.</li></ul>',
     cue1: 'Beginner', cue2: 'Maple', cue3: 'Ash', cue4: 'Walnut', cue5: 'Ebony', cue6: 'Carbon', cue7: 'Golden', cue8: 'Ruby', cue9: 'Diamond', cue10: 'Legend',
     loc_lviv: 'Lviv', loc_prague: 'Prague', loc_vaduz: 'Vaduz', loc_zurich: 'Zurich', loc_stuttgart: 'Stuttgart', loc_porto: 'Porto', loc_london: 'London', loc_paris: 'Paris', loc_miami: 'Miami', loc_melbourne: 'Melbourne', loc_beijing: 'Beijing', loc_delhi: 'Delhi',
     tag_lviv: 'Café in the old town', tag_prague: 'Bar on the Vltava', tag_vaduz: 'Club below the Alpine peaks', tag_zurich: 'Private lounge above the lake', tag_stuttgart: 'Automobile club', tag_porto: 'Port wine cellar',
@@ -620,9 +620,9 @@ button.rrow:active{transform:scale(.99)}
     sHv: '👁 Mejor visibilidad', sHvSub: 'troneras brillantes y línea de puntería más gruesa', sLang: '🌐 Idioma',
     gCont: 'Continuar partida', gRules: '📖 Reglas', gQuit: 'Rendirse',
     bonus: '🎁 Bono gratis +{n} 🪙',
-    locProg: 'Victorias: <b>{w}</b> · próxima ubicación «{name}» — <b>{w} / {n}</b> victorias',
+    locProg: 'Victorias: <b>{w}</b> · para abrir «{name}», gana en «{prev}»: <b>{k} / {n}</b>',
     locProgAll: 'Victorias: <b>{w}</b> · todas las ubicaciones desbloqueadas 🎉',
-    locRating: 'Nivel {r}', locNeed: '{w} / {n} victorias', locNeedToast: 'Se necesitan {n} victorias (tienes {w})',
+    locRating: 'Nivel {r}', locNeed: '{w} / {n} victorias en «{prev}»', locNeedToast: 'Se necesitan {n} victorias en «{prev}» (tienes {w})',
     oppStake: 'Apuesta {a} → premio {b}', oppPlay: 'Jugar', oppPoor: 'Faltan 🪙',
     shLvl: 'Nivel {n} · {name}', shEq: '✔ Elegido', shPick: 'Elegir', shBuy: 'Comprar',
     stLen: 'Longitud de la guía', stPow: 'Fuerza del golpe', stSpin: 'Efecto', stAcc: 'Precisión', shHint: 'Guía: {p}',
@@ -661,7 +661,7 @@ button.rrow:active{transform:scale(.99)}
     rulesT: '📖 Reglas del juego', tabE: 'Premios y controles',
     rules8: '<h4>Objetivo</h4><p>Embocar todas las bolas de tu grupo (lisas 1–7 o rayadas 9–15) y después la <b>bola 8</b> negra.</p><h4>Saque</h4><p>Saca el primer jugador (la blanca puede colocarse detrás de la línea). Si la 8 se emboca en el saque, vuelve a la mesa. Si en el saque no se emboca nada, el turno pasa sin falta.</p><h4>Reparto de grupos</h4><p>La mesa está abierta hasta que alguien emboca legalmente una bola (que no sea la 8) tras el saque: ese grupo será el tuyo y tu rival tendrá el otro.</p><h4>Turno</h4><p>Si embocas una bola tuya sin falta, sigues tirando. Si no, el turno pasa.</p><h4>Faltas</h4><ul><li>Embocar la blanca.</li><li>El primer contacto no es con una bola de tu grupo (con la 8 solo cuando todo tu grupo está embocado).</li><li>No tocar ninguna bola (fallo).</li><li>Tras el contacto, ninguna bola se emboca ni toca la banda.</li></ul><p>Tras una falta, tu rival tiene <b>bola en mano</b>: coloca la blanca donde quiera.</p><h4>Ganar y perder</h4><p>Ganas al embocar la 8 después de todo tu grupo y sin falta. Pierdes si la 8 se emboca antes de tiempo, con una falta (por ejemplo, la blanca) o si te rindes.</p>',
     rules9: '<h4>Objetivo</h4><p>Hay 9 bolas (1–9). Siempre hay que tocar primero la <b>bola de menor número de la mesa</b>. Gana quien emboque legalmente la <b>bola 9</b>.</p><h4>Saque</h4><p>Primero hay que tocar la bola 1. Si se emboca la 9 en el saque, se gana.</p><h4>Turno</h4><p>Si embocas cualquier bola sin falta, sigues tirando. Si no, el turno pasa.</p><h4>Combinaciones</h4><p>Tras tocar primero la bola más baja, puedes embocar la 9 directamente, con una combinación o con un rebote afortunado: todo vale si el tiro no tiene falta.</p><h4>Faltas</h4><ul><li>Embocar la blanca.</li><li>El primer contacto no es con la bola más baja.</li><li>Fallo, o ninguna bola embocada ni en banda tras el contacto.</li></ul><p>Tras una falta, tu rival coloca la blanca donde quiera. Si la 9 se emboca con falta, vuelve a la mesa.</p>',
-    rulesE: '<h4>Economía</h4><ul><li>Inicio: <b>50 🪙</b> y un taco de nivel 1.</li><li>Contra bots: cada uno pone una apuesta y el ganador se lleva el bote (premio = 2 × apuesta).</li><li>Partida con un amigo: victoria <b>+50 🪙</b>, derrota <b>−50 🪙</b>. Hacen falta al menos 50 🪙.</li><li>Abandonar una partida en curso cuenta como derrota.</li><li>Las nuevas ubicaciones se abren según las victorias ({city} — {n}).</li></ul><h4>Controles</h4><ul><li><b>Puntería:</b> desliza el dedo por la mesa; los botones ⟲ ⟳ afinan.</li><li><b>Fuerza:</b> arrastra hacia abajo el control de la izquierda y suéltalo.</li><li><b>Efecto:</b> punto rojo en el círculo blanco (alto/bajo, lateral). Doble toque para restablecer.</li><li><b>Bola en mano:</b> arrastra la blanca a un buen sitio.</li><li>Los mejores tacos dan una guía más larga, más fuerza, más efecto y más precisión. La línea de puntería hasta el primer contacto está disponible con todos.</li></ul>',
+    rulesE: '<h4>Economía</h4><ul><li>Inicio: <b>50 🪙</b> y un taco de nivel 1.</li><li>Contra bots: cada uno pone una apuesta y el ganador se lleva el bote (premio = 2 × apuesta).</li><li>Partida con un amigo: victoria <b>+50 🪙</b>, derrota <b>−50 🪙</b>. Hacen falta al menos 50 🪙.</li><li>Abandonar una partida en curso cuenta como derrota.</li><li>Cada ubicación nueva se abre con victorias en la anterior (por ejemplo, «{city}» tras {n} victorias en «{prev}»).</li></ul><h4>Controles</h4><ul><li><b>Puntería:</b> desliza el dedo por la mesa; los botones ⟲ ⟳ afinan.</li><li><b>Fuerza:</b> arrastra hacia abajo el control de la izquierda y suéltalo.</li><li><b>Efecto:</b> punto rojo en el círculo blanco (alto/bajo, lateral). Doble toque para restablecer.</li><li><b>Bola en mano:</b> arrastra la blanca a un buen sitio.</li><li>Los mejores tacos dan una guía más larga, más fuerza, más efecto y más precisión. La línea de puntería hasta el primer contacto está disponible con todos.</li></ul>',
     cue1: 'Novato', cue2: 'Arce', cue3: 'Fresno', cue4: 'Nogal', cue5: 'Ébano', cue6: 'Carbono', cue7: 'Dorado', cue8: 'Rubí', cue9: 'Diamante', cue10: 'Leyenda',
     loc_lviv: 'Leópolis', loc_prague: 'Praga', loc_vaduz: 'Vaduz', loc_zurich: 'Zúrich', loc_stuttgart: 'Stuttgart', loc_porto: 'Oporto', loc_london: 'Londres', loc_paris: 'París', loc_miami: 'Miami', loc_melbourne: 'Melbourne', loc_beijing: 'Pekín', loc_delhi: 'Delhi',
     tag_lviv: 'Café en el casco antiguo', tag_prague: 'Bar junto al Moldava', tag_vaduz: 'Club bajo las cumbres alpinas', tag_zurich: 'Salón privado sobre el lago', tag_stuttgart: 'Club del automóvil', tag_porto: 'Bodega de oporto',
@@ -687,9 +687,9 @@ button.rrow:active{transform:scale(.99)}
     sHv: '👁 Meilleure visibilité', sHvSub: 'poches lumineuses et ligne de visée plus épaisse', sLang: '🌐 Langue',
     gCont: 'Reprendre la partie', gRules: '📖 Règles', gQuit: 'Abandonner',
     bonus: '🎁 Bonus gratuit +{n} 🪙',
-    locProg: 'Victoires : <b>{w}</b> · prochain lieu « {name} » — <b>{w} / {n}</b> victoires',
+    locProg: 'Victoires : <b>{w}</b> · pour débloquer « {name} », gagnez à « {prev} » : <b>{k} / {n}</b>',
     locProgAll: 'Victoires : <b>{w}</b> · tous les lieux sont débloqués 🎉',
-    locRating: 'Classement {r}', locNeed: '{w} / {n} victoires', locNeedToast: '{n} victoires nécessaires (vous en avez {w})',
+    locRating: 'Classement {r}', locNeed: '{w} / {n} victoires à « {prev} »', locNeedToast: '{n} victoires à « {prev} » nécessaires (vous en avez {w})',
     oppStake: 'Mise {a} → gain {b}', oppPlay: 'Jouer', oppPoor: 'Pas assez 🪙',
     shLvl: 'Niveau {n} · {name}', shEq: '✔ Choisie', shPick: 'Choisir', shBuy: 'Acheter',
     stLen: 'Longueur de la prévision', stPow: 'Puissance du coup', stSpin: 'Effet', stAcc: 'Précision', shHint: 'Aide : {p}',
@@ -728,7 +728,7 @@ button.rrow:active{transform:scale(.99)}
     rulesT: '📖 Règles du jeu', tabE: 'Gains et commandes',
     rules8: '<h4>But</h4><p>Empocher toutes les billes de votre groupe (pleines 1–7 ou rayées 9–15), puis la <b>bille 8</b> noire.</p><h4>Casse</h4><p>Le premier joueur casse (la blanche peut être placée derrière la ligne). Une 8 empochée à la casse est remise sur la table. Si rien n’est empoché à la casse, le tour passe sans faute.</p><h4>Choix des groupes</h4><p>La table reste ouverte jusqu’à ce que quelqu’un empoche régulièrement une bille (pas la 8) après la casse : ce groupe devient le vôtre, l’adversaire reçoit l’autre.</p><h4>Tour</h4><p>Si vous empochez une de vos billes sans faute, vous rejouez. Sinon, le tour passe.</p><h4>Fautes</h4><ul><li>Blanche empochée.</li><li>Le premier contact n’est pas avec une bille de votre groupe (avec la 8 seulement quand tout votre groupe est empoché).</li><li>Aucune bille touchée (raté).</li><li>Après le contact, aucune bille n’est empochée et aucune ne touche une bande.</li></ul><p>Après une faute, l’adversaire a la <b>bille en main</b> : il place la blanche où il veut.</p><h4>Victoire et défaite</h4><p>Vous gagnez en empochant la 8 après tout votre groupe, sans faute. Vous perdez si la 8 est empochée trop tôt, avec une faute (par ex. la blanche) ou si vous abandonnez.</p>',
     rules9: '<h4>But</h4><p>Il y a 9 billes (1–9). Il faut toujours toucher d’abord la <b>bille au plus petit numéro de la table</b>. Celui qui empoche régulièrement la <b>bille 9</b> gagne.</p><h4>Casse</h4><p>La bille 1 doit être touchée en premier. Empocher la 9 à la casse fait gagner la partie.</p><h4>Tour</h4><p>Si vous empochez n’importe quelle bille sans faute, vous rejouez. Sinon, le tour passe.</p><h4>Combinaisons</h4><p>Après avoir touché d’abord la plus petite bille, vous pouvez empocher la 9 directement, par combinaison ou grâce à un rebond chanceux : tout cela gagne si le coup est sans faute.</p><h4>Fautes</h4><ul><li>Blanche empochée.</li><li>Le premier contact n’est pas avec la plus petite bille.</li><li>Raté, ou aucune bille empochée ni à la bande après le contact.</li></ul><p>Après une faute, l’adversaire place la blanche où il veut. Si la 9 est empochée avec une faute, elle est remise sur la table.</p>',
-    rulesE: '<h4>Économie</h4><ul><li>Départ : <b>50 🪙</b> et une queue de niveau 1.</li><li>Contre les bots : chacun mise, le gagnant remporte la cagnotte (gain = 2 × mise).</li><li>Partie avec un ami : victoire <b>+50 🪙</b>, défaite <b>−50 🪙</b>. Il faut au moins 50 🪙.</li><li>Quitter une partie en cours compte comme une défaite.</li><li>Les nouveaux lieux s’ouvrent selon le nombre de victoires ({city} — {n}).</li></ul><h4>Commandes</h4><ul><li><b>Visée :</b> glissez le doigt sur la table ; les boutons ⟲ ⟳ permettent d’affiner.</li><li><b>Force :</b> tirez le curseur de gauche vers le bas puis relâchez.</li><li><b>Effet :</b> point rouge sur le cercle blanc (coulé/rétro, latéral). Double tap pour réinitialiser.</li><li><b>Bille en main :</b> faites glisser la blanche à un bon endroit.</li><li>Les meilleures queues offrent une prévision plus longue, plus de puissance, plus d’effet et plus de précision. La ligne de visée jusqu’au premier contact est disponible avec toutes.</li></ul>',
+    rulesE: '<h4>Économie</h4><ul><li>Départ : <b>50 🪙</b> et une queue de niveau 1.</li><li>Contre les bots : chacun mise, le gagnant remporte la cagnotte (gain = 2 × mise).</li><li>Partie avec un ami : victoire <b>+50 🪙</b>, défaite <b>−50 🪙</b>. Il faut au moins 50 🪙.</li><li>Quitter une partie en cours compte comme une défaite.</li><li>Chaque nouveau lieu se débloque en gagnant dans le précédent (par exemple, « {city} » après {n} victoires à « {prev} »).</li></ul><h4>Commandes</h4><ul><li><b>Visée :</b> glissez le doigt sur la table ; les boutons ⟲ ⟳ permettent d’affiner.</li><li><b>Force :</b> tirez le curseur de gauche vers le bas puis relâchez.</li><li><b>Effet :</b> point rouge sur le cercle blanc (coulé/rétro, latéral). Double tap pour réinitialiser.</li><li><b>Bille en main :</b> faites glisser la blanche à un bon endroit.</li><li>Les meilleures queues offrent une prévision plus longue, plus de puissance, plus d’effet et plus de précision. La ligne de visée jusqu’au premier contact est disponible avec toutes.</li></ul>',
     cue1: 'Débutant', cue2: 'Érable', cue3: 'Frêne', cue4: 'Noyer', cue5: 'Ébène', cue6: 'Carbone', cue7: 'Doré', cue8: 'Rubis', cue9: 'Diamant', cue10: 'Légende',
     loc_lviv: 'Lviv', loc_prague: 'Prague', loc_vaduz: 'Vaduz', loc_zurich: 'Zurich', loc_stuttgart: 'Stuttgart', loc_porto: 'Porto', loc_london: 'Londres', loc_paris: 'Paris', loc_miami: 'Miami', loc_melbourne: 'Melbourne', loc_beijing: 'Pékin', loc_delhi: 'Delhi',
     tag_lviv: 'Café dans la vieille ville', tag_prague: 'Bar sur la Vltava', tag_vaduz: 'Club au pied des sommets alpins', tag_zurich: 'Salon privé au-dessus du lac', tag_stuttgart: 'Club automobile', tag_porto: 'Cave à porto',
@@ -754,9 +754,9 @@ button.rrow:active{transform:scale(.99)}
     sHv: '👁 Bessere Sichtbarkeit', sHvSub: 'helle Taschen und dickere Ziellinie', sLang: '🌐 Sprache',
     gCont: 'Spiel fortsetzen', gRules: '📖 Regeln', gQuit: 'Aufgeben',
     bonus: '🎁 Gratis-Bonus +{n} 🪙',
-    locProg: 'Siege: <b>{w}</b> · nächster Ort „{name}“ — <b>{w} / {n}</b> Siege',
+    locProg: 'Siege: <b>{w}</b> · um „{name}“ freizuschalten, gewinne in „{prev}“: <b>{k} / {n}</b>',
     locProgAll: 'Siege: <b>{w}</b> · alle Orte freigeschaltet 🎉',
-    locRating: 'Rang {r}', locNeed: '{w} / {n} Siege', locNeedToast: '{n} Siege nötig (du hast {w})',
+    locRating: 'Rang {r}', locNeed: '{w} / {n} Siege in „{prev}“', locNeedToast: '{n} Siege in „{prev}“ nötig (du hast {w})',
     oppStake: 'Einsatz {a} → Gewinn {b}', oppPlay: 'Spielen', oppPoor: 'Zu wenig 🪙',
     shLvl: 'Stufe {n} · {name}', shEq: '✔ Gewählt', shPick: 'Wählen', shBuy: 'Kaufen',
     stLen: 'Länge der Vorschau', stPow: 'Stoßkraft', stSpin: 'Effet', stAcc: 'Genauigkeit', shHint: 'Hilfe: {p}',
@@ -795,7 +795,7 @@ button.rrow:active{transform:scale(.99)}
     rulesT: '📖 Spielregeln', tabE: 'Preise & Steuerung',
     rules8: '<h4>Ziel</h4><p>Versenke alle Kugeln deiner Gruppe (Volle 1–7 oder Halbe 9–15) und danach die schwarze <b>8</b>.</p><h4>Anstoß</h4><p>Der erste Spieler stößt an (die weiße Kugel darf hinter der Linie platziert werden). Eine beim Anstoß versenkte 8 kommt zurück auf den Tisch. Wird beim Anstoß nichts versenkt, wechselt der Zug ohne Foul.</p><h4>Gruppenwahl</h4><p>Der Tisch bleibt offen, bis jemand nach dem Anstoß regulär eine Kugel (nicht die 8) versenkt — diese Gruppe gehört dir, dein Gegner bekommt die andere.</p><h4>Zug</h4><p>Versenkst du eine eigene Kugel ohne Foul, spielst du weiter. Sonst wechselt der Zug.</p><h4>Fouls</h4><ul><li>Weiße Kugel versenkt.</li><li>Erster Kontakt nicht mit einer Kugel deiner Gruppe (mit der 8 erst, wenn deine ganze Gruppe versenkt ist).</li><li>Keine Kugel berührt (Fehlstoß).</li><li>Nach dem Kontakt wird keine Kugel versenkt und keine berührt die Bande.</li></ul><p>Nach einem Foul bekommt dein Gegner den <b>Ball in der Hand</b> — er setzt die weiße Kugel beliebig.</p><h4>Sieg und Niederlage</h4><p>Du gewinnst, wenn du nach deiner ganzen Gruppe die 8 ohne Foul versenkst. Du verlierst, wenn die 8 zu früh, mit einem Foul (z. B. weiße Kugel) oder bei Aufgabe fällt.</p>',
     rules9: '<h4>Ziel</h4><p>Es gibt 9 Kugeln (1–9). Zuerst muss immer die <b>Kugel mit der niedrigsten Nummer auf dem Tisch</b> getroffen werden. Wer die <b>9</b> regulär versenkt, gewinnt.</p><h4>Anstoß</h4><p>Zuerst muss die Kugel 1 getroffen werden. Fällt die 9 beim Anstoß, ist das Spiel gewonnen.</p><h4>Zug</h4><p>Versenkst du eine beliebige Kugel ohne Foul, spielst du weiter. Sonst wechselt der Zug.</p><h4>Kombinationen</h4><p>Nach dem ersten Kontakt mit der niedrigsten Kugel darf die 9 direkt, per Kombination oder durch einen glücklichen Abpraller fallen — alles gewinnt, wenn der Stoß foulfrei ist.</p><h4>Fouls</h4><ul><li>Weiße Kugel versenkt.</li><li>Erster Kontakt nicht mit der niedrigsten Kugel.</li><li>Fehlstoß oder nach dem Kontakt keine Kugel versenkt / an der Bande.</li></ul><p>Nach einem Foul setzt der Gegner die weiße Kugel beliebig. Fällt die 9 bei einem Foul, kommt sie zurück auf den Tisch.</p>',
-    rulesE: '<h4>Wirtschaft</h4><ul><li>Start: <b>50 🪙</b> und ein Queue der Stufe 1.</li><li>Gegen Bots: Jeder zahlt einen Einsatz, der Gewinner nimmt den Pot (Gewinn = 2 × Einsatz).</li><li>Spiel mit Freund: Sieg <b>+50 🪙</b>, Niederlage <b>−50 🪙</b>. Mindestens 50 🪙 nötig.</li><li>Das Verlassen eines laufenden Spiels zählt als Niederlage.</li><li>Neue Orte werden durch Siege freigeschaltet ({city} — {n}).</li></ul><h4>Steuerung</h4><ul><li><b>Zielen:</b> mit dem Finger über den Tisch ziehen; die Tasten ⟲ ⟳ für die Feinjustierung.</li><li><b>Kraft:</b> den linken Schieber nach unten ziehen und loslassen.</li><li><b>Effet:</b> roter Punkt auf dem weißen Kreis (Roll/Zug, seitlich). Doppeltipp setzt zurück.</li><li><b>Ball in der Hand:</b> weiße Kugel an eine gute Stelle ziehen.</li><li>Bessere Queues bieten eine längere Bahnvorschau, mehr Kraft, mehr Effet und höhere Genauigkeit. Die Ziellinie bis zum ersten Kontakt gibt es mit jedem Queue.</li></ul>',
+    rulesE: '<h4>Wirtschaft</h4><ul><li>Start: <b>50 🪙</b> und ein Queue der Stufe 1.</li><li>Gegen Bots: Jeder zahlt einen Einsatz, der Gewinner nimmt den Pot (Gewinn = 2 × Einsatz).</li><li>Spiel mit Freund: Sieg <b>+50 🪙</b>, Niederlage <b>−50 🪙</b>. Mindestens 50 🪙 nötig.</li><li>Das Verlassen eines laufenden Spiels zählt als Niederlage.</li><li>Jeder neue Ort wird durch Siege im vorherigen freigeschaltet (z. B. „{city}“ nach {n} Siegen in „{prev}“).</li></ul><h4>Steuerung</h4><ul><li><b>Zielen:</b> mit dem Finger über den Tisch ziehen; die Tasten ⟲ ⟳ für die Feinjustierung.</li><li><b>Kraft:</b> den linken Schieber nach unten ziehen und loslassen.</li><li><b>Effet:</b> roter Punkt auf dem weißen Kreis (Roll/Zug, seitlich). Doppeltipp setzt zurück.</li><li><b>Ball in der Hand:</b> weiße Kugel an eine gute Stelle ziehen.</li><li>Bessere Queues bieten eine längere Bahnvorschau, mehr Kraft, mehr Effet und höhere Genauigkeit. Die Ziellinie bis zum ersten Kontakt gibt es mit jedem Queue.</li></ul>',
     cue1: 'Anfänger', cue2: 'Ahorn', cue3: 'Esche', cue4: 'Nuss', cue5: 'Ebenholz', cue6: 'Carbon', cue7: 'Golden', cue8: 'Rubin', cue9: 'Diamant', cue10: 'Legende',
     loc_lviv: 'Lemberg', loc_prague: 'Prag', loc_vaduz: 'Vaduz', loc_zurich: 'Zürich', loc_stuttgart: 'Stuttgart', loc_porto: 'Porto', loc_london: 'London', loc_paris: 'Paris', loc_miami: 'Miami', loc_melbourne: 'Melbourne', loc_beijing: 'Peking', loc_delhi: 'Delhi',
     tag_lviv: 'Café in der Altstadt', tag_prague: 'Bar an der Moldau', tag_vaduz: 'Club unter den Alpengipfeln', tag_zurich: 'Privatsalon über dem See', tag_stuttgart: 'Automobilclub', tag_porto: 'Portweinkeller',
@@ -821,9 +821,9 @@ button.rrow:active{transform:scale(.99)}
     sHv: '👁 Melhor visibilidade', sHvSub: 'caçapas brilhantes e linha de mira mais grossa', sLang: '🌐 Idioma',
     gCont: 'Continuar o jogo', gRules: '📖 Regras', gQuit: 'Desistir',
     bonus: '🎁 Bónus grátis +{n} 🪙',
-    locProg: 'Vitórias: <b>{w}</b> · próximo local «{name}» — <b>{w} / {n}</b> vitórias',
+    locProg: 'Vitórias: <b>{w}</b> · para desbloquear «{name}», vença em «{prev}»: <b>{k} / {n}</b>',
     locProgAll: 'Vitórias: <b>{w}</b> · todos os locais desbloqueados 🎉',
-    locRating: 'Classificação {r}', locNeed: '{w} / {n} vitórias', locNeedToast: 'São precisas {n} vitórias (tem {w})',
+    locRating: 'Classificação {r}', locNeed: '{w} / {n} vitórias em «{prev}»', locNeedToast: 'São precisas {n} vitórias em «{prev}» (tem {w})',
     oppStake: 'Aposta {a} → prémio {b}', oppPlay: 'Jogar', oppPoor: 'Faltam 🪙',
     shLvl: 'Nível {n} · {name}', shEq: '✔ Escolhido', shPick: 'Escolher', shBuy: 'Comprar',
     stLen: 'Comprimento da previsão', stPow: 'Força da tacada', stSpin: 'Efeito', stAcc: 'Precisão', shHint: 'Ajuda: {p}',
@@ -862,7 +862,7 @@ button.rrow:active{transform:scale(.99)}
     rulesT: '📖 Regras do jogo', tabE: 'Prémios e controlos',
     rules8: '<h4>Objetivo</h4><p>Embolsar todas as bolas do seu grupo (lisas 1–7 ou listradas 9–15) e depois a <b>bola 8</b> preta.</p><h4>Abertura</h4><p>O primeiro jogador abre (a branca pode ser colocada atrás da linha). Uma 8 embolsada na abertura volta à mesa. Se nada for embolsado na abertura, a vez passa sem falta.</p><h4>Escolha dos grupos</h4><p>A mesa fica aberta até alguém embolsar legalmente uma bola (que não seja a 8) após a abertura — esse grupo passa a ser seu e o adversário fica com o outro.</p><h4>Vez</h4><p>Se embolsar uma bola sua sem falta, joga outra vez. Caso contrário, a vez passa.</p><h4>Faltas</h4><ul><li>Branca embolsada.</li><li>O primeiro contacto não é com uma bola do seu grupo (com a 8 só quando todo o grupo estiver embolsado).</li><li>Nenhuma bola tocada (falhanço).</li><li>Após o contacto, nenhuma bola é embolsada nem toca na tabela.</li></ul><p>Após uma falta, o adversário tem <b>bola na mão</b> — coloca a branca onde quiser.</p><h4>Vitória e derrota</h4><p>Ganha ao embolsar a 8 depois de todo o seu grupo, sem falta. Perde se a 8 for embolsada antes do tempo, com falta (por exemplo, a branca) ou se desistir.</p>',
     rules9: '<h4>Objetivo</h4><p>Há 9 bolas (1–9). Tem sempre de tocar primeiro na <b>bola de menor número na mesa</b>. Ganha quem embolsar legalmente a <b>bola 9</b>.</p><h4>Abertura</h4><p>Tem de tocar primeiro na bola 1. Se a 9 for embolsada na abertura, ganha-se o jogo.</p><h4>Vez</h4><p>Se embolsar qualquer bola sem falta, joga outra vez. Caso contrário, a vez passa.</p><h4>Combinações</h4><p>Depois de tocar primeiro na bola mais baixa, pode embolsar a 9 diretamente, por combinação ou com um ressalto feliz — tudo vale se a tacada não tiver falta.</p><h4>Faltas</h4><ul><li>Branca embolsada.</li><li>O primeiro contacto não é com a bola mais baixa.</li><li>Falhanço, ou nenhuma bola embolsada nem na tabela após o contacto.</li></ul><p>Após uma falta, o adversário coloca a branca onde quiser. Se a 9 for embolsada com falta, volta à mesa.</p>',
-    rulesE: '<h4>Economia</h4><ul><li>Início: <b>50 🪙</b> e um taco de nível 1.</li><li>Contra bots: cada um paga uma aposta e o vencedor leva o bolo (prémio = 2 × aposta).</li><li>Jogo com um amigo: vitória <b>+50 🪙</b>, derrota <b>−50 🪙</b>. São precisas pelo menos 50 🪙.</li><li>Sair de um jogo a decorrer conta como derrota.</li><li>Os novos locais abrem pelo número de vitórias ({city} — {n}).</li></ul><h4>Controlos</h4><ul><li><b>Pontaria:</b> deslize o dedo pela mesa; os botões ⟲ ⟳ servem para ajuste fino.</li><li><b>Força:</b> arraste o controlo da esquerda para baixo e solte.</li><li><b>Efeito:</b> ponto vermelho no círculo branco (corrido/puxado, lateral). Toque duplo para repor.</li><li><b>Bola na mão:</b> arraste a branca para um bom sítio.</li><li>Melhores tacos dão uma previsão mais longa, mais força, mais efeito e mais precisão. A linha de mira até ao primeiro contacto existe com todos.</li></ul>',
+    rulesE: '<h4>Economia</h4><ul><li>Início: <b>50 🪙</b> e um taco de nível 1.</li><li>Contra bots: cada um paga uma aposta e o vencedor leva o bolo (prémio = 2 × aposta).</li><li>Jogo com um amigo: vitória <b>+50 🪙</b>, derrota <b>−50 🪙</b>. São precisas pelo menos 50 🪙.</li><li>Sair de um jogo a decorrer conta como derrota.</li><li>Cada novo local desbloqueia-se com vitórias no anterior (por exemplo, «{city}» após {n} vitórias em «{prev}»).</li></ul><h4>Controlos</h4><ul><li><b>Pontaria:</b> deslize o dedo pela mesa; os botões ⟲ ⟳ servem para ajuste fino.</li><li><b>Força:</b> arraste o controlo da esquerda para baixo e solte.</li><li><b>Efeito:</b> ponto vermelho no círculo branco (corrido/puxado, lateral). Toque duplo para repor.</li><li><b>Bola na mão:</b> arraste a branca para um bom sítio.</li><li>Melhores tacos dão uma previsão mais longa, mais força, mais efeito e mais precisão. A linha de mira até ao primeiro contacto existe com todos.</li></ul>',
     cue1: 'Principiante', cue2: 'Bordo', cue3: 'Freixo', cue4: 'Nogueira', cue5: 'Ébano', cue6: 'Carbono', cue7: 'Dourado', cue8: 'Rubi', cue9: 'Diamante', cue10: 'Lenda',
     loc_lviv: 'Lviv', loc_prague: 'Praga', loc_vaduz: 'Vaduz', loc_zurich: 'Zurique', loc_stuttgart: 'Estugarda', loc_porto: 'Porto', loc_london: 'Londres', loc_paris: 'Paris', loc_miami: 'Miami', loc_melbourne: 'Melbourne', loc_beijing: 'Pequim', loc_delhi: 'Deli',
     tag_lviv: 'Café na cidade velha', tag_prague: 'Bar no Moldava', tag_vaduz: 'Clube junto aos cumes alpinos', tag_zurich: 'Salão privado sobre o lago', tag_stuttgart: 'Clube automóvel', tag_porto: 'Cave de vinho do Porto',
@@ -949,7 +949,9 @@ button.rrow:active{transform:scale(.99)}
     Object.defineProperty(l, 'name', { enumerable: true, get() { return B.t('loc_' + this.id); } });
     Object.defineProperty(l, 'tag', { enumerable: true, get() { return B.t('tag_' + this.id); } });
     l.index = i;
-    l.needWins = WINS[i];
+    l.needWins = WINS[i];                            // (застаріле) сумарні перемоги — лише для міграції
+    l.req = i ? WINS[i] - WINS[i - 1] : 0;          // перемог у ПОПЕРЕДНІЙ локації, щоб відкрити цю
+    l.prev = i ? LOC[i - 1] : null;
     l.opponents = l.opp.map((o, k) => Object.defineProperty({
       uk: o[0], rating: o[1], stake: o[2], reward: o[2] * 2,
       cueLevel: Math.min(10, Math.max(1, Math.round(o[1] / 900) + 1)),
@@ -984,6 +986,7 @@ button.rrow:active{transform:scale(.99)}
     escrow: 0,          // фішки, «заморожені» у поточній грі з другом
     lastBonus: 0,
     mode: '8',
+    locWins: null,      // id локації -> перемоги в ній (відкривають наступну локацію)
     beaten: {},         // ключ суперника -> кількість перемог
     hv: true,           // покращена видимість: яскраві лузи, товща лінія прицілу
     rating: B.CFG.START_RATING,
@@ -996,6 +999,17 @@ button.rrow:active{transform:scale(.99)}
     if (raw) S = Object.assign(defaults(), JSON.parse(raw));
   } catch (e) { /* localStorage недоступний — працюємо в пам'яті */ }
 
+  /* Міграція: раніше локації відкривались за сумою перемог. Зберігаємо вже відкрите. */
+  if (!S.locWins) {
+    S.locWins = {};
+    let un = 0; B.LOC.forEach((l) => { if (S.wins >= l.needWins) un++; });
+    for (let i = 0; i < un; i++) {
+      const l = B.LOC[i], nx = B.LOC[i + 1];
+      S.locWins[l.id] = !nx ? 0 : i < un - 1 ? nx.req : Math.min(nx.req - 1, Math.max(0, S.wins - nx.needWins + nx.req));
+    }
+    // у останній відкритій локації частина прогресу вже накопичена загальними перемогами
+  }
+
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
   B.store = {
@@ -1005,14 +1019,17 @@ button.rrow:active{transform:scale(.99)}
     spend(n) { if (S.chips < n) return false; S.chips -= n; save(); B.ui && B.ui.refreshChips && B.ui.refreshChips(); return true; },
     owns: (lv) => S.ownedCues.includes(lv),
     cue: () => B.CUES[S.cue - 1],
+    /* Локація відкрита, якщо в попередній здобуто потрібну кількість перемог */
+    isUnlocked: (loc) => !loc.prev || (S.locWins[loc.prev.id] || 0) >= loc.req,
     unlockedIndex() { // кількість відкритих локацій
-      let n = 0;
-      B.LOC.forEach((l) => { if (S.wins >= l.needWins) n++; });
+      let n = 0; while (n < B.LOC.length && B.store.isUnlocked(B.LOC[n])) n++;
       return n;
     },
-    isUnlocked: (loc) => S.wins >= loc.needWins,
-    recordResult(win) {
-      S.games++; if (win) S.wins++; else S.losses++; save();
+    locWins: (loc) => S.locWins[loc.id] || 0,
+    recordResult(win, locId) { // locId — де зіграно (гра з другом на локації не впливає)
+      S.games++;
+      if (win) { S.wins++; if (locId) S.locWins[locId] = (S.locWins[locId] || 0) + 1; } else S.losses++;
+      save();
     },
     // Бонус, якщо фішок не вистачає навіть на найдешевшу гру
     bonusReady() {
@@ -3050,21 +3067,21 @@ button.rrow:active{transform:scale(.99)}
     const wins = S().wins, un = B.store.unlockedIndex();
     const next = B.LOC[un];
     $('locProgress').innerHTML = next
-      ? B.t('locProg', { w: wins, name: esc(next.name), n: next.needWins })
+      ? B.t('locProg', { w: wins, name: esc(next.name), k: B.store.locWins(next.prev), n: next.req, prev: esc(next.prev.name) })
       : B.t('locProgAll', { w: wins });
     $('locList').innerHTML = B.LOC.map((l, i) => {
       const open = B.store.isUnlocked(l);
-      const pct = Math.min(100, Math.round(wins / Math.max(1, l.needWins) * 100));
+      const pct = l.prev ? Math.min(100, Math.round(B.store.locWins(l.prev) / l.req * 100)) : 100;
       const rng = l.opponents[0].rating + '–' + l.opponents[3].rating;
       return `<button class="loc ${open ? '' : 'locked'}" data-i="${i}" style="--a:${l.bg[0]};--b:${l.bg[1]};--felt:${l.felt}">
         <span class="em">${l.emoji}</span>
         <span class="lt"><b>${l.name}</b><small>${l.tag}</small><small class="rt">${B.t('locRating', { r: rng })}</small></span>
-        ${open ? '<span class="go">›</span>' : `<span class="lock"><i>🔒</i><span class="need">${B.t('locNeed', { w: wins, n: l.needWins })}</span><span class="pb"><span style="width:${pct}%"></span></span></span>`}
+        ${open ? '<span class="go">›</span>' : `<span class="lock"><i>🔒</i><span class="need">${l.prev ? B.t('locNeed', { w: B.store.locWins(l.prev), n: l.req, prev: esc(l.prev.name) }) : ''}</span><span class="pb"><span style="width:${pct}%"></span></span></span>`}
       </button>`;
     }).join('');
     $('locList').querySelectorAll('.loc').forEach((b) => (b.onclick = () => {
       const l = B.LOC[+b.dataset.i];
-      if (!B.store.isUnlocked(l)) { B.haptic('err'); B.audio.foul(); UI.toastIn(b, B.t('locNeedToast', { n: l.needWins, w: S().wins })); return; }
+      if (!B.store.isUnlocked(l)) { B.haptic('err'); B.audio.foul(); UI.toastIn(b, B.t('locNeedToast', { n: l.req, w: B.store.locWins(l.prev), prev: l.prev.name })); return; }
       B.audio.click(); openOpponents(l);
     }));
   }
@@ -3143,7 +3160,7 @@ button.rrow:active{transform:scale(.99)}
       <div class="pline"><span>${B.t('pCue')}</span><b>${B.t('shLvl', { n: c.lv, name: c.name })}</b></div>
       <canvas class="cp wide" id="pCue"></canvas>
       <div class="pline"><span>${B.t('pLocs')}</span><b>${un} / ${B.LOC.length}</b></div>
-      <div class="pline"><span>${nxt ? B.t('pTo', { name: esc(nxt.name) }) : B.t('pProg')}</span><b>${nxt ? B.t('locNeed', { w: st.wins, n: nxt.needWins }) : B.t('pAll')}</b></div>
+      <div class="pline"><span>${nxt ? B.t('pTo', { name: esc(nxt.name) }) : B.t('pProg')}</span><b>${nxt ? B.t('locNeed', { w: B.store.locWins(nxt.prev), n: nxt.req, prev: esc(nxt.prev.name) }) : B.t('pAll')}</b></div>
       <div class="pline"><span>${B.t('pPct')}</span><b>${st.games ? Math.round(st.wins / st.games * 100) : 0}%</b></div>`;
     B.renderCuePreview($('pCue'), c);
     $('pOpen').onclick = () => u.link && B.openLink(u.link.startsWith('tg://') ? u.link : u.link);
@@ -3186,7 +3203,7 @@ button.rrow:active{transform:scale(.99)}
 
   /* ---------------- Правила ---------------- */
   UI.openRules = (tab) => {
-    const tabs = [['8', B.t('mode8'), B.t('rules8')], ['9', B.t('mode9'), B.t('rules9')], ['e', B.t('tabE'), B.t('rulesE', { city: esc(B.LOC[1].name), n: B.LOC[1].needWins })]];
+    const tabs = [['8', B.t('mode8'), B.t('rules8')], ['9', B.t('mode9'), B.t('rules9')], ['e', B.t('tabE'), B.t('rulesE', { city: esc(B.LOC[1].name), n: B.LOC[1].req, prev: esc(B.LOC[0].name) })]];
     const cur = tab || S().mode;
     UI.modal(`<h3>${B.t('rulesT')}</h3>
       <div class="tabs">${tabs.map((t) => `<button data-t="${t[0]}" class="${t[0] === cur ? 'on' : ''}">${t[1]}</button>`).join('')}</div>
@@ -3263,21 +3280,22 @@ button.rrow:active{transform:scale(.99)}
       mode, loc, seed: (Math.random() * 1e9) | 0, first, me: 0, stake: opp.stake,
       players: [me(), { name: opp.name, photo: '', isBot: true, opp, rating: opp.rating, cueLv: opp.cueLevel }],
       onEnd: (r) => {
-        B.store.recordResult(r.win);
+        const before = B.store.unlockedIndex();
+        B.store.recordResult(r.win, opp.loc);
+        const unlocked = B.store.unlockedIndex() > before ? B.LOC[before] : null;
         if (r.win) B.store.addChips(opp.reward);
         const dr = B.store.elo(opp.rating, r.win);
-        result(r, r.win ? opp.reward : 0, -opp.stake, opp.stake, dr);
+        result(r, r.win ? opp.reward : 0, -opp.stake, opp.stake, dr, null, unlocked);
       }
     });
   };
 
   /* ---------------- Результат ---------------- */
-  function result(r, got, lost, stake, dr, peer) {
+  function result(r, got, lost, stake, dr, peer, nextLoc) {
     const win = r.win;
     win ? B.audio.win() : B.audio.lose(); B.haptic(win ? 'ok' : 'err');
     const net = win ? (got - stake) : -stake;
     const canAgain = last && last.kind === 'bot' && S().chips >= last.opp.stake;
-    const nextLoc = B.LOC.find((l) => l.needWins === S().wins && l.needWins > 0);
     B.ui.modal(`<div class="res ${win ? 'win' : 'lose'}">
       <div class="big">${win ? '🏆' : '😔'}</div>
       <h3>${B.t(win ? 'rWin' : 'rLose')}</h3>
