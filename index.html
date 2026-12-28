@@ -13,7 +13,7 @@
   --top:52px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:15px/1.35 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden;overscroll-behavior:none}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:15px/1.4 "Segoe UI Variable Text","Segoe UI","SF Pro Text",-apple-system,BlinkMacSystemFont,"Inter",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow:hidden;overscroll-behavior:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 input{font:inherit;user-select:text;-webkit-user-select:text}
 .hidden{display:none!important}
@@ -287,6 +287,70 @@ button.rrow:active{transform:scale(.99)}
 .lang.on{border-color:#f5c542;background:rgba(245,197,66,.16);color:#fff}
 @media (max-height:480px){.langGrid{grid-template-columns:repeat(3,1fr)}.lang{padding:6px 8px;font-size:12px;gap:5px}.lang span{font-size:16px}.langBox{margin:6px 0 8px}}
 
+
+/* ===== Повзунки гучності ===== */
+.vols{margin:2px 0 10px;padding:6px 12px;border-radius:14px;background:#0a182266;border:1px solid var(--line)}
+.vol{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:6px 0}
+.vol span{font-weight:600;font-size:14px}.vol b{color:var(--gold);min-width:42px;text-align:right;font-size:14px}
+.vol input{grid-column:1/3;-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0;--p:50%}
+.vol input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--green) var(--p),#44525a var(--p))}
+.vol input::-moz-range-track{height:8px;border-radius:4px;background:#44525a}
+.vol input::-moz-range-progress{height:8px;border-radius:4px;background:var(--green)}
+.vol input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;margin-top:-8px;box-shadow:0 2px 6px #000a}
+.vol input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 6px #000a}
+.keys{margin:6px 0 4px;font-size:12px;color:var(--mut);text-align:center;line-height:1.5}
+.desk-only{display:none}
+@media (max-height:480px){.vols{padding:2px 10px;margin-bottom:6px}.vol{padding:2px 0}.keys{display:none}}
+
+/* ===== КОМП'ЮТЕР: великий інтерфейс, горизонтальний стіл на весь екран ===== */
+html.desk .desk-only{display:grid}
+html.desk #btnFs.on{background:var(--green)}
+html.desk button,html.desk .loc,html.desk .rrow,html.desk .srow,html.desk .lang{cursor:pointer}
+html.desk #cv{cursor:crosshair}
+html.desk #powerBar{cursor:ns-resize}
+html.desk #spin{cursor:crosshair}
+html.desk .big:hover,html.desk .btn:hover,html.desk .loc:hover,html.desk .srow:hover,html.desk .lang:hover,html.desk button.rrow:hover{filter:brightness(1.12)}
+html.desk .big:hover,html.desk .loc:hover{transform:translateY(-1px)}
+/* масштаб меню та вікон — CSS zoom (Chrome/Edge/Safari/Firefox 126+) */
+@supports (zoom:1){
+  html.desk .screen:not(#screen-game),html.desk #topbar{zoom:var(--z,1)}
+  html.desk #modal{zoom:var(--z,1)}
+  html.desk #modal .card{max-height:calc(88vh / var(--z,1))}
+}
+html.desk .screen:not(#screen-game)>*{max-width:1080px;margin-left:auto;margin-right:auto}
+html.desk .screen:not(#screen-game)>.menu,html.desk .screen:not(#screen-game)>.seg{max-width:460px}
+html.desk .screen:not(#screen-game)>.profile,html.desk .screen:not(#screen-game)>.friend{max-width:520px}
+html.desk .screen:not(#screen-game)>#ratingBox{max-width:620px}
+html.desk #topbar .uname{max-width:40vw}
+
+/* Гра: бокові колонки ширші, елементи керування крупніші (--h — масштаб для керування) */
+html.desk #screen-game.land #colL,html.desk #screen-game.land #colR{gap:calc(10px*var(--h,1));padding-top:calc(var(--ctop,10px) + 6px*var(--h,1))}
+html.desk #screen-game.land .pl{padding:calc(8px*var(--h,1)) calc(6px*var(--h,1));gap:calc(4px*var(--h,1));border-radius:calc(16px*var(--h,1))}
+html.desk #screen-game.land .pl .avatar{width:calc(54px*var(--h,1))!important;height:calc(54px*var(--h,1))!important}
+html.desk #screen-game.land .pi b{font-size:calc(15px*var(--h,1));-webkit-line-clamp:2;line-height:1.2}
+html.desk #screen-game.land .pi>span{display:block;font-size:calc(13px*var(--h,1))}
+html.desk #screen-game.land .tray{zoom:var(--h,1);gap:2px}
+html.desk #screen-game.land .tray em{display:block;font-size:11px;width:100%;text-align:center;margin:0 0 2px}
+html.desk #screen-game.land #nineRow{zoom:var(--h,1)}
+html.desk #screen-game.land #nineRow .mb{width:19px!important;height:19px!important;font-size:10px!important}
+html.desk #screen-game.land #powerBar{width:calc(44px*var(--h,1));min-height:calc(60px*var(--h,1))}
+html.desk #screen-game.land #powerKnob{height:calc(20px*var(--h,1));margin-top:calc(-10px*var(--h,1));left:-8px;right:-8px}
+html.desk #screen-game.land #powerVal{font-size:calc(16px*var(--h,1))}
+html.desk #screen-game.land #powerWrap small{display:block;font-size:calc(12px*var(--h,1));letter-spacing:.5px;text-transform:uppercase}
+html.desk #screen-game.land #spin{width:min(calc(96px*var(--h,1)),calc(var(--gap,150px) - 16px));height:min(calc(96px*var(--h,1)),calc(var(--gap,150px) - 16px))}
+html.desk #screen-game.land #spinWrap small{display:block;font-size:calc(12px*var(--h,1));letter-spacing:.5px;text-transform:uppercase}
+html.desk #screen-game.land #fine{flex-direction:row;gap:calc(10px*var(--h,1))}
+html.desk #screen-game.land #fine button{width:calc(50px*var(--h,1));height:calc(50px*var(--h,1));font-size:calc(26px*var(--h,1))}
+html.desk #screen-game.land #gmMenu{width:calc(50px*var(--h,1));height:calc(50px*var(--h,1));font-size:calc(24px*var(--h,1))}
+html.desk #screen-game.land #midInfo{display:flex;top:calc(10px*var(--h,1));font-size:calc(17px*var(--h,1));gap:calc(14px*var(--h,1));padding:calc(6px*var(--h,1)) calc(16px*var(--h,1));background:#06121bcc;border-radius:calc(14px*var(--h,1));text-shadow:none}
+html.desk #toast{font-size:calc(19px*var(--h,1));padding:calc(12px*var(--h,1)) calc(22px*var(--h,1))}
+html.desk #turnBar{height:6px}
+@media (orientation:landscape) and (max-height:440px){html.desk #screen-game.land .pi>span{display:none}}
+.vol span{grid-row:1;grid-column:1}.vol b{grid-row:1;grid-column:2}.vol input{grid-row:2}
+html.desk #modal .card{max-width:660px}
+html.desk .langGrid{grid-template-columns:repeat(3,1fr)}
+html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
+
 </style>
 </head>
 <body>
@@ -295,7 +359,7 @@ button.rrow:active{transform:scale(.99)}
 <header id="topbar">
   <button class="user" id="tbUser" data-i18n-aria="ariaProfile" aria-label="Профіль"><span id="tbAvatar"></span><span class="uname" id="tbName"></span></button>
   <div class="chips" id="tbChips"><span class="coin">🪙</span><b id="chipsVal">0</b></div>
-  <div class="toggles"><button class="ic" id="btnSettings" data-i18n-aria="ariaSettings" aria-label="Налаштування">⚙</button></div>
+  <div class="toggles"><button class="ic desk-only" id="btnFs" title="F" aria-label="Fullscreen">⛶</button><button class="ic" id="btnSettings" data-i18n-aria="ariaSettings" aria-label="Налаштування">⚙</button></div>
 </header>
 
 <!-- ГОЛОВНЕ МЕНЮ -->
@@ -474,6 +538,7 @@ button.rrow:active{transform:scale(.99)}
     // налаштування
     setTitle: '⚙ Налаштування', sMusic: '🎵 Музика', sMusicSub: 'фонова лаунж-мелодія', sSfx: '🔊 Звуки гри', sSfxSub: 'удари, кулі, лузи',
     sHv: '👁 Покращена видимість', sHvSub: 'яскраві лузи та товща лінія прицілу', sLang: '🌐 Мова',
+    sVolMusic: 'Гучність музики', sVolSfx: 'Гучність звуків', sFs: '⛶ На весь екран', sFsSub: 'вікно гри займає весь екран (клавіша F)', sKeys: '⌨ ← → прицілювання · ↑ ↓ сила · Пробіл — удар · F — весь екран · Esc — меню',
     gCont: 'Продовжити гру', gRules: '📖 Правила', gQuit: 'Здатися',
     bonus: '🎁 Безкоштовний бонус +{n} 🪙',
     // локації
@@ -551,6 +616,7 @@ button.rrow:active{transform:scale(.99)}
     outside: 'Opened outside Telegram — guest mode',
     setTitle: '⚙ Settings', sMusic: '🎵 Music', sMusicSub: 'background lounge melody', sSfx: '🔊 Game sounds', sSfxSub: 'hits, balls, pockets',
     sHv: '👁 Better visibility', sHvSub: 'bright pockets and a thicker aim line', sLang: '🌐 Language',
+    sVolMusic: 'Music volume', sVolSfx: 'Sound volume', sFs: '⛶ Fullscreen', sFsSub: 'the game fills the whole screen (key F)', sKeys: '⌨ ← → aim · ↑ ↓ power · Space — shoot · F — fullscreen · Esc — menu',
     gCont: 'Resume game', gRules: '📖 Rules', gQuit: 'Resign',
     bonus: '🎁 Free bonus +{n} 🪙',
     locProg: 'Wins: <b>{w}</b> · to unlock “{name}”, win in “{prev}”: <b>{k} / {n}</b>',
@@ -618,6 +684,7 @@ button.rrow:active{transform:scale(.99)}
     outside: 'Abierto fuera de Telegram — modo invitado',
     setTitle: '⚙ Ajustes', sMusic: '🎵 Música', sMusicSub: 'melodía lounge de fondo', sSfx: '🔊 Sonidos del juego', sSfxSub: 'golpes, bolas, troneras',
     sHv: '👁 Mejor visibilidad', sHvSub: 'troneras brillantes y línea de puntería más gruesa', sLang: '🌐 Idioma',
+    sVolMusic: 'Volumen de la música', sVolSfx: 'Volumen de los sonidos', sFs: '⛶ Pantalla completa', sFsSub: 'el juego ocupa toda la pantalla (tecla F)', sKeys: '⌨ ← → apuntar · ↑ ↓ fuerza · Espacio — golpear · F — pantalla completa · Esc — menú',
     gCont: 'Continuar partida', gRules: '📖 Reglas', gQuit: 'Rendirse',
     bonus: '🎁 Bono gratis +{n} 🪙',
     locProg: 'Victorias: <b>{w}</b> · para abrir «{name}», gana en «{prev}»: <b>{k} / {n}</b>',
@@ -685,6 +752,7 @@ button.rrow:active{transform:scale(.99)}
     outside: 'Ouvert hors de Telegram — mode invité',
     setTitle: '⚙ Paramètres', sMusic: '🎵 Musique', sMusicSub: 'mélodie lounge en fond', sSfx: '🔊 Sons du jeu', sSfxSub: 'coups, billes, poches',
     sHv: '👁 Meilleure visibilité', sHvSub: 'poches lumineuses et ligne de visée plus épaisse', sLang: '🌐 Langue',
+    sVolMusic: 'Volume de la musique', sVolSfx: 'Volume des sons', sFs: '⛶ Plein écran', sFsSub: 'le jeu occupe tout l’écran (touche F)', sKeys: '⌨ ← → viser · ↑ ↓ force · Espace — tirer · F — plein écran · Échap — menu',
     gCont: 'Reprendre la partie', gRules: '📖 Règles', gQuit: 'Abandonner',
     bonus: '🎁 Bonus gratuit +{n} 🪙',
     locProg: 'Victoires : <b>{w}</b> · pour débloquer « {name} », gagnez à « {prev} » : <b>{k} / {n}</b>',
@@ -752,6 +820,7 @@ button.rrow:active{transform:scale(.99)}
     outside: 'Außerhalb von Telegram geöffnet — Gastmodus',
     setTitle: '⚙ Einstellungen', sMusic: '🎵 Musik', sMusicSub: 'Lounge-Melodie im Hintergrund', sSfx: '🔊 Spielgeräusche', sSfxSub: 'Stöße, Kugeln, Taschen',
     sHv: '👁 Bessere Sichtbarkeit', sHvSub: 'helle Taschen und dickere Ziellinie', sLang: '🌐 Sprache',
+    sVolMusic: 'Musiklautstärke', sVolSfx: 'Soundlautstärke', sFs: '⛶ Vollbild', sFsSub: 'das Spiel füllt den ganzen Bildschirm (Taste F)', sKeys: '⌨ ← → zielen · ↑ ↓ Kraft · Leertaste — Stoß · F — Vollbild · Esc — Menü',
     gCont: 'Spiel fortsetzen', gRules: '📖 Regeln', gQuit: 'Aufgeben',
     bonus: '🎁 Gratis-Bonus +{n} 🪙',
     locProg: 'Siege: <b>{w}</b> · um „{name}“ freizuschalten, gewinne in „{prev}“: <b>{k} / {n}</b>',
@@ -819,6 +888,7 @@ button.rrow:active{transform:scale(.99)}
     outside: 'Aberto fora do Telegram — modo convidado',
     setTitle: '⚙ Definições', sMusic: '🎵 Música', sMusicSub: 'melodia lounge de fundo', sSfx: '🔊 Sons do jogo', sSfxSub: 'tacadas, bolas, caçapas',
     sHv: '👁 Melhor visibilidade', sHvSub: 'caçapas brilhantes e linha de mira mais grossa', sLang: '🌐 Idioma',
+    sVolMusic: 'Volume da música', sVolSfx: 'Volume dos sons', sFs: '⛶ Ecrã inteiro', sFsSub: 'o jogo ocupa todo o ecrã (tecla F)', sKeys: '⌨ ← → apontar · ↑ ↓ força · Espaço — tacada · F — ecrã inteiro · Esc — menu',
     gCont: 'Continuar o jogo', gRules: '📖 Regras', gQuit: 'Desistir',
     bonus: '🎁 Bónus grátis +{n} 🪙',
     locProg: 'Vitórias: <b>{w}</b> · para desbloquear «{name}», vença em «{prev}»: <b>{k} / {n}</b>',
@@ -989,6 +1059,10 @@ button.rrow:active{transform:scale(.99)}
     locWins: null,      // id локації -> перемоги в ній (відкривають наступну локацію)
     beaten: {},         // ключ суперника -> кількість перемог
     hv: true,           // покращена видимість: яскраві лузи, товща лінія прицілу
+    musicVol: 0.6,      // гучність мелодії 0..1
+    sfxVol: 0.7,        // гучність звуків 0..1
+    fs: true,           // комп'ютер: відкривати на весь екран
+    sAt: 0,             // час останньої зміни налаштувань (для синхронізації з хмарою Telegram)
     rating: B.CFG.START_RATING,
     met: {}             // зіграні друзі: ключ -> {name, username, id, photo, rating, w, l, last}
   });
@@ -1126,6 +1200,81 @@ button.rrow:active{transform:scale(.99)}
   };
 })();
 
+
+/* ---------------- Комп'ютер, повний екран, синхронізація налаштувань ---------------- */
+(function () {
+  const B = window.B, tg = B.tg, S = () => B.store.get();
+  const plat = (tg && tg.platform) || '';
+  const touchMac = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1;       // iPad у режимі «сайт для комп'ютера»
+  B.desktop = !/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) && !touchMac && !/^(android|ios)/.test(plat);
+  document.documentElement.classList.toggle('desk', B.desktop);
+
+  /* Масштаб інтерфейсу: --z (меню) і --h (елементи керування в грі) залежно від розміру вікна */
+  B.fitUI = () => {
+    const r = document.documentElement.style;
+    if (!B.desktop) { r.setProperty('--z', 1); r.setProperty('--h', 1); return; }
+    const z = Math.max(1, Math.min(1.6, Math.min(window.innerWidth / 1100, window.innerHeight / 700)));
+    r.setProperty('--z', z.toFixed(3)); r.setProperty('--h', (1 + (z - 1) * 0.8).toFixed(3));
+  };
+  B.fitUI(); window.addEventListener('resize', B.fitUI);
+
+  /* Повний екран: Telegram (Bot API 8.0+) або звичайний Fullscreen API у браузері */
+  const tgFs = () => tg && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && tg.requestFullscreen;
+  B.isFullscreen = () => (tgFs() ? !!tg.isFullscreen : !!document.fullscreenElement);
+  B.setFullscreen = (on) => {
+    try {
+      if (tgFs()) { on ? !tg.isFullscreen && tg.requestFullscreen() : tg.isFullscreen && tg.exitFullscreen(); }
+      else if (on) { const e = document.documentElement; (e.requestFullscreen || e.webkitRequestFullscreen || (() => {})).call(e); }
+      else if (document.fullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } catch (err) { /* ignore */ }
+  };
+  B.toggleFullscreen = () => { const on = !B.isFullscreen(); B.setFullscreen(on); S().fs = on; B.store.saveSettings(); };
+  // Вихід із повного екрана вручну (Esc/кнопка Telegram) запам'ятовуємо як вибір користувача
+  const fsChanged = () => { const on = B.isFullscreen(); if (B.desktop && S().fs !== on) { S().fs = on; B.store.saveSettings(); } if (B.ui && B.ui.refreshFs) B.ui.refreshFs(); };
+  if (tg && tg.onEvent) tg.onEvent('fullscreenChanged', fsChanged);
+  document.addEventListener('fullscreenchange', fsChanged);
+  // Автоматично на весь екран при першому дотику (браузеру потрібен жест користувача)
+  if (B.desktop) {
+    const first = () => {
+      if (S().fs && !B.isFullscreen()) B.setFullscreen(true);
+      ['pointerdown', 'keydown'].forEach((n) => window.removeEventListener(n, first, true));
+    };
+    ['pointerdown', 'keydown'].forEach((n) => window.addEventListener(n, first, true));
+  }
+
+  /* Налаштування: localStorage + (якщо є) хмара Telegram — тож вони не губляться й між пристроями */
+  const KEYS = ['music', 'sfx', 'hv', 'musicVol', 'sfxVol', 'fs'];
+  const cloud = tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9') ? tg.CloudStorage : null;
+  let pushT = 0;
+  B.store.saveSettings = () => {
+    S().sAt = Date.now(); B.store.save();
+    if (!cloud) return;
+    clearTimeout(pushT);
+    pushT = setTimeout(() => {
+      const o = { at: S().sAt, lang: B.lang() }; KEYS.forEach((k) => (o[k] = S()[k]));
+      try { cloud.setItem('bs', JSON.stringify(o)); } catch (e) { /* ignore */ }
+    }, 600);
+  };
+  if (cloud) {
+    try {
+      cloud.getItem('bs', (err, val) => {
+        if (err || !val) return;
+        let o; try { o = JSON.parse(val); } catch (e) { return; }
+        if (!o || !(o.at > (S().sAt || 0))) return;                   // у хмарі новіші налаштування
+        KEYS.forEach((k) => { if (o[k] != null) S()[k] = o[k]; });
+        S().sAt = o.at; B.store.save();
+        setTimeout(() => {
+          if (o.lang && o.lang !== B.lang()) (B.ui && B.ui.setLang ? B.ui.setLang(o.lang) : B.setLang(o.lang));
+          B.audio && B.audio.applyVolumes && B.audio.applyVolumes(); B.audio && B.audio.applyMusic && B.audio.applyMusic();
+          B.Render && B.Render.invalidate && B.Render.invalidate();
+        }, 0);
+      });
+    } catch (e) { /* ignore */ }
+  }
+  // мову теж фіксуємо з міткою часу
+  const _set = B.setLang; B.setLang = (c) => { _set(c); B.store.saveSettings(); };
+})();
+
 </script>
 <script>
 /* Записи справжнього більярду (спрайт: усі звуки в одному mp3). Згенеровано з файлів користувача. */
@@ -1147,7 +1296,7 @@ button.rrow:active{transform:scale(.99)}
     master = ctx.createGain(); master.gain.value = 0.9;
     const comp = ctx.createDynamicsCompressor();
     master.connect(comp); comp.connect(ctx.destination);
-    sfxBus = ctx.createGain(); sfxBus.connect(master);
+    sfxBus = ctx.createGain(); sfxBus.gain.value = sfxGain(); sfxBus.connect(master);
     hitBus = ctx.createGain(); hitBus.gain.value = 2.4; hitBus.connect(sfxBus);   // клацання куль мають бути виразнішими за решту ефектів
     musicBus = ctx.createGain(); musicBus.gain.value = 0; musicBus.connect(master);
 
@@ -1170,6 +1319,8 @@ button.rrow:active{transform:scale(.99)}
   }
 
   const S = () => B.store.get();
+  const sfxGain = () => 1.43 * (S().sfxVol == null ? 0.7 : S().sfxVol);        // повзунок 0…100 % → до ×1.43
+  const musicGain = () => 0.85 * (S().musicVol == null ? 0.6 : S().musicVol);
   const noise = (t, dur, type, freq, q, gain, dest) => {
     const src = ctx.createBufferSource(); src.buffer = noiseBuf;
     const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q || 1;
@@ -1288,10 +1439,11 @@ button.rrow:active{transform:scale(.99)}
       if (!ctx) return;
       const on = S().music;
       musicBus.gain.cancelScheduledValues(ctx.currentTime);
-      musicBus.gain.setTargetAtTime(on ? 0.5 : 0, ctx.currentTime, on ? 1.2 : 0.2);
+      musicBus.gain.setTargetAtTime(on ? musicGain() : 0, ctx.currentTime, on ? 0.3 : 0.2);
       if (on && !musicTimer) { nextTime = ctx.currentTime + 0.2; musicTimer = setInterval(schedule, 250); }
       if (!on && musicTimer) { clearInterval(musicTimer); musicTimer = null; }
     },
+    applyVolumes() { if (ctx) { sfxBus.gain.setTargetAtTime(sfxGain(), ctx.currentTime, 0.03); if (S().music) musicBus.gain.setTargetAtTime(musicGain(), ctx.currentTime, 0.05); } },
     pause(p) { // при згортанні додатка
       if (!ctx) return;
       if (p) ctx.suspend(); else if (started) ctx.resume();
@@ -2257,11 +2409,13 @@ button.rrow:active{transform:scale(.99)}
     const land = !V.rot, root = document.documentElement;
     const saTop = parseFloat(getComputedStyle(root).getPropertyValue('--sa-top')) || 0;
     const M = RAIL + 3;
+    const hz = parseFloat(getComputedStyle(root).getPropertyValue('--h')) || 1;
+    const colNeed = B.desktop ? Math.round(150 * hz) : 58;      // ширина бокової колонки з керуванням
     const tw = (V.rot ? H : W) + 2 * M, th = (V.rot ? W : H) + 2 * M;
     let pL = 0, pR = 0, pT = 0, pB = 0;
     if (land) {                      // стіл на всю висоту; керування — в бічних проміжках (мін. 58px)
       const gap0 = (cw - tw * Math.min(cw / tw, ch / th)) / 2;
-      pL = pR = Math.max(0, 58 - gap0);
+      pL = pR = Math.max(0, colNeed - gap0);
     } else {                         // вертикально: зверху табло, знизу кнопки, зліва шкала сили
       pL = 42; pR = 2; pT = saTop + 56; pB = 96;
     }
@@ -2272,7 +2426,7 @@ button.rrow:active{transform:scale(.99)}
     if (scr) {
       scr.classList.toggle('land', land); scr.classList.toggle('port', !land);
       const gap = Math.floor((cw - tw * V.s) / 2);
-      scr.style.setProperty('--gap', Math.max(54, gap) + 'px');
+      scr.style.setProperty('--gap', Math.max(B.desktop ? colNeed : 54, gap) + 'px');
       // у повноекранному режимі Telegram зверху бічних проміжків є його кнопки — залишаємо місце
       scr.style.setProperty('--ctop', Math.max(saTop + 6, B.user && B.user.inTelegram ? 46 : 8) + 'px');
     }
@@ -2750,9 +2904,9 @@ button.rrow:active{transform:scale(.99)}
 
   /* Тонке прицілювання */
   let fineTimer = 0;
-  function fineStart(dir) {
+  function fineStart(dir, mult) {
     if (G.phase !== 'aim' || !isMyInput()) return;
-    const stepF = () => { G.aim.angle += dir * 0.0016; sendAim(); }; stepF();
+    const stepF = () => { G.aim.angle += dir * 0.0016 * (mult || 1); sendAim(); }; stepF();
     clearInterval(fineTimer); fineTimer = setInterval(stepF, 16);
   }
   const fineStop = () => clearInterval(fineTimer);
@@ -2862,6 +3016,31 @@ button.rrow:active{transform:scale(.99)}
       b.addEventListener('pointerdown', (e) => { e.preventDefault(); fineStart(d); });
       ['pointerup', 'pointerleave', 'pointercancel'].forEach((n) => b.addEventListener(n, fineStop));
     });
+    /* Комп'ютер: колесо миші — тонке прицілювання; клавіатура — ←/→ приціл, ↑/↓ сила, Пробіл — удар */
+    cv.addEventListener('wheel', (e) => {
+      if (G.phase !== 'aim' || !isMyInput() || !G.running) return;
+      e.preventDefault(); G.aim.angle += Math.sign(e.deltaY) * (e.shiftKey ? 0.0012 : 0.005); sendAim();
+    }, { passive: false });
+    const held = {};
+    window.addEventListener('keydown', (e) => {
+      if (!G.running || G.phase !== 'aim' || !isMyInput() || !$('modal').classList.contains('hidden')) return;
+      if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+      const k = e.key;
+      if (k === 'ArrowLeft' || k === 'ArrowRight') {
+        e.preventDefault(); if (held[k]) return; held[k] = 1;
+        fineStart(k === 'ArrowLeft' ? -1 : 1, e.shiftKey ? 0.5 : 2.5);
+      } else if (k === 'ArrowUp' || k === 'ArrowDown') {
+        e.preventDefault(); power = Math.max(0, Math.min(1, power + (k === 'ArrowDown' ? 0.04 : -0.04)));
+        setPowerUI(power); G.aim.pull = power * 170; sendAim();
+      } else if (k === ' ' || k === 'Enter') {
+        e.preventDefault(); if (e.repeat) return;
+        if (power < 0.04) { power = 0.55; setPowerUI(power); G.aim.pull = power * 170; }
+        if (G.state.hand && !G.placeValid) { toast(B.t('noPlace'), true); return; }
+        fire();
+      }
+    });
+    window.addEventListener('keyup', (e) => { if (held[e.key]) { held[e.key] = 0; if (!held.ArrowLeft && !held.ArrowRight) fineStop(); } });
+    window.addEventListener('blur', () => { held.ArrowLeft = held.ArrowRight = 0; fineStop(); });
     window.addEventListener('resize', () => { if (G.running) { Rn.resize(); if (window.innerWidth > window.innerHeight) { const h = $('rotateHint'); h && h.classList.remove('show'); } } });
     window.addEventListener('orientationchange', () => setTimeout(() => G.running && Rn.resize(), 200));
     $('rotateHint').onclick = () => $('rotateHint').classList.remove('show');
@@ -2999,9 +3178,9 @@ button.rrow:active{transform:scale(.99)}
   /* ---------------- Верхня панель ---------------- */
   UI.refreshChips = () => { $('chipsVal').textContent = B.fmt(S().chips); };
   function refreshToggles() { /* стан показується у вікні налаштувань */ }
-  function toggleMusic() { S().music = !S().music; B.store.save(); B.audio.unlock(); B.audio.applyMusic(); }
-  function toggleSfx() { S().sfx = !S().sfx; B.store.save(); B.audio.unlock(); B.audio.click(); }
-  function toggleHv() { S().hv = !S().hv; B.store.save(); B.Render.invalidate(); }
+  function toggleMusic() { S().music = !S().music; B.store.saveSettings(); B.audio.unlock(); B.audio.applyMusic(); }
+  function toggleSfx() { S().sfx = !S().sfx; B.store.saveSettings(); B.audio.unlock(); B.audio.click(); }
+  function toggleHv() { S().hv = !S().hv; B.store.saveSettings(); B.Render.invalidate(); }
 
   /* Налаштування (і пауза під час гри) */
   UI.openSettings = (inGame) => {
@@ -3011,8 +3190,14 @@ button.rrow:active{transform:scale(.99)}
       ${row('sMusic', t('sMusic'), t('sMusicSub'))}
       ${row('sSfx', t('sSfx'), t('sSfxSub'))}
       ${row('sHv', t('sHv'), t('sHvSub'))}
+      <div class="vols">
+        <label class="vol"><span>${t('sVolMusic')}</span><input type="range" id="vMusic" min="0" max="100" step="1"><b id="vMusicN"></b></label>
+        <label class="vol"><span>${t('sVolSfx')}</span><input type="range" id="vSfx" min="0" max="100" step="1"><b id="vSfxN"></b></label>
+      </div>
+      ${B.desktop ? row('sFs', t('sFs'), t('sFsSub')) : ''}
       <div class="langBox"><div class="langT">${t('sLang')}</div>
         <div class="langGrid">${B.LANGS.map((l) => `<button class="lang ${l.code === B.lang() ? 'on' : ''}" data-l="${l.code}"><span>${l.flag}</span>${l.name}</button>`).join('')}</div></div>
+      ${B.desktop ? `<p class="keys">${t('sKeys')}</p>` : ''}
       ${inGame ? `<button class="btn primary wide" id="gmCont">${t('gCont')}</button>
         <button class="btn wide" id="gmRules">${t('gRules')}</button>
         <button class="btn danger wide" id="gmQuit">${t('gQuit')}</button>` : `<button class="btn wide" id="mClose">${t('close')}</button>`}`);
@@ -3022,6 +3207,15 @@ button.rrow:active{transform:scale(.99)}
       upd(); el.onclick = () => { fn(); upd(); };
     };
     bind('sMusic', 'music', toggleMusic); bind('sSfx', 'sfx', toggleSfx); bind('sHv', 'hv', toggleHv);
+    const vol = (id, key, num, after) => {
+      const el = $(id), n = $(num); el.value = Math.round((S()[key] == null ? 0.6 : S()[key]) * 100); n.textContent = el.value + '%';
+      const fill = () => el.style.setProperty('--p', el.value + '%'); fill();
+      el.oninput = () => { S()[key] = el.value / 100; n.textContent = el.value + '%'; fill(); B.audio.unlock(); B.audio.applyVolumes(); };
+      el.onchange = () => { B.store.saveSettings(); after(); };
+    };
+    vol('vMusic', 'musicVol', 'vMusicN', () => {});
+    vol('vSfx', 'sfxVol', 'vSfxN', () => { B.audio.ball(0.7); });
+    if (B.desktop) { UI.refreshFs(); $('sFs').onclick = () => { B.toggleFullscreen(); setTimeout(UI.refreshFs, 250); }; }
     $('modalCard').querySelectorAll('.lang').forEach((b) => (b.onclick = () => { if (b.dataset.l === B.lang()) return; B.audio.click(); UI.setLang(b.dataset.l); }));
     if (inGame) {
       $('gmCont').onclick = UI.closeModal;
@@ -3029,6 +3223,8 @@ button.rrow:active{transform:scale(.99)}
       $('gmQuit').onclick = () => { UI.closeModal(); B.Game.resign(); };
     } else $('mClose').onclick = UI.closeModal;
   };
+
+  UI.refreshFs = () => { const el = $('sFs'); if (el) el.classList.toggle('on', B.isFullscreen()); const b = $('btnFs'); if (b) b.classList.toggle('on', B.isFullscreen()); };
 
   /* Зміна мови: оновити весь інтерфейс без перезавантаження */
   UI.setLang = (code) => {
@@ -3230,6 +3426,7 @@ button.rrow:active{transform:scale(.99)}
     $('tbName').textContent = B.user.name;
     $('tbUser').onclick = () => UI.show('screen-profile');
     $('btnSettings').onclick = () => { B.audio.click(); UI.openSettings(false); };
+    if (B.desktop) { $('btnFs').onclick = () => { B.audio.click(); B.toggleFullscreen(); setTimeout(UI.refreshFs, 250); }; UI.refreshFs(); }
     document.querySelectorAll('#modeSeg button, #modeSeg2 button').forEach((b) => (b.onclick = () => { B.audio.click(); setMode(b.dataset.mode); }));
     document.querySelectorAll('[data-back]').forEach((b) => (b.onclick = () => { B.audio.click(); UI.back(); }));
     $('mPlay').onclick = () => { B.audio.click(); UI.show('screen-locs'); };
@@ -3246,6 +3443,15 @@ button.rrow:active{transform:scale(.99)}
     ['pointerdown', 'touchend', 'click', 'keydown'].forEach((n) => document.addEventListener(n, unlock, { passive: true }));
     // заборона контекстного меню/виділення в грі
     document.addEventListener('contextmenu', (e) => e.preventDefault());
+    document.addEventListener('keydown', (e) => {
+      if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName) && e.target.type !== 'range') return;
+      const modalOpen = !$('modal').classList.contains('hidden');
+      if (e.key === 'Escape') {
+        if (modalOpen) { UI.closeModal(); e.preventDefault(); }
+        else if (current === 'screen-game') { if (B.Game.running) UI.openSettings(true); }
+        else if (current !== 'screen-menu') UI.back();
+      } else if ((e.key === 'f' || e.key === 'F') && B.desktop && !e.ctrlKey && !e.metaKey && !e.altKey) { B.toggleFullscreen(); setTimeout(UI.refreshFs, 250); }
+    });
     B.Game.bind();
     refreshToggles(); UI.refreshChips(); renderMenu();
     B.applyI18n();
