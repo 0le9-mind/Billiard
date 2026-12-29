@@ -1275,8 +1275,10 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
      Прогрес прив'язаний до акаунта Telegram: при запуску й поверненні в додаток дані зливаються:
      перемоги/ігри/кії/локації — максимум з обох пристроїв, фішки й рейтинг — із новішого запису. */
   const CORE = ['chips', 'wins', 'losses', 'games', 'ownedCues', 'cue', 'rating', 'lastBonus', 'mode', 'locWins', 'beaten'];
-  let progT = 0, busy = false;
-  const coreOf = () => { const o = { at: S().pAt || 0 }; CORE.forEach((k) => (o[k] = S()[k])); return o; };
+  const NUM = ['chips', 'rating', 'wins', 'losses', 'games'];
+  let progT = 0, busy = false, syncing = false, cloudDevs = [];
+  if (!S().did) { S().did = Math.random().toString(36).slice(2, 10); B.store.saveRaw(); }
+  const sans = (o) => { const r = {}; CORE.forEach((k) => (r[k] = o[k])); return JSON.stringify(r); };
   const metChunks = () => {
     const keys = Object.keys(S().met).sort((a, b) => (S().met[b].last || 0) - (S().met[a].last || 0)), out = [[]]; let len = 0;
     keys.forEach((k) => {
@@ -1287,28 +1289,46 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
     });
     return out;
   };
+  /* Запис у хмару: нова ревізія + список пристроїв, що вже влилися; локально запам'ятовуємо «базу» (що саме зараз у хмарі) */
   const pushProgress = () => {
     if (!cloud || !B.user.inTelegram) return;
     try {
-      cloud.setItem('pg', JSON.stringify(coreOf()));
+      const s = S(), rev = ((s.base && s.base.rev) || 0) + 1;
+      if (cloudDevs.indexOf(s.did) < 0) cloudDevs = cloudDevs.concat([s.did]).slice(-12);
+      const o = { at: s.pAt || 0, rev, devs: cloudDevs }; CORE.forEach((k) => (o[k] = s[k]));
+      cloud.setItem('pg', JSON.stringify(o));
       const ch = metChunks();
       for (let i = 0; i < 4; i++) cloud.setItem('pm' + i, JSON.stringify(ch[i] || []));
+      s.base = { rev }; NUM.forEach((k) => (s.base[k] = s[k]));
+      B.store.saveRaw();
     } catch (e) { /* ignore */ }
   };
-  B.store.onSave = () => { if (busy || !cloud) return; clearTimeout(progT); progT = setTimeout(pushProgress, 1500); };
+  /* Злиття. Фішки/рейтинг/перемоги — «тристоронньо»: хмара + (моє зараз − моє при останній синхронізації),
+     тому те, що зароблено на двох пристроях, додається, а не затирається. */
   const mergeProgress = (c, metList) => {
-    const s = S(); let changed = false;
+    const s = S(), b = s.base, hasRev = c.rev !== undefined, devs = c.devs || []; let changed = false;
     const chg = (k, v) => { if (JSON.stringify(s[k]) !== JSON.stringify(v)) { s[k] = v; changed = true; } };
-    ['wins', 'losses', 'games'].forEach((k) => chg(k, Math.max(s[k] || 0, c[k] || 0)));
-    chg('ownedCues', Array.from(new Set([].concat(s.ownedCues || [1], c.ownedCues || []))).sort((a, b) => a - b));
+    cloudDevs = devs.slice();
+    const unchanged = b && hasRev && c.rev === b.rev;            // у хмарі те саме, що ми вже бачили
+    if (!unchanged && !s.escrow) {
+      const START = { chips: B.CFG.START_CHIPS, rating: B.CFG.START_RATING, wins: 0, losses: 0, games: 0 };
+      NUM.forEach((k) => {
+        const cv = +c[k] || 0, lv = +s[k] || 0; let v;
+        if (b && hasRev) v = cv + lv - (b[k] || 0);                       // звичайна синхронізація
+        else if (hasRev && devs.indexOf(s.did) >= 0) v = cv;              // ми вже влиті, але базу втрачено
+        else if (!hasRev && lv === cv) v = lv;                            // дані старої збірки збігаються
+        else if (k === 'chips' || k === 'rating') v = cv + lv - START[k]; // новий пристрій: обидва почали зі старту
+        else v = hasRev ? cv + lv : Math.max(cv, lv);
+        chg(k, Math.max(0, v));
+      });
+      if ((c.at || 0) > (s.pAt || 0)) { chg('cue', c.cue); chg('mode', c.mode); }
+    }
+    chg('ownedCues', Array.from(new Set([].concat(s.ownedCues || [1], c.ownedCues || []))).sort((a, b2) => a - b2));
     const lw = Object.assign({}, c.locWins || {}); Object.keys(s.locWins).forEach((k) => (lw[k] = Math.max(lw[k] || 0, s.locWins[k])));
     chg('locWins', lw);
     const bt = Object.assign({}, c.beaten || {}); Object.keys(s.beaten || {}).forEach((k) => (bt[k] = Math.max(bt[k] || 0, s.beaten[k])));
     chg('beaten', bt);
     chg('lastBonus', Math.max(s.lastBonus || 0, c.lastBonus || 0));
-    if ((c.at || 0) > (s.pAt || 0) && !s.escrow) {                // у хмарі новіше — беремо фішки, рейтинг, кий
-      chg('chips', c.chips); chg('rating', c.rating); chg('cue', c.cue); chg('mode', c.mode);
-    }
     if (!s.ownedCues.includes(s.cue)) chg('cue', 1);
     (metList || []).forEach(([k, m]) => {
       const e = s.met[k];
@@ -1317,27 +1337,32 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
     });
     B.store.dedupeMet();
     s.pAt = Math.max(s.pAt || 0, c.at || 0);
+    if (!unchanged && !s.escrow) s.base = Object.assign({ rev: hasRev ? c.rev : 0 }, ...NUM.map((k) => ({ [k]: +c[k] || 0 })));  // база = що було в хмарі; різниця піде в запис
     return changed;
   };
-  const pullProgress = () => {
-    if (!cloud || !B.user.inTelegram) return;
+  /* Спочатку читаємо хмару й зливаємо, потім (якщо є що писати) записуємо — щоб не затерти інший пристрій */
+  const sync = () => {
+    if (!cloud || !B.user.inTelegram || syncing) return;
+    syncing = true;
+    const done = () => { syncing = false; };
     try {
       cloud.getItems(['pg', 'pm0', 'pm1', 'pm2', 'pm3'], (err, v) => {
-        if (err || !v) return;
+        if (err || !v) return done();
         let c = null; try { c = v.pg ? JSON.parse(v.pg) : null; } catch (e) { c = null; }
         let metList = []; ['pm0', 'pm1', 'pm2', 'pm3'].forEach((k) => { try { if (v[k]) metList = metList.concat(JSON.parse(v[k])); } catch (e) { /* ignore */ } });
         busy = true;
         const changed = c ? mergeProgress(c, metList) : false;
         B.store.saveRaw(); busy = false;
         if (changed && B.ui && B.ui.rerender) B.ui.rerender();
-        // у хмарі застарілі/порожні дані — оновлюємо їх нашим станом
-        if (!c || changed || (S().pAt || 0) > (c.at || 0)) pushProgress();
+        if (!c || changed || sans(S()) !== sans(c)) pushProgress();
+        done();
       });
-    } catch (e) { /* ignore */ }
+    } catch (e) { done(); }
   };
+  B.store.onSave = () => { if (busy || !cloud) return; clearTimeout(progT); progT = setTimeout(sync, 1500); };
   if (cloud) {
-    pullProgress();
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pullProgress(); });
+    sync();
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sync(); });
   }
   // мову теж фіксуємо з міткою часу
   const _set = B.setLang; B.setLang = (c) => { _set(c); B.store.saveSettings(); };
@@ -1374,6 +1399,24 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
     '<circle cx="12" cy="15.5" r="7.5" fill="#c77d0a"/><circle cx="12" cy="15.5" r="6.4" fill="#ffd54a"/>' +
     '<circle cx="12" cy="15.5" r="4.6" fill="none" stroke="#e0a010" stroke-width="1"/>' +
     '<path d="M12 11.9l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.2-2.3 1.2.5-2.5-1.8-1.7 2.5-.3z" fill="#f2a900"/>');
+  const mountain = svg(24, 24,
+    '<path d="M1 21L9 6l4 7 3-4 8 12z" fill="#8f9aa6"/><path d="M9 6l4 7-2.2-1.3L9 14 7 11.3 5.6 13.5z" fill="#fff"/>' +
+    '<path d="M16 9l3.2 5.4-1.8-.9-1.4 1.6-1.2-1.8-.9.6z" fill="#fff"/><path d="M1 21l8-15 2 3.7L5.6 21z" fill="#6f7a86" opacity=".45"/>' +
+    '<rect x="1" y="20" width="22" height="2.4" rx="1" fill="#5b8a3c"/>');
+  const roo = svg(24, 24,
+    '<g fill="#c47a35"><path d="M2 20.5c3-.4 6-3 7.5-6.5l2 1.2c-.8 3.2-3 5.3-5.8 6.2z"/>' +          // хвіст
+    '<ellipse cx="12.5" cy="13.5" rx="4.2" ry="5.8" transform="rotate(-18 12.5 13.5)"/>' +           // тулуб
+    '<path d="M10 17.5l-2.5 4h4.6l2.4-3.6z"/><path d="M15.5 17l1.6 4.5h-3.4z"/>' +                  // ноги
+    '<path d="M13 9.2c-.2-2.2.4-4.2 2-5.4.4-.3.9 0 .9.5l-.2 2.2 1.7.6c.8.3 1.3 1 1.4 1.8l-1.7.9z"/>' +  // голова
+    '<path d="M15.4 4.2l.2-2.6c.1-.5.7-.5.8-.1l.6 2.6z"/><path d="M17.2 4.6l1.4-2.2c.3-.4.8-.2.7.2l-.4 2.7z"/></g>' +
+    '<path d="M14.6 11.6l2.4.4-.4 1.2z" fill="#c47a35"/><path d="M14.5 14l1.8 1.2-1.9 1.1z" fill="#a8622a"/>' +
+    '<circle cx="17.4" cy="6.4" r=".6" fill="#2b1a0a"/>');
+  const mosque = svg(24, 24,
+    '<rect x="1.5" y="10" width="2.6" height="12" fill="#e8d9b0"/><rect x="19.9" y="10" width="2.6" height="12" fill="#e8d9b0"/>' +
+    '<path d="M2.8 3.2l1.5 3H1.3z M21.2 3.2l1.5 3h-3z" fill="#d9a441"/><rect x="2.3" y="6" width="1" height="4" fill="#d9a441"/><rect x="20.7" y="6" width="1" height="4" fill="#d9a441"/>' +
+    '<rect x="5" y="14" width="14" height="8" fill="#f1e3bb"/><path d="M5.6 14c0-5.4 3-8 6.4-8s6.4 2.6 6.4 8z" fill="#2e9e8a"/>' +
+    '<rect x="11.5" y="2.6" width=".9" height="3.6" fill="#d9a441"/><circle cx="12" cy="2.6" r=".9" fill="#d9a441"/>' +
+    '<path d="M10 22v-4a2 2 0 0 1 4 0v4z" fill="#8a5a2b"/>');
   const F = (body) => svg(24, 16, '<clipPath id="c"><rect width="24" height="16" rx="2.5"/></clipPath><g clip-path="url(#c)">' + body + '</g>');
   const flags = {
     '🇺🇦': F('<rect width="24" height="8" fill="#0057b7"/><rect y="8" width="24" height="8" fill="#ffd700"/>'),
@@ -1385,11 +1428,11 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
   };
   const css = document.createElement('style');
   css.textContent = '.ico{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;background:center/contain no-repeat}' +
-    '.ico.coin{background-image:' + coin + '}.ico.medal{background-image:' + medal + '}' +
-    '.chips .ico,.big small .ico{width:1.2em;height:1.2em}.ico.flag{width:1.4em;height:.93em;vertical-align:-.1em}' +
+    '.ico.mtn{background-image:' + mountain + '}.ico.roo{background-image:' + roo + '}.ico.mosque{background-image:' + mosque + '}.ico.coin{background-image:' + coin + '}.ico.medal{background-image:' + medal + '}' +
+    '.chips .ico,.big small .ico{width:1.2em;height:1.2em}.loc .em .ico{width:1.2em;height:1.2em;vertical-align:-.2em}.ico.flag{width:1.4em;height:.93em;vertical-align:-.1em}' +
     Object.keys(flags).map((k, i) => '.ico.f' + i + '{background-image:' + flags[k] + '}').join('');
   document.head.appendChild(css);
-  const map = { '🪙': 'coin', '🏅': 'medal' };
+  const map = { '🪙': 'coin', '🏅': 'medal', '🏔️': 'mtn', '🏔': 'mtn', '🦘': 'roo', '🕌': 'mosque' };
   if (withFlags) Object.keys(flags).forEach((k, i) => (map[k] = 'flag f' + i));
   const RE = new RegExp(Object.keys(map).join('|'), 'g');
   const SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, TITLE: 1 };
@@ -3797,6 +3840,6 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
   };
 })();
 </script>
-<div id="verTag">v10 · 29.12.2026</div>
+<div id="verTag">v11 · 29.12.2026</div>
 </body>
 </html>
