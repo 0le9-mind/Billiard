@@ -349,6 +349,9 @@ html.desk #turnBar{height:6px}
 html.desk #modal .card{max-width:660px}
 html.desk .langGrid{grid-template-columns:repeat(3,1fr)}
 html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
+
+#verTag{position:fixed;left:8px;bottom:4px;font-size:10px;color:#fff4;pointer-events:none;z-index:1}
+#screen-game.active~#verTag{display:none}
 </style>
 </head>
 <body>
@@ -1345,7 +1348,18 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
    (вигляд такий самий, як на Android). На телефонах нічого не змінюється. */
 (function () {
   const B = window.B;
-  if (!B.desktop) return;
+  // чи малює система кольорове емодзі (порожній квадрат / чорно-білий значок = ні)
+  const colorGlyph = (ch) => {
+    try {
+      const c = document.createElement('canvas'); c.width = c.height = 40; const x = c.getContext('2d');
+      x.textBaseline = 'top'; x.font = '28px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; x.fillText(ch, 4, 4);
+      const d = x.getImageData(0, 0, 40, 40).data;
+      for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200 && (Math.abs(d[i] - d[i + 1]) > 40 || Math.abs(d[i + 1] - d[i + 2]) > 40)) return true;
+    } catch (e) { return true; }
+    return false;
+  };
+  const withFlags = B.desktop;
+  if (!B.desktop && colorGlyph('🪙') && colorGlyph('🏅')) return;   // на телефоні все показується — нічого не міняємо
   const svg = (w, h, body) => 'url("data:image/svg+xml,' + encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${body}</svg>`) + '")';
   const coin = svg(24, 24,
@@ -1376,7 +1390,7 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
     Object.keys(flags).map((k, i) => '.ico.f' + i + '{background-image:' + flags[k] + '}').join('');
   document.head.appendChild(css);
   const map = { '🪙': 'coin', '🏅': 'medal' };
-  Object.keys(flags).forEach((k, i) => (map[k] = 'flag f' + i));
+  if (withFlags) Object.keys(flags).forEach((k, i) => (map[k] = 'flag f' + i));
   const RE = new RegExp(Object.keys(map).join('|'), 'g');
   const SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, TITLE: 1 };
   let busy = false;
@@ -3783,5 +3797,6 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
   };
 })();
 </script>
+<div id="verTag">v10 · 29.12.2026</div>
 </body>
 </html>
