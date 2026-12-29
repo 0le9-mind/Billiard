@@ -79,7 +79,7 @@ input{font:inherit;user-select:text;-webkit-user-select:text}
 .loc.locked{filter:grayscale(.7) brightness(.65)}
 .loc .lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding:12px 14px;gap:4px;z-index:2;background:linear-gradient(90deg,transparent 30%,#000a)}
 .loc .lock i{font-style:normal;font-size:26px}
-.loc .need{font-size:12px;font-weight:700;color:#fff}
+.loc .need{font-size:12px;font-weight:700;color:#fff;max-width:46%;text-align:right;line-height:1.25}
 .loc .pb{width:110px;height:6px;border-radius:4px;background:#fff3;overflow:hidden}
 .loc .pb span{display:block;height:100%;background:var(--gold)}
 .tip{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#000c;color:#fff;padding:6px 10px;border-radius:10px;font-size:12px;opacity:0;transition:.2s;z-index:5;white-space:nowrap;pointer-events:none}
@@ -1338,6 +1338,74 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
   }
   // мову теж фіксуємо з міткою часу
   const _set = B.setLang; B.setLang = (c) => { _set(c); B.store.saveSettings(); };
+})();
+</script>
+<script>/* Значки для ПК. На деяких ПК (Windows, Linux) шрифт емодзі не має 🪙, а прапорців немає взагалі —
+   там замість них порожні квадрати чи літери. Тому на десктопі ці значки малюються як SVG
+   (вигляд такий самий, як на Android). На телефонах нічого не змінюється. */
+(function () {
+  const B = window.B;
+  if (!B.desktop) return;
+  const svg = (w, h, body) => 'url("data:image/svg+xml,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${body}</svg>`) + '")';
+  const coin = svg(24, 24,
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f2a900"/></linearGradient></defs>' +
+    '<circle cx="12" cy="12" r="11" fill="#c77d0a"/><circle cx="12" cy="12" r="9.6" fill="url(#g)"/>' +
+    '<circle cx="12" cy="12" r="6.6" fill="none" stroke="#c77d0a" stroke-width="1.3"/>' +
+    '<path d="M12 7.6l1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z" fill="#d68a0c"/>' +
+    '<path d="M5.6 8.5A7.6 7.6 0 0 1 11 4.6" stroke="#fff6c8" stroke-width="1.4" stroke-linecap="round" fill="none"/>');
+  const medal = svg(24, 24,
+    '<path d="M6 1h5l2.5 8.5h-5z" fill="#e53935"/><path d="M18 1h-5l-2.5 8.5h5z" fill="#fafafa"/>' +
+    '<path d="M11 1h2l.6 4h-3.2z" fill="#1e63c9"/>' +
+    '<circle cx="12" cy="15.5" r="7.5" fill="#c77d0a"/><circle cx="12" cy="15.5" r="6.4" fill="#ffd54a"/>' +
+    '<circle cx="12" cy="15.5" r="4.6" fill="none" stroke="#e0a010" stroke-width="1"/>' +
+    '<path d="M12 11.9l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.2-2.3 1.2.5-2.5-1.8-1.7 2.5-.3z" fill="#f2a900"/>');
+  const F = (body) => svg(24, 16, '<clipPath id="c"><rect width="24" height="16" rx="2.5"/></clipPath><g clip-path="url(#c)">' + body + '</g>');
+  const flags = {
+    '🇺🇦': F('<rect width="24" height="8" fill="#0057b7"/><rect y="8" width="24" height="8" fill="#ffd700"/>'),
+    '🇬🇧': F('<rect width="24" height="16" fill="#1c3a8a"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3.2"/><path d="M0 0L24 16M24 0L0 16" stroke="#cf142b" stroke-width="1.1"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="5.2"/><path d="M12 0v16M0 8h24" stroke="#cf142b" stroke-width="3"/>'),
+    '🇪🇸': F('<rect width="24" height="16" fill="#c60b1e"/><rect y="4" width="24" height="8" fill="#ffc400"/>'),
+    '🇫🇷': F('<rect width="8" height="16" fill="#0055a4"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ef4135"/>'),
+    '🇩🇪': F('<rect width="24" height="5.4" fill="#000"/><rect y="5.3" width="24" height="5.4" fill="#d00"/><rect y="10.6" width="24" height="5.4" fill="#ffce00"/>'),
+    '🇵🇹': F('<rect width="9.6" height="16" fill="#006600"/><rect x="9.6" width="14.4" height="16" fill="#ff0000"/><circle cx="9.6" cy="8" r="3.2" fill="#ffcc00"/><circle cx="9.6" cy="8" r="1.8" fill="#fff" stroke="#c00" stroke-width=".8"/>')
+  };
+  const css = document.createElement('style');
+  css.textContent = '.ico{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;background:center/contain no-repeat}' +
+    '.ico.coin{background-image:' + coin + '}.ico.medal{background-image:' + medal + '}' +
+    '.chips .ico,.big small .ico{width:1.2em;height:1.2em}.ico.flag{width:1.4em;height:.93em;vertical-align:-.1em}' +
+    Object.keys(flags).map((k, i) => '.ico.f' + i + '{background-image:' + flags[k] + '}').join('');
+  document.head.appendChild(css);
+  const map = { '🪙': 'coin', '🏅': 'medal' };
+  Object.keys(flags).forEach((k, i) => (map[k] = 'flag f' + i));
+  const RE = new RegExp(Object.keys(map).join('|'), 'g');
+  const SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, TITLE: 1 };
+  let busy = false;
+  const fix = (node) => {
+    if (node.nodeType === 3) {
+      const p = node.parentNode;
+      if (!p || SKIP[p.nodeName] || !RE.test(node.nodeValue)) { RE.lastIndex = 0; return; }
+      RE.lastIndex = 0;
+      const frag = document.createDocumentFragment(); let last = 0, m; const t = node.nodeValue;
+      while ((m = RE.exec(t))) {
+        if (m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+        const s = document.createElement('span'); s.className = 'ico ' + map[m[0]]; s.setAttribute('role', 'img'); s.setAttribute('aria-label', m[0]);
+        frag.appendChild(s); last = m.index + m[0].length;
+      }
+      if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+      p.replaceChild(frag, node);
+    } else if (node.nodeType === 1 && !SKIP[node.nodeName] && !(node.classList && node.classList.contains('ico'))) {
+      Array.from(node.childNodes).forEach(fix);
+    }
+  };
+  const run = (n) => { if (busy) return; busy = true; try { fix(n); } finally { busy = false; } };
+  const start = () => {
+    run(document.body);
+    new MutationObserver((ms) => {
+      if (busy) return;
+      ms.forEach((m) => { if (m.type === 'characterData') run(m.target); else m.addedNodes.forEach(run); });
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 </script>
 <script>/* Записи справжнього більярду (спрайт: усі звуки в одному mp3). Згенеровано з файлів користувача. */
