@@ -360,7 +360,7 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
 <header id="topbar">
   <button class="user" id="tbUser" data-i18n-aria="ariaProfile" aria-label="Профіль"><span id="tbAvatar"></span><span class="uname" id="tbName"></span></button>
   <div class="chips" id="tbChips"><span class="coin">🪙</span><b id="chipsVal">0</b></div>
-  <div class="toggles"><button class="ic desk-only" id="btnFs" title="F" aria-label="Fullscreen">⛶</button><button class="ic" id="btnSettings" data-i18n-aria="ariaSettings" aria-label="Налаштування">⚙</button></div>
+  <div class="toggles"><button class="ic" id="btnSettings" data-i18n-aria="ariaSettings" aria-label="Налаштування">⚙</button></div>
 </header>
 
 <!-- ГОЛОВНЕ МЕНЮ -->
@@ -998,6 +998,11 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
       opp: [['Арджун Кападія', 8100, 60000], ['Прія Шарма', 8250, 72000], ['Вікрам Сінгх', 8400, 85000], ['Раджеш Мехта', 8550, 100000]] }
   ];
 
+  /* Рейтинг ботів: у кожній наступній локації +10 до рейтингу того самого за номером бота
+     (Львів 350/750/1000/1500 → Прага 360/760/1010/1510 → … → Делі +110). */
+  const BASE_R = [350, 750, 1000, 1500], R_STEP = 10;
+  LOC.forEach((l, i) => l.opp.forEach((o, k) => (o[1] = BASE_R[k] + R_STEP * i)));
+
   B.CUES.forEach((c) => Object.defineProperty(c, 'name', { enumerable: true, get() { return B.t('cue' + c.lv); } }));
 
   LOC.forEach((l, i) => {
@@ -1233,7 +1238,9 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
   const fsChanged = () => { const on = B.isFullscreen(); if (B.desktop && S().fs !== on) { S().fs = on; B.store.saveSettings(); } if (B.ui && B.ui.refreshFs) B.ui.refreshFs(); };
   if (tg && tg.onEvent) tg.onEvent('fullscreenChanged', fsChanged);
   document.addEventListener('fullscreenchange', fsChanged);
-  // Автоматично на весь екран при першому дотику (браузеру потрібен жест користувача)
+  // Якщо в налаштуваннях увімкнено «на весь екран» — відкриваємо одразу при запуску (Telegram це дозволяє без жесту);
+  // у звичайному браузері потрібен жест користувача, тому дублюємо при першому дотику/клавіші.
+  if (B.desktop && S().fs && tgFs()) { try { setTimeout(() => { if (S().fs && !B.isFullscreen()) B.setFullscreen(true); }, 50); } catch (e) { /* ignore */ } }
   if (B.desktop) {
     const first = () => {
       if (S().fs && !B.isFullscreen()) B.setFullscreen(true);
@@ -2473,7 +2480,14 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
   const turban = () => `<path d="M28 40 Q26 12 50 11 Q74 12 72 40 Q62 28 50 28 Q38 28 28 40Z" fill="#e8741a"/><path d="M30 34 Q50 22 70 34" stroke="#c15a0c" stroke-width="2" fill="none"/><path d="M29 28 Q50 16 71 28" stroke="#f59a4a" stroke-width="2" fill="none"/><circle cx="50" cy="26" r="2.6" fill="#ffd24a"/>`;
 
   /* HTML-обгортка: кругле аватар-коло */
-  B.botAvatar = (o, size, extra) => `<span class="avatar bot ${o.ua ? 'ua ' : ''}${extra || ''}" style="width:${size}px;height:${size}px">${B.botSVG(o)}</span>`;
+  /* Якщо поруч з index.html є папка avatars/ з фото avatars/<ключ>.jpg (наприклад lviv_0.jpg) — показуємо фото,
+     інакше — намальований портрет. Відсутні файли запам'ятовуємо, щоб не питати сервер знову. */
+  const missing = {};
+  B.photoMiss = (k) => { missing[k] = 1; };
+  B.botAvatar = (o, size, extra) => {
+    const img = missing[o.key] ? '' : `<img class="ph" alt="" src="avatars/${o.key}.jpg" onerror="B.photoMiss('${o.key}');this.remove()">`;
+    return `<span class="avatar bot ${o.ua ? 'ua ' : ''}${extra || ''}" style="width:${size}px;height:${size}px">${B.botSVG(o)}${img}</span>`;
+  };
 })();
 </script>
 <script>/* Малювання: стіл, кулі, кий (спільна функція для гри та магазину), прицільна лінія */
@@ -3601,7 +3615,6 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
     $('tbName').textContent = B.user.name;
     $('tbUser').onclick = () => UI.show('screen-profile');
     $('btnSettings').onclick = () => { B.audio.click(); UI.openSettings(false); };
-    if (B.desktop) { $('btnFs').onclick = () => { B.audio.click(); B.toggleFullscreen(); setTimeout(UI.refreshFs, 250); }; UI.refreshFs(); }
     document.querySelectorAll('#modeSeg button, #modeSeg2 button').forEach((b) => (b.onclick = () => { B.audio.click(); setMode(b.dataset.mode); }));
     document.querySelectorAll('[data-back]').forEach((b) => (b.onclick = () => { B.audio.click(); UI.back(); }));
     $('mPlay').onclick = () => { B.audio.click(); UI.show('screen-locs'); };
@@ -3662,9 +3675,9 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
         const before = B.store.unlockedIndex();
         B.store.recordResult(r.win, opp.loc);
         const unlocked = B.store.unlockedIndex() > before ? B.LOC[before] : null;
-        if (r.win) B.store.addChips(opp.reward);
+        if (r.win) B.store.addChips(opp.stake + opp.reward);   // ставку повертаємо + виграш рівно стільки, скільки обіцяно
         const dr = B.store.elo(opp.rating, r.win);
-        result(r, r.win ? opp.reward : 0, -opp.stake, opp.stake, dr, null, unlocked);
+        result(r, r.win ? opp.stake + opp.reward : 0, -opp.stake, opp.stake, dr, null, unlocked);
       }
     });
   };
@@ -3840,6 +3853,6 @@ html.desk #screen-game.land #powerWrap{gap:calc(14px*var(--h,1))}
   };
 })();
 </script>
-<div id="verTag">v11 · 29.12.2026</div>
+<div id="verTag">v13 · 31.12.2026</div>
 </body>
 </html>
